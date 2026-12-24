@@ -1,0 +1,52 @@
+name: Deploy Atlas Cosmosis PWA to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout deployment repository
+        uses: actions/checkout@v4
+
+      - name: Verify and unpack curated web archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "a72c95e5cb0d4d1df3fba628c79bc59ffad2cf683a4e47d29a956d8b9b0af24b  Atlas_Cosmosis_v4.0.0_10.1_rev9.2_pwa_deploy.zip" | sha256sum --check
+          mkdir -p _stage _site
+          unzip -q Atlas_Cosmosis_v4.0.0_10.1_rev9.2_pwa_deploy.zip -d _stage
+          test -f _stage/Atlas-Cosmosis-Web/Atlas.html
+          rsync -a --exclude='.github' --exclude='.git' _stage/Atlas-Cosmosis-Web/ _site/
+          test -f _site/Atlas.html
+          test -f _site/index.html
+          test -f _site/manifest.webmanifest
+          test -f _site/sw.js
+          test -f _site/.nojekyll
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
