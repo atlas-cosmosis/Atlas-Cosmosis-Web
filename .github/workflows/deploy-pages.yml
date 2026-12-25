@@ -29,9 +29,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo "a72c95e5cb0d4d1df3fba628c79bc59ffad2cf683a4e47d29a956d8b9b0af24b  Atlas_Cosmosis_v4.0.0_10.1_rev9.2_pwa_deploy.zip" | sha256sum --check
+          echo "75d3149eddeec7c8f8a385cc83ba83903fd22f110aefa03bd612db9d0d6c7632  Atlas_Cosmosis_v4.0.0_10.2_rev13_pwa_deploy.zip" | sha256sum --check
           mkdir -p _stage _site
-          unzip -q Atlas_Cosmosis_v4.0.0_10.1_rev9.2_pwa_deploy.zip -d _stage
+          unzip -q Atlas_Cosmosis_v4.0.0_10.2_rev13_pwa_deploy.zip -d _stage
           test -f _stage/Atlas-Cosmosis-Web/Atlas.html
           rsync -a --exclude='.github' --exclude='.git' _stage/Atlas-Cosmosis-Web/ _site/
           test -f _site/Atlas.html
