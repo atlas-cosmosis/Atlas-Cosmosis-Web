@@ -29,7 +29,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          echo "45d36827ec9f29e9d60ce3f9e8b6482e384b4612ddcb82a38f501e732ca55c6d  Atlas_Cosmosis_v4.4.1_Pre-release_pwa_deploy.zip" | sha256sum --check
+          echo "d50e063226d62a55b99cd6556469caac7523981002fe8a2e05b4bfe25a599411  Atlas_Cosmosis_v4.4.1_Pre-release_pwa_deploy.zip" | sha256sum --check
           mkdir -p _stage _site
           unzip -q Atlas_Cosmosis_v4.4.1_Pre-release_pwa_deploy.zip -d _stage
           test -f _stage/Atlas-Cosmosis-Web/Atlas.html
