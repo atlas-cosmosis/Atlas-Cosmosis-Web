@@ -46,9 +46,9 @@ Take a break with **10 universal study games** (like *Cosmic Courier*, *Lightspe
 
 **Cosmos Flight School (`ATLAS101`)** is built in to get you up and exploring on your own in minutes.
 
-<p align="center">
-  <a href="mailto:atlas.cosmosis@gmail.com"><img src="docs/ui/request-callout.svg" alt="Our list of expeditions is expanding, and Cosmos is always on the lookout for new solar systems to explore. Have a request? Send it to atlas.cosmosis@gmail.com." width="100%"></a>
-</p>
+> **Our list of expeditions is expanding, and Cosmos is always on the lookout for new solar systems to explore.**
+>
+> Have a request? Send it to [atlas.cosmosis@gmail.com](mailto:atlas.cosmosis@gmail.com).
 
 <p align="center">
   <a href="mailto:atlas.cosmosis@gmail.com"><img src="docs/ui/btn-request.svg" alt="Request an Expedition" height="40"></a>
