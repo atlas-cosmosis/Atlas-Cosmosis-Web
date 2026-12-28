@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="96" viewBox="0 0 840 96" role="img" aria-label="Our list of expeditions is expanding, and Cosmos is always on the lookout for new solar systems to explore. Have a request? Send it to atlas.cosmosis@gmail.com.">
+  <rect x="1" y="1" width="838" height="94" rx="16" fill="#1d1b2e" stroke="#6c5ea8" stroke-width="1.5"/>
+  <text x="50%" y="39" text-anchor="middle" fill="#f1ecff" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="700">Our list of expeditions is expanding, and Cosmos is always on the lookout for new solar systems to explore.</text>
+  <text x="50%" y="67" text-anchor="middle" fill="#c7bce9" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14.5" font-weight="500">Have a request? Send it to <tspan fill="#b8a4ff" font-weight="700">atlas.cosmosis@gmail.com</tspan>.</text>
+</svg>
