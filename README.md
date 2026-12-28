@@ -1,24 +1,20 @@
 <div align="center">
-  <img src="docs/screenshots/hero-icon.png" alt="Atlas Cosmosis logo" width="104" height="104">
+  <img src="docs/screenshots/hero-icon-rounded.png" alt="Atlas Cosmosis logo" width="104" height="104">
   <h1>Atlas Cosmosis</h1>
   <p><strong>A galaxy of knowledge.</strong><br>Pick a topic. Chart a course. Explore.</p>
   <p>Blast off with your co-pilot Cosmos to solar systems full of lessons, labs, and games. Zero ads, zero paywalls, zero logins. Free forever, and 100% offline once it's on your device.</p>
 
   <p>
-    <img src="https://img.shields.io/badge/Free-Forever-9ce6c1?style=flat-square&labelColor=131a24" alt="Free Forever">
-    <img src="https://img.shields.io/badge/Ads-Zero-9ce6c1?style=flat-square&labelColor=131a24" alt="Zero Ads">
-    <img src="https://img.shields.io/badge/Logins-Zero-9ce6c1?style=flat-square&labelColor=131a24" alt="Zero Logins">
-    <img src="https://img.shields.io/badge/Offline-100%25-9ce6c1?style=flat-square&labelColor=131a24" alt="100% Offline">
+    <img src="docs/ui/pill-free.svg" alt="Free Forever" height="28">&nbsp;
+    <img src="docs/ui/pill-ads.svg" alt="Zero Ads" height="28">&nbsp;
+    <img src="docs/ui/pill-logins.svg" alt="Zero Logins" height="28">&nbsp;
+    <img src="docs/ui/pill-offline.svg" alt="100% Offline" height="28">
   </p>
 
   <p>
-    <a href="https://atlas-cosmosis.github.io/Atlas-Cosmosis-Web/">
-      <img src="https://img.shields.io/badge/Launch_Atlas_Cosmosis-9ce6c1?style=for-the-badge&logoColor=071426" alt="Launch Atlas Cosmosis">
-    </a>
-    &nbsp;
-    <a href="https://atlas-cosmosis.github.io/Supply-Station/">
-      <img src="https://img.shields.io/badge/Visit_Supply_Station-182130?style=for-the-badge&logoColor=eaf0f7" alt="Visit Supply Station">
-    </a>
+    <a href="https://atlas-cosmosis.github.io/Atlas-Cosmosis-Web/"><img src="docs/ui/btn-launch.svg" alt="Launch Atlas Cosmosis" height="42"></a>
+    &nbsp;&nbsp;
+    <a href="https://atlas-cosmosis.github.io/Supply-Station/"><img src="docs/ui/btn-supply.svg" alt="Visit Supply Station" height="42"></a>
   </p>
 </div>
 
@@ -50,10 +46,13 @@ Take a break with **10 universal study games** (like *Cosmic Courier*, *Lightspe
 
 **Cosmos Flight School (`ATLAS101`)** is built in to get you up and exploring on your own in minutes.
 
-> [!TIP]
-> **Our list of expeditions is expanding, and Cosmos is always on the lookout for new solar systems to explore.**
->
-> Have a request? Send it to [atlas.cosmosis@gmail.com](mailto:atlas.cosmosis@gmail.com).
+<p align="center">
+  <a href="mailto:atlas.cosmosis@gmail.com"><img src="docs/ui/request-callout.svg" alt="Our list of expeditions is expanding, and Cosmos is always on the lookout for new solar systems to explore. Have a request? Send it to atlas.cosmosis@gmail.com." width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="mailto:atlas.cosmosis@gmail.com"><img src="docs/ui/btn-request.svg" alt="Request an Expedition" height="40"></a>
+</p>
 
 | Code | Expedition | Level | Worlds | Lessons (Base / Hardmode) | Exclusive Games |
 | --- | --- | --- | :---: | :---: | :---: |
