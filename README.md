@@ -22,11 +22,11 @@
   <img src="docs/screenshots/hub.png" alt="Atlas Cosmosis orbital hub" width="100%">
 </p>
 
-## Your universe, your rules
+## Your universe, your data, your rules
 
 Every expedition is as unique as the topic it covers, from quick bite-sized systems to sprawling multi-world voyages.
 
-Your progress, notes, and expeditions live right on your device, and are never tracked. The only time the app goes online is when you choose to visit **Supply Station** for new expeditions, **Cosmic Radio** music packs, or themes.
+Your progress, notes, and expeditions live right on your device, and are never tracked. The only time the app goes online is when **you** choose to visit **Supply Station** for new expeditions, **Cosmic Radio** music packs, or themes.
 
 ## Tour the galaxy
 
