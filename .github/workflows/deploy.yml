@@ -16,6 +16,7 @@ concurrency:
 
 env:
   ZIP_FILE: "Atlas_Cosmosis_v4.4.3_Pre-release_rev6_pwa_deploy.zip"
+  OVERLAY_FILE: "Atlas_Cosmosis_4.4.4_overlay.zip"
 
 jobs:
   deploy:
@@ -27,19 +28,33 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unpack Atlas Cosmosis PWA ZIP
+      - name: Unpack base and apply 4.4.4 overlay
         run: |
           set -euo pipefail
           test -f "${ZIP_FILE}"
+          test -f "${OVERLAY_FILE}"
           rm -rf _site
           mkdir -p _site
           unzip -q "${ZIP_FILE}" -d _site
+          unzip -oq "${OVERLAY_FILE}" -d _site
           touch _site/.nojekyll
           test -f _site/index.html
           test -f _site/Atlas.html
           test -f _site/sw.js
           test -f _site/shell.json
-          echo "Unpacked ${ZIP_FILE} into _site successfully."
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root = Path("_site")
+          release = json.loads((root / "Release.json").read_text())
+          assert release["version"] == "4.4.4", release
+          shell = json.loads((root / "shell.json").read_text())
+          for name, (size, digest) in shell["files"].items():
+              data = (root / name).read_bytes()
+              assert len(data) == size, f"size mismatch: {name}"
+              assert hashlib.sha256(data).hexdigest() == digest, f"sha256 mismatch: {name}"
+          print(f"Verified Atlas {release['build']}: {len(shell['files'])} shell files, build {shell['build']}")
+          PY
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
