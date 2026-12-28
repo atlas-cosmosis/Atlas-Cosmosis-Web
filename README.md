@@ -3,10 +3,22 @@
   <h1>Atlas Cosmosis</h1>
   <p><strong>A galaxy of knowledge.</strong><br>Pick a topic. Chart a course. Explore.</p>
   <p>Blast off with your co-pilot Cosmos to solar systems full of lessons, labs, and games. Zero ads, zero paywalls, zero logins. Free forever, and 100% offline once it's on your device.</p>
+
   <p>
-    <a href="https://atlas-cosmosis.github.io/Atlas-Cosmosis-Web/"><strong>Launch Atlas Cosmosis</strong></a>
-    &nbsp;&middot;&nbsp;
-    <a href="https://atlas-cosmosis.github.io/Supply-Station/"><strong>Visit Supply Station</strong></a>
+    <img src="https://img.shields.io/badge/Free-Forever-9ce6c1?style=flat-square&labelColor=131a24" alt="Free Forever">
+    <img src="https://img.shields.io/badge/Ads-Zero-9ce6c1?style=flat-square&labelColor=131a24" alt="Zero Ads">
+    <img src="https://img.shields.io/badge/Logins-Zero-9ce6c1?style=flat-square&labelColor=131a24" alt="Zero Logins">
+    <img src="https://img.shields.io/badge/Offline-100%25-9ce6c1?style=flat-square&labelColor=131a24" alt="100% Offline">
+  </p>
+
+  <p>
+    <a href="https://atlas-cosmosis.github.io/Atlas-Cosmosis-Web/">
+      <img src="https://img.shields.io/badge/Launch_Atlas_Cosmosis-9ce6c1?style=for-the-badge&logoColor=071426" alt="Launch Atlas Cosmosis">
+    </a>
+    &nbsp;
+    <a href="https://atlas-cosmosis.github.io/Supply-Station/">
+      <img src="https://img.shields.io/badge/Visit_Supply_Station-182130?style=for-the-badge&logoColor=eaf0f7" alt="Visit Supply Station">
+    </a>
   </p>
 </div>
 
@@ -38,7 +50,9 @@ Take a break with **10 universal study games** (like *Cosmic Courier*, *Lightspe
 
 **Cosmos Flight School (`ATLAS101`)** is built in to get you up and exploring on your own in minutes.
 
-> **Our list of expeditions is expanding, and Cosmos is always on the lookout for new solar systems to explore.**<br>
+> [!TIP]
+> **Our list of expeditions is expanding, and Cosmos is always on the lookout for new solar systems to explore.**
+>
 > Have a request? Send it to [atlas.cosmosis@gmail.com](mailto:atlas.cosmosis@gmail.com).
 
 | Code | Expedition | Level | Worlds | Lessons (Base / Hardmode) | Exclusive Games |
