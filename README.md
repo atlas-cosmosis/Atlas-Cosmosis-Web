@@ -26,7 +26,7 @@
 
 Every expedition is as unique as the topic it covers, from quick bite-sized systems to sprawling multi-world voyages.
 
-Your progress, notes, and expeditions live right on your device, and are never tracked. The only time the app goes online is when **you** choose to visit **Supply Station** for new expeditions, **Cosmic Radio** music packs, or themes.
+Your progress, notes, and expeditions live right on your device, and are never tracked. The only time the app goes online is when **you** choose to visit the **Supply Station** for new expeditions, **Cosmic Radio** music packs, or themes.
 
 ## Tour the galaxy
 
@@ -36,7 +36,7 @@ Your progress, notes, and expeditions live right on your device, and are never t
 
 ## Arcade breaks that actually teach
 
-Take a break with **10 universal study games** (like *Cosmic Courier*, *Lightspeed Quiz*, *Fragment Recall*, and *Memory Matrix*) plus custom **exclusive games** crafted specifically for each expedition.
+Take a break with **10 universal study games** plus custom **exclusive games** crafted specifically for each expedition.
 
 <p align="center">
   <img src="docs/screenshots/games-collage.png" alt="Live gameplay collage of Cosmos World News, Lightspeed Quiz, Trophic Pulse, and Cosmos Town Planner" width="100%">
