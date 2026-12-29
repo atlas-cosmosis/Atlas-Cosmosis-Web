@@ -16,7 +16,7 @@ concurrency:
 
 env:
   ZIP_FILE: "Atlas_Cosmosis_v4.4.3_Pre-release_rev6_pwa_deploy.zip"
-  OVERLAY_FILE: "Atlas_Cosmosis_4.4.4_overlay.zip"
+  OVERLAY_FILE: "Atlas_Cosmosis_4.5.0_Pre-release_overlay.zip"
 
 jobs:
   deploy:
@@ -28,11 +28,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unpack base and apply 4.4.4 overlay
+      - name: Unpack base and apply 4.5.0 pre-release overlay
         run: |
           set -euo pipefail
           test -f "${ZIP_FILE}"
           test -f "${OVERLAY_FILE}"
+          echo 'e7052496add5439f26a724fe4e05c83b0212b59fefea04e8d5a1f9022c7bd004  Atlas_Cosmosis_4.5.0_Pre-release_overlay.zip' | sha256sum --check
           rm -rf _site
           mkdir -p _site
           unzip -q "${ZIP_FILE}" -d _site
@@ -47,7 +48,8 @@ jobs:
           from pathlib import Path
           root = Path("_site")
           release = json.loads((root / "Release.json").read_text())
-          assert release["version"] == "4.4.4", release
+          assert release["version"] == "4.5.0", release
+          assert release["channel"] == "pre-release", release
           shell = json.loads((root / "shell.json").read_text())
           for name, (size, digest) in shell["files"].items():
               data = (root / name).read_bytes()
