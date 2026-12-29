@@ -76,7 +76,7 @@ Take a break with **10 universal study games** plus custom **exclusive games** c
 | **Network** | Needed only for initial load, app updates, and optional Supply Station visits; **100% offline** after download |
 | **Privacy** | Local-first (`localStorage` + `IndexedDB`); free, zero ads, zero online accounts, zero tracking, SHA-256 package checks |
 | **Audio defaults** | Music 40%, FX 35%, Narration 80% (all adjustable independently) |
-| **Current build** | `4.5.0 (Pre-release)` (`2026-12-29`) |
+| **Current build** | `4.5.5 (Pre-release)` (`2026-12-30`) |
 | **Hosting** | GitHub Pages via GitHub Actions |
 
 </details>

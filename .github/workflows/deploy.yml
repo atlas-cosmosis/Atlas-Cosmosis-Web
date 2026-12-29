@@ -16,7 +16,7 @@ concurrency:
 
 env:
   ZIP_FILE: "Atlas_Cosmosis_v4.4.3_Pre-release_rev6_pwa_deploy.zip"
-  OVERLAY_FILE: "Atlas_Cosmosis_4.5.0_Pre-release_overlay.zip"
+  OVERLAY_FILE: "Atlas_Cosmosis_4.5.5_Pre-release_overlay.zip"
 
 jobs:
   deploy:
@@ -28,12 +28,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Unpack base and apply 4.5.0 pre-release overlay
+      - name: Unpack base and apply 4.5.5 pre-release overlay
         run: |
           set -euo pipefail
           test -f "${ZIP_FILE}"
           test -f "${OVERLAY_FILE}"
-          echo 'e7052496add5439f26a724fe4e05c83b0212b59fefea04e8d5a1f9022c7bd004  Atlas_Cosmosis_4.5.0_Pre-release_overlay.zip' | sha256sum --check
+          echo 'a655eb1e25b6701a0e2789b560dd7ba37c27fdabf5b86c31f32ef02ab593bee7  Atlas_Cosmosis_4.5.5_Pre-release_overlay.zip' | sha256sum --check
           rm -rf _site
           mkdir -p _site
           unzip -q "${ZIP_FILE}" -d _site
@@ -48,14 +48,20 @@ jobs:
           from pathlib import Path
           root = Path("_site")
           release = json.loads((root / "Release.json").read_text())
-          assert release["version"] == "4.5.0", release
+          assert release["version"] == "4.5.5", release
           assert release["channel"] == "pre-release", release
           shell = json.loads((root / "shell.json").read_text())
           for name, (size, digest) in shell["files"].items():
               data = (root / name).read_bytes()
               assert len(data) == size, f"size mismatch: {name}"
               assert hashlib.sha256(data).hexdigest() == digest, f"sha256 mismatch: {name}"
-          print(f"Verified Atlas {release['build']}: {len(shell['files'])} shell files, build {shell['build']}")
+          package = root / "Expeditions/ATLAS101 - Cosmos Flight School/Package.json"
+          manifest = json.loads(package.read_text())
+          for name, record in manifest["files"].items():
+              data = (package.parent / name).read_bytes()
+              assert len(data) == record["size"], f"package size mismatch: {name}"
+              assert hashlib.sha256(data).hexdigest() == record["sha256"], f"package hash mismatch: {name}"
+          print(f"Verified Atlas {release['build']}: {len(shell['files'])} shell files, {len(manifest['files'])} bundled expedition files, build {shell['build']}")
           PY
 
       - name: Setup Pages
