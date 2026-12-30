@@ -276,7 +276,7 @@ def exercise_item(browser, url, item, archive, manifest, expected_games, truncat
             p.route("**/Supply-Station/" + item["file"] + "*", package_response)
             for part in item.get("parts", []):
                 p.route("**/Supply-Station/" + part["file"] + "*",
-                        lambda route, record=part: part_response(route, record))
+                        lambda route, request, record=part: part_response(route, record))
             p.goto(url)
             complete_setup(p)
             host_navigation(p)
