@@ -258,7 +258,8 @@ def exercise_item(browser, url, item, archive, manifest, expected_games, truncat
         key = part["file"]
         part_attempts[key] = part_attempts.get(key, 0) + 1
         part_file = archive.parents[2] / key
-        if truncate and part_attempts[key] == 1:
+        first_part = item.get("parts", [{}])[0].get("file")
+        if truncate and key == first_part and part_attempts[key] == 1:
             with part_file.open("rb") as stream:
                 route.fulfill(body=stream.read(part["bytes"] // 2), headers=cors)
         else:
