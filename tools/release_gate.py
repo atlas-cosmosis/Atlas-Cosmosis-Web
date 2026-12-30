@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Verify the assembled Pages artifact and exercise its expedition install journeys."""
 import argparse
-import hashlib
 import io
 import json
 import re
@@ -13,57 +12,23 @@ from zipfile import ZipFile
 
 from playwright.sync_api import expect, sync_playwright
 
+from expedition_preflight import Report, digest, inspect_archive, inspect_payload, safe_path
+
 
 def require(condition, message):
     if not condition:
         raise AssertionError(message)
 
 
-def digest(data):
-    return hashlib.sha256(data).hexdigest()
-
-
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def safe_path(path):
-    return bool(path) and not re.search(r"[\\:\x00-\x1f]", path) and all(
-        part not in {"", ".", ".."} for part in path.split("/")
-    )
-
-
-EMBEDDED_MANIFEST = re.compile(
-    rb"""<script\b[^>]*\bid=["']atlas-manifest-v2["'][^>]*>(.*?)</script\s*>""",
-    re.DOTALL | re.IGNORECASE,
-)
-
-
-def verify_package(manifest, files, read, label):
-    games = set()
-    require(set(files) == set(manifest["files"]), f"{label}: payload inventory mismatch")
-    for name, pin in manifest["files"].items():
-        require(safe_path(name), f"{label}: invalid inventory path {name}")
-        data = read(name)
-        require(len(data) == pin["size"] and digest(data) == pin["sha256"],
-                f"{label}: invalid pin for {name}")
-    for edition in manifest["editions"]:
-        require(edition["entry"] in files and edition["index"] in files,
-                f"{label}: missing edition entry or index")
-        embedded = EMBEDDED_MANIFEST.findall(read(edition["entry"]))
-        require(len(embedded) == 1, f"{label}: expected one embedded manifest in {edition['entry']}")
-        book = json.loads(embedded[0])
-        require(book["id"] == edition["id"] and len(book["pages"]) == edition["lessons"],
-                f"{label}: course ID or lesson count differs from package manifest")
-        for game in book.get("customGames", []):
-            require(game["entry"] in files, f"{label}: missing game {game['entry']}")
-            preview = game.get("preview")
-            if preview and not preview.startswith("data:"):
-                prefix = f"Expeditions/{manifest['directory']}/"
-                require(preview.removeprefix(prefix) in files,
-                        f"{label}: missing preview for {game['id']}")
-            games.add(f"{manifest['id']}:{game['id']}")
-    return games
+def verified(report, label):
+    require(not report.errors, label + ":\n" + "\n".join(report.errors))
+    if report.warnings:
+        print(f"{label}: {len(report.warnings)} preflight warnings (run expedition_preflight.py for details)", flush=True)
+    return report
 
 
 def verify_site(site):
@@ -80,33 +45,30 @@ def verify_site(site):
         folder = path.parent
         files = {p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file() and p != path}
         manifest = read_json(path)
-        games = verify_package(manifest, files, lambda name: (folder / name).read_bytes(), folder.name)
-        bundled.append((manifest, games))
+        report = Report()
+        inspect_payload(manifest, files, lambda name: (folder / name).read_bytes(), report, site)
+        bundled.append((manifest, verified(report, folder.name).games))
     print(f"Host {release['build']} | shell {shell['build']} | inventory SHA-256 {digest(shell_bytes)}", flush=True)
-
-
     return bundled
 
 
-def verify_archive(station, item):
+def verify_archive(station, item, site=None):
     name = item["file"]
     require(safe_path(name) and PurePosixPath(name).parent.as_posix() == "packages/expeditions",
             f"Invalid catalogue package path: {name}")
     if item.get("parts"):
         chunks = []
+        seen = set()
         for index, part in enumerate(item["parts"], start=1):
             part_path = part["file"]
-            require(safe_path(part_path), f"{item['id']}: invalid part path")
+            require(safe_path(part_path) and PurePosixPath(part_path).parent.as_posix() == "packages/expeditions/parts"
+                    and part_path.casefold() not in seen, f"{item['id']}: invalid or duplicate part {part_path}")
+            seen.add(part_path.casefold())
             chunk = (station / part_path).read_bytes()
             require(len(chunk) == part["bytes"] and digest(chunk) == part["sha256"],
                     f"{item['id']}: download part {index} size or SHA-256 mismatch")
             chunks.append(chunk)
         data = b"".join(chunks)
-        # Supply Station assembles these verified parts into the advertised ZIP
-        # before the browser hands it to the host. Mirror that handoff in the
-        # staged checkout so the browser journey exercises the exact archive.
-        assembled_path = station / name
-        assembled_path.write_bytes(data)
         archive = io.BytesIO(data)
         source = "verified multipart download"
     else:
@@ -116,24 +78,14 @@ def verify_archive(station, item):
     require(len(data) == item["bytes"] and digest(data) == item["sha256"],
             f"{item['id']}: {source} size or SHA-256 mismatch")
     with ZipFile(archive) as package:
-        paths = [i.filename for i in package.infolist() if not i.is_dir()]
-        require(all(safe_path(p) for p in paths) and len({p.lower() for p in paths}) == len(paths),
-                f"{name}: unsafe or duplicate ZIP path")
-        manifests = [p for p in paths if p.split("/")[-1] == "Package.json"]
-        require(len(manifests) == 1, f"{name}: expected one Package.json")
-        manifest_path = manifests[0]
-        root = manifest_path.removesuffix("Package.json")
-        manifest = json.loads(package.read(manifest_path))
-        require(manifest["id"].lower() == item["id"] and manifest["version"] == item["version"],
-                f"{name}: package ID or version differs from catalogue")
-        if item.get("official") is True:
-            require(manifest["kind"] in {"official", "official-legacy"}, f"{name}: wrong package kind")
-        require(root and all(p.startswith(root) for p in paths), f"{name}: files outside package root")
-        files = {p[len(root):] for p in paths if p != manifest_path}
-        games = verify_package(manifest, files, lambda p: package.read(root + p), name)
-        # Reading each pinned file also checks its ZIP CRC.
+        report = verified(inspect_archive(package, site), name)
+    manifest = report.manifest
+    require(manifest["id"].lower() == item["id"] and manifest["version"] == item["version"],
+            f"{name}: package ID or version differs from catalogue")
+    if item.get("official") is True:
+        require(manifest["kind"] in {"official", "official-legacy"}, f"{name}: wrong package kind")
     print(f"Verified {manifest['id']} {manifest['version']} via {source} | {len(data)} bytes | {digest(data)}", flush=True)
-    return station / name, manifest, games
+    return station / name, manifest, report.games
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
@@ -239,88 +191,189 @@ def exercise_bundled(browser, url, manifest, expected_games):
         context.close()
 
 
-def exercise_item(browser, url, item, archive, manifest, expected_games, truncate):
+def open_supply(page):
+    award = page.locator("dialog.awardBadge[open] .awardContinue6")
+    if award.is_visible():
+        award.click()
+    page.evaluate("navigate('hub')")
+    page.locator('.navigatorUi [data-visit="supply"]:visible').click()
+
+
+def save_offline_and_reopen(page, manifest):
+    open_supply(page)
+    page.locator('[data-offline]:visible').first.click()
+    offline = page.get_by_role("dialog").filter(has=page.get_by_role("heading", name="Offline app"))
+    offline.get_by_role("button", name="Check download size").click()
+    offline.get_by_role("button", name="Save offline").click()
+    expect(offline.get_by_role("status")).to_contain_text("Ready offline.", timeout=90000)
+    offline.get_by_role("button", name="Close").click()
+    page.wait_for_function("()=>Boolean(navigator.serviceWorker.controller)")
+    page.context.set_offline(True)
+    try:
+        page.reload()
+        require(page.evaluate("id=>AtlasLocalPackages.ensureReady(id)", manifest["id"]),
+                f"{manifest['id']}: package did not restore with network disabled")
+        for edition in manifest["editions"]:
+            page.evaluate("id=>launch(id)", edition["id"])
+            frame = page.frame_locator("#expedition")
+            expect(frame.locator("main h1").first).to_be_visible()
+            frame.locator("main button[data-lesson]:visible").first.click()
+            lesson = frame.locator("main .lessonlayout").first
+            expect(lesson).to_be_visible()
+            figure = lesson.locator("img.lessonFigure").first
+            if figure.count():
+                # Community figures are hydrated by an asynchronous host message.
+                handle = figure.element_handle()
+                frame_owner = handle.owner_frame()
+                require(frame_owner is not None, f"{edition['id']}: lesson frame detached")
+                frame_owner.wait_for_function("(img)=>img.complete && img.naturalWidth>0", arg=handle, timeout=8000)
+                require(figure.evaluate("async img=>{await img.decode();return img.naturalWidth>0}"),
+                        f"{edition['id']}: first lesson figure failed offline")
+            page.locator("#returnFlight").evaluate("(el)=>el.click()")
+            page.wait_for_function("()=>!active")
+    finally:
+        page.context.set_offline(False)
+
+
+def record_update_progress(page, previous, current):
+    common_ids = {edition["id"] for edition in previous["editions"]} & {
+        edition["id"] for edition in current["editions"]
+    }
+    progress = {}
+    for edition_id in sorted(common_ids):
+        page.evaluate("id=>launch(id)", edition_id)
+        frame = page.frame_locator("#expedition")
+        frame.locator("main button[data-lesson]:visible").first.click()
+        lesson = frame.locator("main .lessonlayout").first
+        expect(lesson).to_be_visible()
+        first = frame.locator("script#atlas-manifest-v2").evaluate(
+            "document => JSON.parse(document.textContent).pages[0]"
+        )
+        frame.locator(f'#mission button[data-answer="{first["answer"]}"]').click()
+        page.wait_for_function("([id,lesson])=>snapshots[id]?.ids?.includes(lesson)", arg=[edition_id, first["id"]])
+        progress[edition_id] = first["id"]
+        page.locator("#returnFlight").evaluate("(el)=>el.click()")
+        page.wait_for_function("()=>!active")
+    if not progress:
+        print(f"Update {current['id']}: no unchanged edition IDs for progress comparison", flush=True)
+    return progress
+
+
+def exercise_item(browser, url, item, archive, manifest, expected_games, truncate, previous=None):
     errors = []
     cors = {"access-control-allow-origin": "*"}
-    attempts = 0
-    part_attempts = {}
+    chosen, chosen_archive = item, archive
+    attempts = []
+    cut = False
 
-    def package_response(route):
-        nonlocal attempts
-        attempts += 1
-        if truncate and attempts == 1:
-            with archive.open("rb") as stream:
-                route.fulfill(body=stream.read(item["bytes"] // 2), headers=cors)
+    def serve(route):
+        path = route.request.url.split("?", 1)[0].split("/Supply-Station/", 1)[1]
+        parts = chosen.get("parts", [])
+        sources = {p["file"]: (chosen_archive.parents[2] / p["file"], p["bytes"]) for p in parts}
+        if not parts:
+            sources[chosen["file"]] = (chosen_archive, chosen["bytes"])
+        attempts.append(path)
+        if path not in sources:
+            route.fulfill(status=404, body="Not a published download for this listing", headers=cors)
+            return
+        source, count = sources[path]
+        first_file = parts[0]["file"] if parts else chosen["file"]
+        if cut and path == first_file:
+            with source.open("rb") as stream:
+                route.fulfill(body=stream.read(count // 2), headers=cors)
         else:
-            route.fulfill(path=archive, headers=cors)
+            route.fulfill(path=source, headers=cors)
 
-    def part_response(route, part):
-        key = part["file"]
-        part_attempts[key] = part_attempts.get(key, 0) + 1
-        part_file = archive.parents[2] / key
-        first_part = item.get("parts", [{}])[0].get("file")
-        if truncate and key == first_part and part_attempts[key] == 1:
-            with part_file.open("rb") as stream:
-                route.fulfill(body=stream.read(part["bytes"] // 2), headers=cors)
-        else:
-            route.fulfill(path=part_file, headers=cors)
-
-    context = None
-    try:
-        def launch_supply_page():
-            ctx = browser.new_context(viewport=dict(width=VIEWPORTS[0][0], height=VIEWPORTS[0][1]))
+    def launch_supply_page():
+        ctx = browser.new_context(viewport=dict(width=VIEWPORTS[0][0], height=VIEWPORTS[0][1]))
+        try:
             p = ctx.new_page()
             p.set_default_timeout(20000)
             p.on("pageerror", lambda error: errors.append(str(error)))
+            award = p.locator("dialog.awardBadge[open] .awardContinue6")
+            p.add_locator_handler(award, lambda: award.click())
             p.route("**/Supply-Station/catalog.json*", lambda route: route.fulfill(
-                json={"schemaVersion": 1, "items": [item]}, headers=cors))
-            p.route("**/Supply-Station/" + item["file"] + "*", package_response)
-            for part in item.get("parts", []):
-                p.route("**/Supply-Station/" + part["file"] + "*",
-                        lambda route, request, record=part: part_response(route, record))
+                json={"schemaVersion": 1, "items": [chosen]}, headers=cors))
+            p.route("**/Supply-Station/packages/expeditions/**", serve)
             p.goto(url)
             complete_setup(p)
             host_navigation(p)
-            p.evaluate("navigate('hub')")
-            p.locator('.navigatorUi [data-visit="supply"]:visible').click()
-            p.locator("[data-browse-supplies][data-expeditions]:visible").click()
-            p.get_by_role("button", name="Connect", exact=True).click()
             return ctx, p
+        except Exception:
+            ctx.close()
+            raise
 
-        context, page = launch_supply_page()
-
-        def install():
-            page.get_by_role("button", name="Download and install").click()
-            page.locator(".supplyInstallConfirm button[value=accept]").click()
-
-        install()
-        if truncate:
-            page.get_by_text(re.compile("Download .*incomplete\\.", re.I)).wait_for()
+    def install(page, kind, update=False, incomplete=False):
+        attempts.clear()
+        open_supply(page)
+        page.locator("[data-browse-supplies][data-expeditions]:visible").click()
+        page.get_by_role("button", name="Connect", exact=True).click()
+        if update:
+            page.locator(".catalogPanel [data-mode=Updates]").click()
+        page.get_by_role("button", name="Update" if update else "Download and install", exact=True).click()
+        page.locator(".supplyInstallConfirm button[value=accept]").click()
+        parts = chosen.get("parts", [])
+        expected = [p["file"] for p in parts] if parts else [chosen["file"]]
+        status = page.locator('.catalogPanel > p[role="status"]:not(:empty)')
+        if incomplete:
+            status.wait_for(timeout=90000)
+            require(attempts == expected[:1], f"{chosen['id']}: wrong route for interrupted transfer: {attempts}")
+            require(re.search(r"Download .*incomplete\.", status.inner_text(), re.I),
+                    f"{chosen['id']}: incomplete package result: {status.inner_text()}")
             require(not page.evaluate("id=>catalog.some(book=>book.systemId===id)", manifest["id"]),
                     "Truncated archive entered catalogue")
-            # The PWA service worker may cache a failed same-origin test route.
-            # Retry from a clean browser context while preserving the exact
-            # product assertion that the partial package was not installed.
-            context.close()
-            context, page = launch_supply_page()
-            install()
-        status = page.locator('.catalogPanel > p[role="status"]:not(:empty)')
-        if manifest["kind"] == "community":
+            return
+        if kind == "community":
             confirm = page.get_by_role("dialog", name="Install community expeditions?")
             confirm.or_(status).first.wait_for(timeout=90000)
             if confirm.is_visible():
                 confirm.get_by_role("button", name="Install", exact=True).click()
         status.wait_for(timeout=90000)
-        require(status.inner_text() == item["title"] + " installed.", f"Install result: {status.inner_text()}")
+        require(attempts == expected,
+                f"{chosen['id']}: expected only {expected}, requested {attempts}")
+        require(status.inner_text() == chosen["title"] + " installed.", f"Install result: {status.inner_text()}")
         page.locator(".catalogPanel header button").click()
+
+    context = None
+    progress = {}
+    try:
+        if truncate:
+            cut = True
+            context, page = launch_supply_page()
+            install(page, manifest["kind"], incomplete=True)
+            print(f"Transfer PASS {manifest['id']}: incomplete download rejected", flush=True)
+            context.close()
+            context = None
+            cut = False
+        if previous:
+            chosen, chosen_archive, previous_manifest = previous
+        context, page = launch_supply_page()
+        install(page, previous_manifest["kind"] if previous else manifest["kind"])
+        if previous:
+            page.reload()
+            require(page.evaluate("id=>AtlasLocalPackages.ensureReady(id)", manifest["id"]),
+                    "Previous edition did not restore before update")
+            progress = record_update_progress(page, previous_manifest, manifest)
+            chosen, chosen_archive = item, archive
+            install(page, manifest["kind"], update=True)
         page.reload()
         require(page.evaluate("[state.prefs.volume,state.prefs.fxVolume,state.prefs.narrationVolume]") == [0, 21, 62],
                 "Audio preferences did not survive reload")
         require(page.evaluate("id=>AtlasLocalPackages.ensureReady(id)", manifest["id"]),
                 "Expedition did not restore after reload")
+        require(page.evaluate("id=>localStorage.getItem('atlasPanel.pack.'+id)", item["id"]) == item["sha256"],
+                "Reload did not retain the exact installed catalogue hash")
+        for edition_id, lesson_id in progress.items():
+            require(page.evaluate("([id,lesson])=>snapshots[id]?.ids?.includes(lesson)", [edition_id, lesson_id]),
+                    f"{edition_id}: fragment {lesson_id} did not survive update and reload")
+        if previous:
+            print(f"Update PASS {manifest['id']}: {previous[0]['version']} to {item['version']}"
+                  f", progress retained in {len(progress)} editions", flush=True)
         games = exercise_editions_and_games(page, manifest, expected_games)
+        save_offline_and_reopen(page, manifest)
         require(not errors, "Browser page errors: " + " | ".join(errors))
-        print(f"Browser PASS {manifest['id']}: install, reload, {len(VIEWPORTS)} sizes, {len(games)} game exits", flush=True)
+        print(f"Browser PASS {manifest['id']}: install, reload, offline reopen, {len(VIEWPORTS)} sizes, {len(games)} game exits",
+              flush=True)
     finally:
         if context:
             context.close()
@@ -330,6 +383,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site", type=Path, required=True, help="Assembled Pages upload directory")
     parser.add_argument("--station", type=Path, required=True, help="Pinned Supply Station checkout or staged output")
+    parser.add_argument("--previous-station", type=Path, help="Previous Station checkout for exact update checks")
     parser.add_argument("--chromium", type=Path, help="Optional installed Chromium executable")
     parser.add_argument("--only", action="append", default=[], help="Limit browser tests to this catalogue ID. Repeatable.")
     args = parser.parse_args()
@@ -341,12 +395,27 @@ def main():
     items = [item for item in catalogue["items"] if item["type"] == "expedition"]
     require(items and len(items) == len({item["id"] for item in items}), "Missing or duplicate expedition listings")
     require(set(args.only) <= ({item["id"] for item in items} | {manifest["id"].lower() for manifest, _ in bundled}), "Unknown --only expedition ID")
-    cases = [(item, *verify_archive(args.station, item)) for item in items]
+    cases = [(item, *verify_archive(args.station, item, args.site)) for item in items]
     if args.only:
         print(f"Targeted browser run: {', '.join(args.only)}", flush=True)
         cases = [case for case in cases if case[0]["id"] in args.only]
         bundled = [case for case in bundled if case[0]["id"].lower() in args.only]
 
+    previous = {}
+    if args.previous_station:
+        prior_catalogue = read_json(args.previous_station / "catalog.json")
+        require(prior_catalogue.get("schemaVersion") == 1, "Unexpected previous Station catalogue schema")
+        old = {item["id"]: item for item in prior_catalogue["items"] if item["type"] == "expedition"}
+        for item, _, _, _ in cases:
+            prior = old.get(item["id"])
+            if prior and prior["sha256"] != item["sha256"]:
+                prior_archive, prior_manifest, _ = verify_archive(args.previous_station, prior, args.site)
+                previous[item["id"]] = (prior, prior_archive, prior_manifest)
+        print("Exact update cases: " + (", ".join(previous) or "none in the selected catalogues"), flush=True)
+    else:
+        print("Exact update cases not run: supply --previous-station", flush=True)
+
+    single = next((item["id"] for item, *_ in cases if not item.get("parts")), None)
     handler = partial(QuietHandler, directory=args.site.resolve())
     failures = []
     with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as playwright:
@@ -362,9 +431,11 @@ def main():
                     except Exception as error:
                         failures.append(manifest["id"])
                         print(f"Browser FAIL bundled {manifest['id']}: {error}", flush=True)
-                for index, (item, archive, manifest, expected_games) in enumerate(cases):
+                for item, archive, manifest, expected_games in cases:
                     try:
-                        exercise_item(browser, url, item, archive, manifest, expected_games, truncate=index == 0)
+                        exercise_item(browser, url, item, archive, manifest, expected_games,
+                                      truncate=bool(item.get("parts")) or item["id"] == single,
+                                      previous=previous.get(item["id"]))
                     except Exception as error:
                         failures.append(item["id"])
                         print(f"Browser FAIL {item['id']}: {error}", flush=True)

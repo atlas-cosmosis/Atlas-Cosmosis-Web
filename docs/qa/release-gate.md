@@ -1,19 +1,49 @@
-# Run the Atlas Cosmosis release gate
+# Atlas Cosmosis expedition preflight and release gate
 
-The gate uses the **assembled Pages directory** and the **matching Supply Station checkout**. For GitHub Actions, set the host repository variable `SUPPLY_STATION_COMMIT` to the complete 40 character commit SHA from Supply Station. The workflow checks out that revision and runs the gate on `_site` before uploading that same directory to Pages. Supply Station must contain its generated `catalog.json` and the original archives at the exact paths in the catalogue. Use a staged checkout with those files when developing locally.
+## Before submitting an expedition
 
-From the host repository root:
+From the host repository root, run the author check against the **final ZIP** and the **assembled version of Atlas Cosmosis that will install it**.
+
+```bash
+python3 tools/expedition_preflight.py --strict --site /path/to/assembled-host /path/to/EXPEDITION.zip
+```
+
+The command uses Python’s standard library. Pass several ZIPs to check a batch. It reports the relevant file or lesson and exits with code 1 on errors. Strict mode also fails on warnings, including embedded and index data drift, undeclared cabinet previews and literal online assets. For existing releases, omit `--strict` to see warnings while still failing on errors. Use strict mode for new or edited ZIPs.
+
+The command checks the ZIP root, package version and schema, file inventory and byte pins, edition structure, lesson IDs and lengths, answers, declared lesson visuals, literal HTML media and script references, cabinet paths and recognised community game descriptors. With `--site`, it resolves shared host asset paths and checks exact case. Review the lesson figures and open the cabinets to confirm that figures teach the relevant text and each preview shows the actual game. Browser tests cover runtime asset resolution. Dynamically constructed asset URLs, dependencies inside CSS and factual accuracy need separate review.
+
+## Before publishing
+
+Use the assembled Pages directory and the exact Supply Station checkout pinned for that release. For an upgrade test, also retain the prior Station checkout and its archive files.
 
 ```bash
 python3 -m pip install -r tools/requirements-release.txt
 python3 -m playwright install chromium
-python3 tools/release_gate.py --site /path/to/assembled-host --station /path/to/Supply-Station
+python3 tools/release_gate.py \
+  --site /path/to/assembled-host \
+  --station /path/to/candidate-Supply-Station \
+  --previous-station /path/to/previous-Supply-Station
 ```
 
-Use `--chromium /path/to/chromium` for an existing browser executable. Use `--only astr101` for a focused browser rerun. The focused run still verifies every expedition archive in the supplied catalogue. An unrestricted browser run is required for the Pages workflow.
+Use `--chromium /path/to/chromium` for an existing executable. `--only astr101` limits browser journeys to the selected ID and still preflights the complete supplied expedition catalogue. Leave out `--only` for release runs. The runner logs whether upgrade coverage ran. Without the previous Station checkout, install and offline coverage still run.
 
-The gate records the host release, shell build, shell inventory SHA-256, catalogue SHA-256, and each expedition ZIP hash. It verifies all shell pins, bundled expedition inventories, published expedition inventory and catalogue agreement, edition IDs and lesson counts, and declared game and preview files. A fresh Chromium profile for each listed expedition exercises setup, the Radio and Settings sequence, Supply Station install, reload, edition entry across five viewport sizes, and launch and exit for every declared exclusive game. The bundled Flight School run checks both editions and its exclusive games. The first browser case also checks that a truncated transfer leaves the catalogue unchanged and a subsequent download succeeds. The runner serves the actual candidate files on localhost and routes Supply Station requests to the pinned catalogue records and archives. Errors and failed journeys produce a failing command.
+| Stage | Evidence |
+| --- | --- |
+| Static verification | Host and shell build IDs, shell inventory pins, Station catalogue hash, exact archive sizes and hashes, bundled and downloadable expedition preflight |
+| Multipart delivery | Chromium requests each declared part in order. The test server serves those original parts and returns 404 for a full ZIP on a multipart listing. A truncated first part and a truncated single-file download must leave the fresh catalogue unchanged. |
+| Upgrade | Install the previous archive, recover the first fragment in each unchanged edition, update through Supply Station, reload, and confirm the new catalogue hash and retained fragments. Run this for changed archives that have matching prior IDs. |
+| Install and launch | Fresh profiles exercise onboarding, audio sliders, host navigation, Supply Station confirmation, install, and reload. Both editions are opened at five viewport sizes. Each declared exclusive game launches and exits. |
+| Offline | Save the app through its offline controls, disable network in Chromium, reload, launch both editions and open a lesson. Decode its figure when the renderer displays one. |
 
-Record the physical-device acceptance run separately. Open the installed Android Brave PWA and Surface Go Chromium PWA in both orientations. Record the host build, active offline shell build, catalogue revision, and package SHA-256. Check live install, update from the previous release, offline launch after reopen, reset with a disposable profile, touch dragging, mobile keyboard, 140% text, and game completion. Check Firefox and WebKit manually or in their own browser runs. A Chromium automation pass leaves these device and browser checks open.
+Test the installed Android Brave PWA and Surface Go Chromium PWA separately in both orientations. Cover update across two actual deployments, restart while offline, touch dragging, 140% text, disposable-profile factory reset, and game completion. Keep separate Firefox and WebKit results. Record host build, active shell build, catalogue revision, package hash, viewport and the first failing interaction. This expedition gate covers expedition downloads. The full Station catalogue generator check covers radio packs and themes separately.
 
-For a failing package, keep the first failing operation, viewport, package SHA-256 and exact message. For an installed PWA failure, capture the active and available shell builds from Install & update and keep the actual downloaded ZIP before resetting or refreshing the device.
+## Community media regression check
+
+The gate reproduced the blank INFR237 lesson image with the image file present and decodable in the ZIP. The affected 4.5.7 shell replaced community package image paths with host-owned Blob URLs. The sandboxed expedition frame could not read those URLs. The updated shared runtime keeps community media paths for the existing local media bridge, which serves media from installed bytes. Its cache now verifies the current stored file before reusing a prior response.
+
+The handoff includes `Host_4.5.7_Candidate/Core/SharedPlatform.js`, `Host_4.5.7_Candidate/Core/ExpeditionRenderers.js`, and their matching `shell.json`. Apply the three files to the exact 4.5.7 assembled baseline for the local retest. When promoting a later candidate, regenerate the shell inventory for its complete Pages tree. Apply the host files before building the deployment overlay. The INFR237 test uses its existing Station package.
+
+```bash
+python3 tools/release_gate.py --site /path/to/assembled-host \
+  --station /path/to/candidate-Supply-Station --only infr237
+```

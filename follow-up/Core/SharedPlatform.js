@@ -333,26 +333,9 @@ function prepareCommunityDocument5(html,path){
    return out;
   }
   if(path.split('/')[2]==='Exclusive')html=renderGame(html);
-  const base=path.split('/').slice(0,-1).join('/');
-  const types={png:'image/png',webp:'image/webp',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',svg:'image/svg+xml',ogg:'audio/ogg',mp3:'audio/mpeg',wav:'audio/wav'};
-  const replacements=new Map();
-  const useBlob=location.protocol==='http:'||location.protocol==='https:';
-  function mediaURL(relative){
-    if(!packagePath5(relative))return relative;
-    if(!useBlob)return relative;
-    if(replacements.has(relative))return replacements.get(relative);
-    const ext=relative.split('.').at(-1).toLowerCase();
-    const type=types[ext];
-    const file=Object.hasOwn(types,ext)&&sharedFiles.get(base+'/'+relative);
-    if(!file)return relative;
-    const url=URL.createObjectURL(file.slice(0,file.size,type));
-    figureURLs.push(url);replacements.set(relative,url);
-    return url;
-  }
-  const withMedia=html.replace(/\b(src|poster)=(["'])([^"'<>]+)\2/g,(_,key,quote,url)=>key+'='+quote+mediaURL(url)+quote)
-    .replace(/"src":"([^"<>]+)"/g,(_,url)=>'"src":"'+mediaURL(url)+'"');
-
-  const withRuntime=withMedia.replace(/<script\s+src=(["'])(?:\.\.\/){2,3}([^"']+)\1[^>]*><\/script>/gi,(tag,quote,name)=>{
+  // Community frames have an opaque origin. Their media bridge resolves
+  // package paths from local storage without using host-owned blob URLs.
+  const withRuntime=html.replace(/<script\s+src=(["'])(?:\.\.\/){2,3}([^"']+)\1[^>]*><\/script>/gi,(tag,quote,name)=>{
     const source=name==='Core/ExpeditionClient.js'?clientSource:name==='Assets/CosmosArtwork.js'?(typeof art!=='undefined'?'const art='+JSON.stringify(art)+';':''):Object.hasOwn(communityRuntime,name)&&communityRuntime[name];
     return source&&name.endsWith('.js')?'<script>'+source.replace(/<\/script/gi,'<\\/script')+'</script>':tag;
   }).replace(/<link\s+rel=(["'])stylesheet\1\s+href=(["'])(?:\.\.\/){2,3}([^"']+)\2[^>]*>/gi,(tag,rel,quote,name)=>{
@@ -377,11 +360,18 @@ window.addEventListener('message',e=>{
  const ext=req.split('.').at(-1).toLowerCase();
  const mime={png:'image/png',webp:'image/webp',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',svg:'image/svg+xml',ogg:'audio/ogg',mp3:'audio/mpeg',wav:'audio/wav'}[ext];
  if(!mime)return;
- if(lazyMediaCache.has(full)){e.source.postMessage({atlasMedia:req,dataUrl:lazyMediaCache.get(full)},'*');return}
  const file=sharedFiles.get(full);
  if(!file)return;
+ const cached=lazyMediaCache.get(full);
+ if(cached?.file===file){e.source.postMessage({atlasMedia:req,dataUrl:cached.dataUrl},'*');return}
  const fr=new FileReader();
- fr.onload=()=>{const dataUrl=String(fr.result||'');if(dataUrl){if(lazyMediaCache.size>120)lazyMediaCache.clear();lazyMediaCache.set(full,dataUrl);try{e.source.postMessage({atlasMedia:req,dataUrl},'*')}catch{}}};
+ fr.onload=()=>{
+  const dataUrl=String(fr.result||'');
+  if(!dataUrl||sharedFiles.get(full)!==file)return;
+  if(lazyMediaCache.size>120)lazyMediaCache.clear();
+  lazyMediaCache.set(full,{file,dataUrl});
+  try{e.source.postMessage({atlasMedia:req,dataUrl},'*')}catch{}
+ };
  fr.readAsDataURL(file.slice(0,file.size,mime));
 });
 
@@ -443,14 +433,19 @@ function installLocalMedia(game,legacy,needsFont){
   if(!raw||/^(?:data:|blob:|https?:|file:|\/)/i.test(raw))return;
   if(!/\.(?:webp|png|jpe?g|gif|svg|ogg|mp3|wav)$/i.test(raw))return;
   el.setAttribute('data-atlas-rel',raw);
-  if(mediaCache.has(raw)){el.src=mediaCache.get(raw);return}
+  if(mediaCache.has(raw)){
+   const url=mediaCache.get(raw);
+   if(el.getAttribute('src')!==url)el.src=url;
+   return;
+  }
   if(!mediaWait.has(raw)){mediaWait.set(raw,new Set());try{parent.postMessage({atlasMedia:raw},'*')}catch{}}
   mediaWait.get(raw).add(el);
  }
  function scanMedia(root){
   if(!root||!root.querySelectorAll)return;
-  if(root.matches&&root.matches('img[src],audio[src],source[src]'))resolveMediaEl(root);
-  root.querySelectorAll('img[src],audio[src],source[src]').forEach(resolveMediaEl);
+  const selector='img[src],img[data-atlas-rel],audio[src],source[src]';
+  if(root.matches&&root.matches(selector))resolveMediaEl(root);
+  root.querySelectorAll(selector).forEach(resolveMediaEl);
  }
  addEventListener('message',e=>{
   if(e.source!==parent||!e.data||typeof e.data.atlasMedia!=='string'||typeof e.data.dataUrl!=='string')return;
@@ -515,6 +510,7 @@ function installLocalMedia(game,legacy,needsFont){
 async function localMedia(html,path,bucket=figureURLs){
  const prefix=path.slice(0,path.lastIndexOf('/')+1);
  const dir=path.split('/')[1];
+ if([...communityPackages5.values()].some(p=>p.directory===dir))return html;
  const official=Object.values(OFFICIAL_PACKAGES).some(p=>p.directory===dir)||[...trustedOfficialPackages5.values()].some(p=>p.directory===dir);
  if(official){
   const scripts=[...html.matchAll(/<script\b[^>]*\bsrc\s*=\s*["']([^"'<>\n]{1,1999})["'][^>]*>\s*<\/script>/gi)];
