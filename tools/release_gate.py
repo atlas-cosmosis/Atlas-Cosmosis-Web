@@ -223,7 +223,8 @@ def exercise_editions_and_games(page, manifest, expected_games):
 
 
 def exercise_bundled(browser, url, manifest, expected_games):
-    page = browser.new_page(viewport={"width": 390, "height": 844})
+    context = browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
+    page = context.new_page()
     page.set_default_timeout(20000)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -234,11 +235,12 @@ def exercise_bundled(browser, url, manifest, expected_games):
         require(not errors, "Browser page errors: " + " | ".join(errors))
         print(f"Browser PASS bundled {manifest['id']}: {len(VIEWPORTS)} sizes, {len(games)} game exits", flush=True)
     finally:
-        page.close()
+        context.close()
 
 
 def exercise_item(browser, url, item, archive, manifest, expected_games, truncate):
-    page = browser.new_page(viewport=dict(width=VIEWPORTS[0][0], height=VIEWPORTS[0][1]))
+    context = browser.new_context(viewport=dict(width=VIEWPORTS[0][0], height=VIEWPORTS[0][1]), service_workers="block")
+    page = context.new_page()
     page.set_default_timeout(20000)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -294,7 +296,7 @@ def exercise_item(browser, url, item, archive, manifest, expected_games, truncat
         require(not errors, "Browser page errors: " + " | ".join(errors))
         print(f"Browser PASS {manifest['id']}: install, reload, {len(VIEWPORTS)} sizes, {len(games)} game exits", flush=True)
     finally:
-        page.close()
+        context.close()
 
 
 def main():
