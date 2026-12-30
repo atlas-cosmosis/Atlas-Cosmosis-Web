@@ -1,6 +1,6 @@
 {
   "format": "atlas-shell-v1",
-  "build": "9456852625ce45b6",
+  "build": "0a510c8726f6c193",
   "files": {
     "Assets/Arcade/ball.webp": [
       9148,
@@ -443,8 +443,8 @@
       "3856f20a14ddcf8b8a95c1ab3ab8553b43476dba95c5c3619a4a842ea306fe18"
     ],
     "Core/HostSupplyAndSettings.js": [
-      74505,
-      "69c5bccbc0efc9e3f64ab9a704cb9ee599e38b45c746bab19fc8293e6d8d181f"
+      74270,
+      "30f7ec3c05376f439b5919c8c6087c16e7b90dbed35ad8d392794496bc10847c"
     ],
     "Core/MissionBriefing.js": [
       5726,

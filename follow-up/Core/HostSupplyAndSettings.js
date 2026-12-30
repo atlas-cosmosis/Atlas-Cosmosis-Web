@@ -298,7 +298,7 @@ window.suppliesUi=()=>`<section class="libraryUi depot supplyDepot">
 </section>`;
 function dialog(){
  const d=document.createElement('dialog');d.className='catalogPanel';d.setAttribute('aria-label','Online supplies');
- d.innerHTML=`<header><img src="Assets/Shared/Navigator/supply.webp" alt=""><h2>Supply Station</h2><input type="search" aria-label="Search supplies" placeholder="Search supplies"><button type="button" aria-label="Close" autofocus>Close</button></header>
+ d.innerHTML=`<header><img src="Assets/Shared/Navigator/supply.webp" alt=""><h2>Supply Station</h2><input type="search" aria-label="Search supplies" placeholder="Search supplies"><button type="button" aria-label="Close">Close</button></header>
  <nav aria-label="Supply type">${[['','All'],['expedition','Expeditions'],['music','Cosmic Radio'],['theme','Themes'],['misc','Miscellaneous']].map(([k,v])=>'<button type="button" data-kind="'+k+'">'+(catIcons[k]||'')+'<span>'+v+'</span></button>').join('')}</nav>
  <nav aria-label="Availability">${['Latest','Available','Updates','Installed'].map(x=>'<button type="button" data-mode="'+x+'">'+x+'</button>').join('')}</nav>
  <div class="supplyInstallProgress" hidden><strong role="status"></strong><progress aria-label="Download progress"></progress><small></small></div>
@@ -314,7 +314,11 @@ function validItem(i){
   typeof i.title==='string'&&typeof i.description==='string'&&typeof i.version==='string'&&
   /^packages\/(expeditions|music|themes)\/[A-Za-z0-9][A-Za-z0-9._-]*$/.test(i.file)&&
   i.file.startsWith('packages/'+({expedition:'expeditions',music:'music',theme:'themes'}[i.type])+'/')&&
-  Number.isSafeInteger(i.bytes)&&i.bytes>0&&i.bytes<=limits[i.type]&&/^[a-f0-9]{64}$/.test(i.sha256)
+  Number.isSafeInteger(i.bytes)&&i.bytes>0&&i.bytes<=limits[i.type]&&/^[a-f0-9]{64}$/.test(i.sha256)&&
+  (!Object.hasOwn(i,'parts')||Array.isArray(i.parts)&&i.parts.length>1&&i.parts.length<=32&&
+   i.parts.every(p=>p&&typeof p.file==='string'&&/^packages\/expeditions\/parts\/[A-Za-z0-9][A-Za-z0-9._-]*$/.test(p.file)&&
+    Number.isSafeInteger(p.bytes)&&p.bytes>0&&p.bytes<=8*1024*1024&&/^[a-f0-9]{64}$/.test(p.sha256))&&
+   i.parts.reduce((n,p)=>n+p.bytes,0)===i.bytes)
 }
 
 function confirmSupply(item,size,action,unverified){
@@ -345,11 +349,10 @@ function supplyProgress(status,item){
  const panel=status.previousElementSibling;
  const stage=panel.querySelector('strong'), progress=panel.querySelector('progress'), detail=panel.querySelector('small');
  panel.hidden=false;
- let transferred=0;
  return (name,bytes)=>{
   if(stage.textContent!==name)stage.textContent=name;
-  if(bytes===undefined){progress.hidden=true;progress.removeAttribute('value')}
-  else{transferred=Math.max(transferred,bytes);progress.hidden=false;progress.value=transferred;bytes=transferred}
+  if(bytes===undefined)progress.removeAttribute('value');
+  else progress.value=bytes;
   progress.max=item.bytes;
   detail.textContent=bytes===undefined?item.title:
     Math.floor(bytes/item.bytes*100)+'% · '+(bytes/1e6).toFixed(1)+' / '+(item.bytes/1e6).toFixed(1)+' MB';
@@ -359,17 +362,22 @@ const paintSupplyStage=()=>new Promise(resolve=>setTimeout(resolve,40));
 
 async function download(i,report){
  if(!validItem(i))throw Error('Invalid catalogue entry.');
- const response=await fetch(new URL(i.file+'?v='+i.sha256.slice(0,12),base),{credentials:'omit',redirect:'error'});
- if(!response.ok||!response.body)throw Error('Download failed.');
- // HTTP Content-Length may describe compressed bytes. Bound and hash the decoded stream.
- const reader=response.body.getReader(),chunks=[];let bytes=0;
- async function readChunk(){
-  try{return await reader.read()}
-  catch{throw Error('Download was interrupted. Choose Download and install to start again.')}
+ const chunks=[];let bytes=0;
+ const sources=i.parts||[{file:i.file,bytes:i.bytes,sha256:i.sha256}];
+ for(let index=0;index<sources.length;index++){
+  const part=sources[index];
+  const response=await fetch(new URL(part.file+'?v='+part.sha256.slice(0,12),base),{credentials:'omit',redirect:'error'});
+  if(!response.ok||!response.body)throw Error((i.parts?'Download part '+(index+1)+' failed.':'Download failed.'));
+  // Bound and verify each decoded stream before retaining it for assembly.
+  const reader=response.body.getReader(),piece=[];let partBytes=0;
+  while(true){const {done,value}=await reader.read();if(done)break;partBytes+=value.length;
+   if(partBytes>part.bytes){await reader.cancel();throw Error('Download part exceeds expected size.')}piece.push(value)}
+  if(partBytes!==part.bytes)throw Error(i.parts?'Download part is incomplete.':'Download is incomplete.');
+  const partBlob=new Blob(piece);
+  if(await AtlasSHA256.digest(await partBlob.arrayBuffer())!==part.sha256)throw Error(i.parts?'Download part checksum failed.':'Download checksum failed.');
+  chunks.push(partBlob);bytes+=partBytes;report('Downloading',bytes);
  }
- while(true){const {done,value}=await readChunk();if(done)break;bytes+=value.length;
-  if(bytes>i.bytes){await reader.cancel();throw Error('Download exceeds expected size.')}chunks.push(value);report('Downloading',bytes)}
- if(bytes!==i.bytes)throw Error('Download is incomplete. Received '+(bytes/1e6).toFixed(1)+' of '+(i.bytes/1e6).toFixed(1)+' MB. Choose Download and install to start again.');
+ if(bytes!==i.bytes)throw Error('Download is incomplete.');
  const blob=new Blob(chunks);
  report('Verifying download');
  await paintSupplyStage();
@@ -393,17 +401,10 @@ async function install(i,status){
    report('Extracting expedition');
    await paintSupplyStage();
    const files=await window.unpackExpedition(file,trustOpts);
-   const manifests=files.filter(entry=>entry.name==='Package.json');
-   if(manifests.length!==1)throw Error('Supply Station downloads must contain one expedition manifest.');
-   const manifest=JSON.parse(await manifests[0].text());
-   if(manifest.id?.toLowerCase()!==i.id||manifest.version!==i.version)
-    throw Error('The downloaded expedition does not match this catalogue listing. Please refresh the catalogue.');
-   if(i.official===true&&!['official','official-legacy'].includes(manifest.kind))
-    throw Error('The catalogue marks this expedition as official, but its manifest does not.');
    await AtlasLocalPackages.inventoryReady;
    report('Installing expedition');
    await paintSupplyStage();
-   if(!await scanFiles(files,trustOpts))throw Error((scanRegistry5.lastError||'Installation cancelled.').replace(/\.+$/,''));
+   if(!await scanFiles(files,trustOpts))throw Error(scanRegistry5.lastError||'Installation cancelled.');
    state.prefs.expeditionDownloaded=true;save();
    if(typeof checkPatches==='function')checkPatches();
   }else if(i.type==='music'){
@@ -454,7 +455,7 @@ async function browse(category=""){
  if(!await AtlasButtons.confirm({title:'Connect to Supply Station?',message:'Atlas Cosmosis will retrieve the online catalogue from atlas-cosmosis.github.io. Your notes and progress stay on this device.',accept:'Connect'}))return;
  const {d,status,list}=dialog();
  try{
-  const response=await fetch(base+'catalog.json',{credentials:'omit',cache:'no-store',redirect:'error'});
+  const response=await fetch(base+'catalog.json?release=400c7',{credentials:'omit',cache:'no-cache',redirect:'error'});
   if(!response.ok)throw Error();const data=await response.json();
   if(data.schemaVersion!==1||!Array.isArray(data.items))throw Error();
   const items=data.items.filter(validItem);status.textContent=items.length?items.length+' supplies available.':'No supplies have been published yet.';
@@ -1082,15 +1083,11 @@ function playerPanel(){
   tick()
  }
 }
-let miniRadioTrigger=null;
-function closeMiniRadio(restoreFocus=false){
- document.getElementById('miniRadioPlayer')?.remove();
- if(miniRadioTrigger){
-  miniRadioTrigger.setAttribute('aria-expanded','false');
-  miniRadioTrigger.removeAttribute('aria-controls');
-  if(restoreFocus)miniRadioTrigger.focus({preventScroll:true});
-  miniRadioTrigger=null;
- }
+function closeMiniRadio(){
+ const m=document.getElementById('miniRadioPlayer');if(m)m.remove();
+ document.querySelectorAll('.quickRadioTrigger').forEach(button=>{
+  button.setAttribute('aria-expanded','false');button.removeAttribute('aria-controls')
+ });
 }
 function syncMiniRadio(){
  const m=document.getElementById('miniRadioPlayer');if(!m)return;
@@ -1124,7 +1121,7 @@ function positionMiniRadio(m){
  }
  m.style.top='58px';m.style.right='14px';
 }
-function toggleMiniRadio(trigger=null){
+function toggleMiniRadio(){
  const existing=document.getElementById('miniRadioPlayer');
  if(existing){closeMiniRadio();return;}
  const m=document.createElement('div');
@@ -1138,9 +1135,9 @@ function toggleMiniRadio(trigger=null){
   <input type="range" class="miniRadioVol" min="0" max="100" value="${state.prefs.volume}" aria-label="Radio volume">
   <button type="button" class="miniRadioBtn miniRadioExpand" data-mini-act="expand" aria-label="Open full radio player" title="Open full player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>`;
  document.body.append(m);
- miniRadioTrigger=trigger;
- trigger?.setAttribute('aria-expanded','true');
- trigger?.setAttribute('aria-controls',m.id);
+ document.querySelectorAll('.quickRadioTrigger').forEach(button=>{
+  button.setAttribute('aria-expanded','true');button.setAttribute('aria-controls','miniRadioPlayer')
+ });
  positionMiniRadio(m);
  syncMiniRadio();
  const vol=m.querySelector('.miniRadioVol');
@@ -1158,18 +1155,13 @@ if(typeof syncQuickRadio==='function'){
  syncQuickRadio=function(){_baseSyncMini();syncMiniRadio()};
 }
 window.addEventListener('resize',()=>{const m=document.getElementById('miniRadioPlayer');if(m)positionMiniRadio(m)},{passive:true});
-window.addEventListener('keydown',e=>{
- if(e.key!=='Escape'||!document.getElementById('miniRadioPlayer'))return;
- e.preventDefault();
- e.stopImmediatePropagation();
- closeMiniRadio(true);
-},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMiniRadio()});
 document.addEventListener('click',e=>{
  const mini=document.getElementById('miniRadioPlayer');
  if(mini&&!e.target.closest('#miniRadioPlayer')&&!e.target.closest('.quickRadioTrigger'))closeMiniRadio();
  const b=e.target.closest('button');if(!b)return;
  if(b.matches('[data-player]')){e.stopImmediatePropagation();e.preventDefault();closeMiniRadio();playerPanel();return}
- if(b.matches('.quickRadioTrigger')){e.stopImmediatePropagation();e.preventDefault();toggleMiniRadio(b);return}
+ if(b.matches('.quickRadioTrigger')){e.stopImmediatePropagation();e.preventDefault();toggleMiniRadio();return}
  const panel=b.closest('.prefsPanel');if(!panel)return;
  const scrollBox=panel.closest('.ac-overlay-body')||$('modalbody');
  if(b.matches('.backPanel')){if(scrollBox)scrollBox.scrollTop=0;panel.classList.remove('insidePanel')}syncSettingsCloseBtn(panel);
