@@ -224,7 +224,8 @@ def exercise_editions_and_games(page, manifest, expected_games):
 
 
 def exercise_bundled(browser, url, manifest, expected_games):
-    page = browser.new_page(viewport={"width": 390, "height": 844})
+    context = browser.new_context(viewport={"width": 390, "height": 844})
+    page = context.new_page()
     page.set_default_timeout(20000)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -235,7 +236,7 @@ def exercise_bundled(browser, url, manifest, expected_games):
         require(not errors, "Browser page errors: " + " | ".join(errors))
         print(f"Browser PASS bundled {manifest['id']}: {len(VIEWPORTS)} sizes, {len(games)} game exits", flush=True)
     finally:
-        page.close()
+        context.close()
 
 
 def exercise_item(browser, url, item, archive, manifest, expected_games, truncate):
@@ -263,10 +264,11 @@ def exercise_item(browser, url, item, archive, manifest, expected_games, truncat
         else:
             route.fulfill(path=part_file, headers=cors)
 
-    page = None
+    context = None
     try:
         def launch_supply_page():
-            p = browser.new_page(viewport=dict(width=VIEWPORTS[0][0], height=VIEWPORTS[0][1]))
+            ctx = browser.new_context(viewport=dict(width=VIEWPORTS[0][0], height=VIEWPORTS[0][1]))
+            p = ctx.new_page()
             p.set_default_timeout(20000)
             p.on("pageerror", lambda error: errors.append(str(error)))
             p.route("**/Supply-Station/catalog.json*", lambda route: route.fulfill(
@@ -282,9 +284,9 @@ def exercise_item(browser, url, item, archive, manifest, expected_games, truncat
             p.locator('.navigatorUi [data-visit="supply"]:visible').click()
             p.locator("[data-browse-supplies][data-expeditions]:visible").click()
             p.get_by_role("button", name="Connect", exact=True).click()
-            return p
+            return ctx, p
 
-        page = launch_supply_page()
+        context, page = launch_supply_page()
 
         def install():
             page.get_by_role("button", name="Download and install").click()
@@ -298,8 +300,8 @@ def exercise_item(browser, url, item, archive, manifest, expected_games, truncat
             # The PWA service worker may cache a failed same-origin test route.
             # Retry from a clean browser context while preserving the exact
             # product assertion that the partial package was not installed.
-            page.close()
-            page = launch_supply_page()
+            context.close()
+            context, page = launch_supply_page()
             install()
         status = page.locator('.catalogPanel > p[role="status"]:not(:empty)')
         if manifest["kind"] == "community":
@@ -319,8 +321,8 @@ def exercise_item(browser, url, item, archive, manifest, expected_games, truncat
         require(not errors, "Browser page errors: " + " | ".join(errors))
         print(f"Browser PASS {manifest['id']}: install, reload, {len(VIEWPORTS)} sizes, {len(games)} game exits", flush=True)
     finally:
-        if page:
-            page.close()
+        if context:
+            context.close()
 
 
 def main():
