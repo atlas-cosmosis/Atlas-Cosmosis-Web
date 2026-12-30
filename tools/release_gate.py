@@ -105,7 +105,8 @@ def verify_archive(station, item):
         # Supply Station assembles these verified parts into the advertised ZIP
         # before the browser hands it to the host. Mirror that handoff in the
         # staged checkout so the browser journey exercises the exact archive.
-        (station / name).write_bytes(data)
+        assembled_path = station / name
+        assembled_path.write_bytes(data)
         archive = io.BytesIO(data)
         source = "verified multipart download"
     else:
@@ -242,6 +243,7 @@ def exercise_item(browser, url, item, archive, manifest, expected_games, truncat
     errors = []
     cors = {"access-control-allow-origin": "*"}
     attempts = 0
+    part_attempts = {}
 
     def package_response(route):
         nonlocal attempts
@@ -251,6 +253,16 @@ def exercise_item(browser, url, item, archive, manifest, expected_games, truncat
                 route.fulfill(body=stream.read(item["bytes"] // 2), headers=cors)
         else:
             route.fulfill(path=archive, headers=cors)
+
+    def part_response(route, part):
+        key = part["file"]
+        part_attempts[key] = part_attempts.get(key, 0) + 1
+        part_file = archive.parents[2] / key
+        if truncate and part_attempts[key] == 1:
+            with part_file.open("rb") as stream:
+                route.fulfill(body=stream.read(part["bytes"] // 2), headers=cors)
+        else:
+            route.fulfill(path=part_file, headers=cors)
 
     context = None
     try:
@@ -262,6 +274,9 @@ def exercise_item(browser, url, item, archive, manifest, expected_games, truncat
             p.route("**/Supply-Station/catalog.json*", lambda route: route.fulfill(
                 json={"schemaVersion": 1, "items": [item]}, headers=cors))
             p.route("**/Supply-Station/" + item["file"] + "*", package_response)
+            for part in item.get("parts", []):
+                p.route("**/Supply-Station/" + part["file"] + "*",
+                        lambda route, record=part: part_response(route, record))
             p.goto(url)
             complete_setup(p)
             host_navigation(p)
@@ -279,7 +294,7 @@ def exercise_item(browser, url, item, archive, manifest, expected_games, truncat
 
         install()
         if truncate:
-            page.get_by_text("Download is incomplete.", exact=False).wait_for()
+            page.get_by_text(re.compile("Download .*incomplete\\.", re.I)).wait_for()
             require(not page.evaluate("id=>catalog.some(book=>book.systemId===id)", manifest["id"]),
                     "Truncated archive entered catalogue")
             # The PWA service worker may cache a failed same-origin test route.
