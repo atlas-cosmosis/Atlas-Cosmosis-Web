@@ -2,6 +2,7 @@
 """Verify the assembled Pages artifact and exercise its expedition install journeys."""
 import argparse
 import hashlib
+import io
 import json
 import re
 import threading
@@ -91,10 +92,28 @@ def verify_archive(station, item):
     name = item["file"]
     require(safe_path(name) and PurePosixPath(name).parent.as_posix() == "packages/expeditions",
             f"Invalid catalogue package path: {name}")
-    archive = station / name
-    data = archive.read_bytes()
+    if item.get("parts"):
+        chunks = []
+        for index, part in enumerate(item["parts"], start=1):
+            part_path = part["file"]
+            require(safe_path(part_path), f"{item['id']}: invalid part path")
+            chunk = (station / part_path).read_bytes()
+            require(len(chunk) == part["bytes"] and digest(chunk) == part["sha256"],
+                    f"{item['id']}: download part {index} size or SHA-256 mismatch")
+            chunks.append(chunk)
+        data = b"".join(chunks)
+        # Supply Station assembles these verified parts into the advertised ZIP
+        # before the browser hands it to the host. Mirror that handoff in the
+        # staged checkout so the browser journey exercises the exact archive.
+        (station / name).write_bytes(data)
+        archive = io.BytesIO(data)
+        source = "verified multipart download"
+    else:
+        archive = station / name
+        data = archive.read_bytes()
+        source = "catalogue ZIP"
     require(len(data) == item["bytes"] and digest(data) == item["sha256"],
-            f"{item['id']}: catalogue ZIP size or SHA-256 mismatch")
+            f"{item['id']}: {source} size or SHA-256 mismatch")
     with ZipFile(archive) as package:
         paths = [i.filename for i in package.infolist() if not i.is_dir()]
         require(all(safe_path(p) for p in paths) and len({p.lower() for p in paths}) == len(paths),
@@ -112,8 +131,8 @@ def verify_archive(station, item):
         files = {p[len(root):] for p in paths if p != manifest_path}
         games = verify_package(manifest, files, lambda p: package.read(root + p), name)
         # Reading each pinned file also checks its ZIP CRC.
-    print(f"Verified {manifest['id']} {manifest['version']} | {len(data)} bytes | {digest(data)}", flush=True)
-    return archive, manifest, games
+    print(f"Verified {manifest['id']} {manifest['version']} via {source} | {len(data)} bytes | {digest(data)}", flush=True)
+    return station / name, manifest, games
 
 
 class QuietHandler(SimpleHTTPRequestHandler):
