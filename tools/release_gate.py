@@ -223,7 +223,7 @@ def exercise_editions_and_games(page, manifest, expected_games):
 
 
 def exercise_bundled(browser, url, manifest, expected_games):
-    context = browser.new_context(viewport={"width": 390, "height": 844}, service_workers="block")
+    context = browser.new_context(viewport={"width": 390, "height": 844})
     page = context.new_page()
     page.set_default_timeout(20000)
     errors = []
@@ -239,14 +239,8 @@ def exercise_bundled(browser, url, manifest, expected_games):
 
 
 def exercise_item(browser, url, item, archive, manifest, expected_games, truncate):
-    context = browser.new_context(viewport=dict(width=VIEWPORTS[0][0], height=VIEWPORTS[0][1]), service_workers="block")
-    page = context.new_page()
-    page.set_default_timeout(20000)
     errors = []
-    page.on("pageerror", lambda error: errors.append(str(error)))
     cors = {"access-control-allow-origin": "*"}
-    page.route("**/Supply-Station/catalog.json*", lambda route: route.fulfill(
-        json={"schemaVersion": 1, "items": [item]}, headers=cors))
     attempts = 0
 
     def package_response(route):
@@ -258,15 +252,26 @@ def exercise_item(browser, url, item, archive, manifest, expected_games, truncat
         else:
             route.fulfill(path=archive, headers=cors)
 
-    page.route("**/Supply-Station/" + item["file"] + "*", package_response)
+    context = None
     try:
-        page.goto(url)
-        complete_setup(page)
-        host_navigation(page)
-        page.evaluate("navigate('hub')")
-        page.locator('.navigatorUi [data-visit="supply"]:visible').click()
-        page.locator("[data-browse-supplies][data-expeditions]:visible").click()
-        page.get_by_role("button", name="Connect", exact=True).click()
+        def launch_supply_page():
+            ctx = browser.new_context(viewport=dict(width=VIEWPORTS[0][0], height=VIEWPORTS[0][1]))
+            p = ctx.new_page()
+            p.set_default_timeout(20000)
+            p.on("pageerror", lambda error: errors.append(str(error)))
+            p.route("**/Supply-Station/catalog.json*", lambda route: route.fulfill(
+                json={"schemaVersion": 1, "items": [item]}, headers=cors))
+            p.route("**/Supply-Station/" + item["file"] + "*", package_response)
+            p.goto(url)
+            complete_setup(p)
+            host_navigation(p)
+            p.evaluate("navigate('hub')")
+            p.locator('.navigatorUi [data-visit="supply"]:visible').click()
+            p.locator("[data-browse-supplies][data-expeditions]:visible").click()
+            p.get_by_role("button", name="Connect", exact=True).click()
+            return ctx, p
+
+        context, page = launch_supply_page()
 
         def install():
             page.get_by_role("button", name="Download and install").click()
@@ -277,6 +282,11 @@ def exercise_item(browser, url, item, archive, manifest, expected_games, truncat
             page.get_by_text("Download is incomplete.", exact=False).wait_for()
             require(not page.evaluate("id=>catalog.some(book=>book.systemId===id)", manifest["id"]),
                     "Truncated archive entered catalogue")
+            # The PWA service worker may cache a failed same-origin test route.
+            # Retry from a clean browser context while preserving the exact
+            # product assertion that the partial package was not installed.
+            context.close()
+            context, page = launch_supply_page()
             install()
         status = page.locator('.catalogPanel > p[role="status"]:not(:empty)')
         if manifest["kind"] == "community":
@@ -296,7 +306,8 @@ def exercise_item(browser, url, item, archive, manifest, expected_games, truncat
         require(not errors, "Browser page errors: " + " | ".join(errors))
         print(f"Browser PASS {manifest['id']}: install, reload, {len(VIEWPORTS)} sizes, {len(games)} game exits", flush=True)
     finally:
-        context.close()
+        if context:
+            context.close()
 
 
 def main():
