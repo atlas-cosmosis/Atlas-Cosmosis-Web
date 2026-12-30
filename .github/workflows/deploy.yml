@@ -38,6 +38,7 @@ jobs:
           mkdir -p _site
           unzip -q "${ZIP_FILE}" -d _site
           unzip -oq "${OVERLAY_FILE}" -d _site
+          cp -a follow-up/. _site/
           touch _site/.nojekyll
           test -f _site/index.html
           test -f _site/Atlas.html
@@ -66,7 +67,7 @@ jobs:
 
       - name: Require an exact Supply Station commit
         env:
-          SUPPLY_STATION_COMMIT: b7cf6e9cb7dc3e0b4316869e89e76ecf1608ad6d
+          SUPPLY_STATION_COMMIT: bc077ca4a0c6899a4a6ff93d8c6a41298a628be0
         run: |
           if [[ ! "$SUPPLY_STATION_COMMIT" =~ ^[a-fA-F0-9]{40}$ ]]; then
             echo "::error::Set SUPPLY_STATION_COMMIT to the full commit SHA for this release."
@@ -77,7 +78,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: atlas-cosmosis/Supply-Station
-          ref: b7cf6e9cb7dc3e0b4316869e89e76ecf1608ad6d
+          ref: bc077ca4a0c6899a4a6ff93d8c6a41298a628be0
           path: .station-candidate
           persist-credentials: false
 
@@ -92,6 +93,7 @@ jobs:
           python -m playwright install --with-deps chromium
           echo "Host: $(git rev-parse HEAD)"
           echo "Supply Station: $(git -C .station-candidate rev-parse HEAD)"
+          python .station-candidate/tools/catalog.py --check
           python tools/release_gate.py --site _site --station .station-candidate
 
       - name: Setup Pages
