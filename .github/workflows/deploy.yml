@@ -67,7 +67,7 @@ jobs:
 
       - name: Require an exact Supply Station commit
         env:
-          SUPPLY_STATION_COMMIT: 88e01d18bbb5c41278f3e9dfb749463721df1459
+          SUPPLY_STATION_COMMIT: 83e7f69d8aec45d59fc717a7852261852eff69cf
         run: |
           if [[ ! "$SUPPLY_STATION_COMMIT" =~ ^[a-fA-F0-9]{40}$ ]]; then
             echo "::error::Set SUPPLY_STATION_COMMIT to the full commit SHA for this release."
@@ -78,7 +78,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: atlas-cosmosis/Supply-Station
-          ref: 88e01d18bbb5c41278f3e9dfb749463721df1459
+          ref: 83e7f69d8aec45d59fc717a7852261852eff69cf
           path: .station-candidate
           persist-credentials: false
 
