@@ -33,7 +33,7 @@ jobs:
           set -euo pipefail
           test -f "${ZIP_FILE}"
           test -f "${OVERLAY_FILE}"
-          echo '2aea0f387459f4918cdc24364050a5e780270855afec0bef04c066d99b20edd0  Atlas_Cosmosis_4.5.7_Pre-release_overlay.zip' | sha256sum --check
+          echo '6789b4067dd4491aabbe13f49ab545f47286b1bcd554fa765e95870d02a8957e  Atlas_Cosmosis_4.5.7_Pre-release_overlay.zip' | sha256sum --check
           rm -rf _site
           mkdir -p _site
           unzip -q "${ZIP_FILE}" -d _site
