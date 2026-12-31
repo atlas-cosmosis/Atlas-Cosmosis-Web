@@ -74,9 +74,9 @@ const APPROVED_OFFICIAL_ZIPS = Object.freeze({
     "size": 1760145
   },
   "DINO101": {
-    "manifest": "efb532acb3724d1aa1771ba5f71f860d033ca17df6e6a945889f7c2f7ed9c93b",
-    "sha256": "476f40f208761d36f484a566dba632374e748ef96683173fadec7d576d4f3208",
-    "size": 3494662
+    "manifest": "f69c8049c1cb2d1c8cdb0ceff31e1f6696a8286659db72f0671d8466c4875fc8",
+    "sha256": "ff39d87e575e78abb3e045c3249eb80900b45f2ede0a47689ea2dcab64099611",
+    "size": 3459455
   },
   "ECOL101": {
     "manifest": "f189c3659a8b768cac227a58a23f3b9a0ab636b02c32045b53904b7d79c740a9",
