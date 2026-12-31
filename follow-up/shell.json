@@ -1,6 +1,10 @@
 {
   "format": "atlas-shell-v1",
   "files": {
+    ".nojekyll": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
     "Assets/Arcade/ball.webp": [
       9148,
       "3f4e77bd7e0358288a68412254e28ebc391bddebf1fb69091504f202e27020f7"
@@ -97,6 +101,10 @@
       57602,
       "6e8130f8e1cc055fcc6b01a9974ab6d67ec0620ccaf22342a0693f812d7d053e"
     ],
+    "Assets/Orbit/dino101.webp": [
+      24404,
+      "4a5393b7d9c3bda011ac13b03c7e422819475c202aecdbc6f36b702c51b10a30"
+    ],
     "Assets/Orbit/ecology.webp": [
       24750,
       "8e3f5998adf3c9f4f7082373dee298f5aa6e0af6f9a6992eaa5aa7227a498733"
@@ -108,6 +116,10 @@
     "Assets/Orbit/environment.webp": [
       40328,
       "75d03b67ea438d7c871e65215818ba0fe4b494b63d2e2717229a16427ec9c76d"
+    ],
+    "Assets/Orbit/geo101.webp": [
+      17966,
+      "2c5c9f7766a914781d20b091ec0cd95389f69b5748aee946c284063cf5aa9782"
     ],
     "Assets/Orbit/hydrology.webp": [
       33990,
@@ -154,8 +166,8 @@
       "c04775c91ff953afee2bd296c9f2256c8616f7d9de7ebb80fec5421fe613ddac"
     ],
     "Assets/Shared/ExpeditionHub.js": [
-      9042,
-      "ad7be1d0c46f406e87cc24734c2a323a5c7639fb68b672a657a86ad99e42ddc6"
+      9382,
+      "925fa6ed5346a2b72341131966a75ff9fc4f9612d1e6c3eaec807819ff3c7cd1"
     ],
     "Assets/Shared/FlightSchool/arcade.webp": [
       29832,
@@ -194,8 +206,8 @@
       "ff62e6c70f425dbaf518243d3af2c117ea398721a2c16bd228d1be22f67580b8"
     ],
     "Assets/Shared/GameBridge.js": [
-      28315,
-      "7fb152871f4e6daf346ff511d57a16b418c732ebff44d9eceecd773ce6ed1891"
+      28500,
+      "bdcb8e41425a5bc719d8ec0f24a17d2805cefb9015117611a8b90b312116c916"
     ],
     "Assets/Shared/Library.js": [
       5518,
@@ -337,6 +349,10 @@
       5680,
       "a8d349eb3c7a25fc9b8747f299a63327af943cd3242cc015c92635d3ecdbce9d"
     ],
+    "CHANGELOG.md": [
+      8247,
+      "fca1f6c2e4182741ccf071365e9b344da025a75c09995d79014bca71e0893637"
+    ],
     "Core/Artwork.js": [
       3490,
       "161e3368760c7f4e3f99e61e9747205ed5995cf854488b60c1dfd727db36571a"
@@ -346,8 +362,8 @@
       "012a235ab75b62407320825802e96536df9202735ad8a9677ac152057e6f4f5c"
     ],
     "Core/AtlasRuntime.js": [
-      221825,
-      "c7c773ea49f778a8773927813ccd204c67db89e8f4b449dfdbd7756cc85a25bc"
+      222013,
+      "a66e5a711c821f6e5a7ccebee7d8a35936d7e16a5e9b4654eea29c4494f2f82d"
     ],
     "Core/BreakClient.js": [
       3272,
@@ -366,8 +382,8 @@
       "83bc3db713d43e983b6a6caffc1120995c130722b128438ac76582f48bdcf451"
     ],
     "Core/CommunityRuntime.js": [
-      454459,
-      "a12fd1f7d4ad44725ee1501e2a82a08879ec709ddf5cae4005248e69b843fbaa"
+      454733,
+      "b20de32466ab88a7ad4e8d07385f3a459cf8621e2066831343cf0760638cbab9"
     ],
     "Core/CosmicRadio.js": [
       13744,
@@ -402,8 +418,8 @@
       "65fdfa6f98098ee3099065ff6b3a5d6519ee754faedd30f2d418c1f555cca307"
     ],
     "Core/ExpeditionRenderers.js": [
-      648328,
-      "5079b17b19f9159bf3a82e7619a9f2d14d8d0649494edbc0cc5c816754219352"
+      648365,
+      "17bf45d1ce1a336d808c860f449b0657be40fe03e66702279b105367baffb45a"
     ],
     "Core/ExplorerExperience.js": [
       102472,
@@ -438,16 +454,16 @@
       "55e67dcb0d7e76b24c0d2c9d62f87ff321dcf1f907fe6f6147657fcc9fc70556"
     ],
     "Core/HostLayout.css": [
-      228425,
-      "423c7d4d9d0989950531aad087611e31c772bc263b639356946eab00b2c01cb5"
+      232993,
+      "67e00b9a2b50e92f5839ecfcc983d4a33e556085f13b13274df03d7c508de39d"
     ],
     "Core/HostSetupAndNavigator.js": [
-      92882,
-      "2eb39a0bec5bc02d311cebef2b3bf0442d8a51ae62b862435e4460a1fa2b2548"
+      94529,
+      "f67abda2798f00c4ea4d46508bfbc6deb3fb2057c649ad1c692be9b041d17365"
     ],
     "Core/HostSupplyAndSettings.js": [
-      85619,
-      "3db93a28268474117e07be83f112eca4e94b672dfc2a98eb0c93f5f09dde96fd"
+      85740,
+      "6cc5c5f131fe80fce5c5c8c3d589df13fe3475f5b7606160942c4fedbaa7b2ca"
     ],
     "Core/MissionBriefing.js": [
       5726,
@@ -467,7 +483,7 @@
     ],
     "Core/OfficialPackages.js": [
       4063,
-      "71f734ff209717a72e31f1ab14f71fe8e27b5fce71560ebf3f5fa65a0a9dac43"
+      "7cce46a7b847c6dac52b9795333d7f4458faba8570b3cb201aeef4622a11c46b"
     ],
     "Core/ReplayEngine.js": [
       3960,
@@ -490,8 +506,16 @@
       "8423e13a41cd45f4d54befbf9abc736e40c629e94b76e72e12dc55021ec4f233"
     ],
     "Core/SharedPlatform.js": [
-      57448,
-      "f1abe698c3c3e88cb096b256f851577759e57f2059bd0888f45619b82087f197"
+      58573,
+      "fbbd47fc61377a7a4fa7568d1ea5057a6c2633f6360ef2308e1ee00dbf6f3cff"
+    ],
+    "Documentation/Academic_Colour_Families.json": [
+      7366,
+      "c3c29b6789b963174b82dcfb8fbf269f400b7072893ee9ce852f3d6d39c5f2b4"
+    ],
+    "Documentation/Release_Notes.md": [
+      8470,
+      "a082c6038c3cf989bf7943e836947c330a229255510d2eb0a48f67dc01777c80"
     ],
     "Expeditions/ATLAS101/Exclusive/flight-news.html": [
       230870,
@@ -529,9 +553,33 @@
       289,
       "518cdb3cb8a7b5a869ff763157c4c2e104817934cf54f3273d90a53480bc134b"
     ],
+    "Launch.py": [
+      1741,
+      "97350b2e93678770b9545426293392b5b2ff3acc9b608ba20e0dfaef621096b6"
+    ],
+    "README.md": [
+      1916,
+      "ea42ae2f5b78156ee952bd52e8e332c30a943d1b02e4de12721dfa067276337c"
+    ],
     "Release.json": [
-      431,
-      "06d6f9088a6cfb9cbd858141cb8d9304c2d97ff67b9aa5fbb3add9f8a9baa657"
+      484,
+      "08a72b1f634374e2e2bbb9510f3c1bab2ee07b8b98889c2f728e3079d4227d84"
+    ],
+    "Templates/EXPEDITION_MODDING_GUIDE.md": [
+      3765,
+      "18801b8f2572efbfc3c09af17e33e45767fc09187168f190e12cdebadd95f028"
+    ],
+    "Templates/ExpeditionStarter/Exclusive/starter-game.html": [
+      1368,
+      "0cb29c16057898bd572f01ae44ac8dc44154f02900c91355c68b2fede8101e88"
+    ],
+    "Templates/ExpeditionStarter/ExpeditionConfig.js": [
+      617,
+      "eeec751f31ea3dc4d8ce4bb5bae44ef241efe103f02790664858e4fe638c4bb2"
+    ],
+    "Templates/ExpeditionStarter/Knowledge-base.js": [
+      2197,
+      "e3c3dc968a44843c5afeea972cbb177f0003b0875b92842e21fc8a31d1128f74"
     ],
     "icon-192-maskable.png": [
       26778,
@@ -560,16 +608,8 @@
     "sw.js": [
       4824,
       "64f9de536091fe43926f791680a10103550d8b93c22613679157c9a2f2dd6559"
-    ],
-    "Assets/Orbit/dino101.webp": [
-      24404,
-      "4a5393b7d9c3bda011ac13b03c7e422819475c202aecdbc6f36b702c51b10a30"
-    ],
-    "Assets/Orbit/geo101.webp": [
-      17966,
-      "2c5c9f7766a914781d20b091ec0cd95389f69b5748aee946c284063cf5aa9782"
     ]
   },
-  "bytes": 10732929,
-  "build": "d208a4135de64d5a"
+  "bytes": 10777154,
+  "build": "0bb0beafef0c1595"
 }

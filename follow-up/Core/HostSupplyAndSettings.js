@@ -418,6 +418,8 @@ function dialog(){
  </div>
  <div class="supplyInstallProgress" hidden><strong role="status"></strong><progress aria-label="Download progress"></progress><small></small></div>
  <p role="status">Loading catalogue…</p><div class="packsPanel supplyTicketGrid"></div>`;
+ const zipAction=d.querySelector('.supplyZipBtn');
+ if(zipAction)d.querySelector('.supplyCatHeader')?.append(zipAction);
  const list=d.lastElementChild,status=d.querySelector(':scope > p[role="status"]');
  d.querySelector('header button').onclick=()=>{if(!busy)d.close()};
  d.addEventListener('cancel',event=>{if(busy)event.preventDefault()});

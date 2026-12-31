@@ -512,11 +512,13 @@ window.AtlasGameBridge = (function () {
     ensureShellCss();
     if (document.documentElement.dataset.gameShell === 'custom') return;
     const identity = `${document.title || ''} ${document.body?.dataset.game || ''} ${document.body?.dataset.gameId || ''}`;
+    const systemId = document.documentElement.dataset.atlasSystemId || '';
+    const isKidsSystem = /^(?:ATLAS101|ASTR101|DINO101|GEO101)$/i.test(systemId);
     const isKidsNews = /\b(?:CWN|Cosmos World News|News Desk|Planet Report)\b/i.test(identity);
-    document.documentElement.dataset.atlasGameKind = isKidsNews ? 'kids' : 'adult';
+    document.documentElement.dataset.atlasGameKind = isKidsSystem || isKidsNews ? 'kids' : 'adult';
     let exitBtn = findPrimaryExitButton();
     if (!exitBtn && window.parent !== window) {
-      const header = document.querySelector('header, .topbar, .top-bar, .g-topbar, .g-header, .hdr, .header, .hud-bar, .ad-topbar, .adk-topbar, .nr-topbar');
+      const header = document.querySelector('header, .hud, .topbar, .top-bar, .g-topbar, .g-header, .hdr, .header, .hud-bar, .ad-topbar, .adk-topbar, .nr-topbar');
       if (header) {
         exitBtn = document.createElement('button');
         exitBtn.type = 'button';
@@ -559,7 +561,7 @@ window.AtlasGameBridge = (function () {
     if (!parent) return;
 
     // Identify the outer top bar containing the exit button
-    const topBar = exitBtn.closest('header, .topbar, .top-bar, .g-topbar, .g-header, .hdr, .header, .hud-bar, .bar, .ad-topbar, .adk-topbar, .nr-topbar') || parent;
+    const topBar = exitBtn.closest('header, .hud, .topbar, .top-bar, .g-topbar, .g-header, .hdr, .header, .hud-bar, .bar, .ad-topbar, .adk-topbar, .nr-topbar') || parent;
     topBar.classList.add('atlas-shell-topbar');
     const title = topBar.querySelector(':scope h1, :scope h2, :scope [data-game-title], :scope .game-title, :scope .aq-title, :scope .tw-title, :scope .cwn-brand-title');
     if (title) title.classList.add('atlas-shell-title');

@@ -339,7 +339,7 @@ def exercise_item(browser, url, item, archive, manifest, expected_games, truncat
         require(attempts == expected,
                 f"{chosen['id']}: expected only {expected}, requested {attempts}")
         require(status.inner_text() == chosen["title"] + " installed.", f"Install result: {status.inner_text()}")
-        page.locator(".catalogPanel header button").click()
+        page.locator(".catalogPanel header .supplyCloseBtn").click()
 
     context = None
     progress = {}

@@ -904,6 +904,7 @@ function observatoryStats8(items){
     const notice=document.getElementById('saveNotice');
     let dock=document.querySelector('.supplyHostControls');
     if(!isClassic&&content?.querySelector('.supplyLandingL3C')){
+      if(back){back.classList.add('ac-btn','ac-btn--compact');back.dataset.acRole='compact';}
       if(!dock){
         dock=document.createElement('div');
         dock.className='supplyHostControls';
@@ -912,6 +913,7 @@ function observatoryStats8(items){
       if(back&&back.parentElement!==dock)dock.prepend(back);
       if(notice&&notice.parentElement!==dock)dock.append(notice);
     }else{
+      if(back){back.classList.remove('ac-btn','ac-btn--compact');delete back.dataset.acRole;}
       if(dock&&back?.parentElement===dock)document.body.append(back);
       if(dock&&notice?.parentElement===dock)document.body.append(notice);
       dock=null;

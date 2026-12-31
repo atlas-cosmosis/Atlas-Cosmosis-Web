@@ -1,6 +1,6 @@
 {
   "format": "atlas-cosmosis-release-v1",
-  "version": "4.6.1",
+  "version": "4.6.2c",
   "channel": "pre-release",
   "entry": "Atlas.html",
   "expeditions": 1,
@@ -8,9 +8,9 @@
   "lessons": 12,
   "musicTracks": 3,
   "publicReleaseTarget": "5.0.0",
-  "note": "Pre-release UAT candidate for save recovery, official imports, schema 2 packages and MEDI101.",
-  "revision": 9,
+  "note": "Pre-release candidate with HYDR311 mobile game fitting, live setup previews, touch and short viewport refinements, plus verified DINO101 1.0.7.",
+  "revision": 10,
   "packageSchema": 2,
-  "build": "4.6.1 (Pre-release)",
-  "date": "2026-12-31"
+  "build": "4.6.2c (Pre-release)",
+  "date": "2027-01-01"
 }

@@ -4729,3 +4729,82 @@ html body.traditionalUi .cn3Home .cn3EmptyMsg {
   }
 }
 /* === End Classic Navigation Home CN3 Command Deck Redesign === */
+
+/* 4.6.2c audit corrections: short viewport, touch sizing, and media proportions. */
+@media (max-height: 520px) and (orientation: landscape) {
+  dialog:is(.setupView,.experienceDialog,.catalogPanel,.atlasConfirm,.helpUi) {
+    max-height: calc(100dvh - 12px) !important;
+    padding: 12px !important;
+    overflow: auto !important;
+    overscroll-behavior: contain;
+  }
+  .setupHead { gap: 8px; margin-bottom: 8px; }
+  .setupHead img { width: 38px; height: 38px; }
+  .setupAudioLevels { margin-bottom: 8px; }
+  .setupLevel { padding-block: 3px; }
+  .setupChoicesUi { gap: 8px; margin: 8px 0; }
+  .setupChoicesUi button { padding: 9px; }
+  .setupOptions label { padding: 6px 0; }
+  body:has(#immersiveReminder:not([hidden])) #immersiveReminder {
+    min-height: 32px; padding: 3px 8px; gap: 8px; font-size: .82rem;
+  }
+  body:has(#immersiveReminder:not([hidden])) #immersiveReminder button { min-height: 30px; padding: 3px 10px; }
+}
+@media (pointer: coarse) {
+  .graphC2 :is(button,[role="button"],a),
+  .knowledgeArchive :is(button,[role="button"],a),
+  .libraryUi :is(.shelfIndex button,.shelfFilters button),
+  .arcadeUi :is(button,[role="button"]) { min-height: 44px; }
+  .graphC2 :is(button,[role="button"],a),
+  .knowledgeArchive :is(button,[role="button"],a) { min-width: 44px; }
+}
+.supplyLandingL3C .supplyOpenTitle > img { width: 78px; height: 64px; object-fit: contain; aspect-ratio: 1.21; }
+.arcade-card .screen img, .arcade-card img.preview, .cabinet .preview img { object-fit: contain; aspect-ratio: 2.51; }
+@media (max-width: 700px) {
+  .supplyLandingL3C .supplyOpenHead { position: relative; }
+  .supplyLandingL3C .supplyHeadZip { position: absolute; inset-inline-end: 0; inset-block-start: 0; z-index: 2; }
+  .supplyLandingL3C .supplyOpenActions { padding-inline-end: 112px; }
+  .supplyLandingL3C .supplyOpenActions [data-browse-supplies] { min-height: 42px; }
+  .supplyLandingL3C .supplyUtilityBar { flex-wrap: wrap; }
+  .supplyLandingL3C .supplyUtilityLeft { display: flex; flex-wrap: wrap; gap: 6px; }
+  dialog.catalogPanel.supplyTicketDialog .supplyFilterRail,
+  dialog.catalogPanel.supplyTicketDialog .filterRail,
+  dialog.catalogPanel.supplyTicketDialog [role="tablist"] { padding: 4px; gap: 4px; box-sizing: border-box; }
+  dialog.catalogPanel.supplyTicketDialog :is(.supplyFilterRail,.filterRail,[role="tablist"]) > button { flex: 1 1 auto; min-width: 0; min-height: 42px; padding-inline: 10px; justify-content: center; box-sizing: border-box; }
+  .ticketCard .ticketArt, .supplyTicketCard .supplyTicketArt { object-fit: contain; }
+}
+@media (max-width: 520px) {
+  .supplyLandingL3C .supplyOpenTitle > img { width: 60px; height: 50px; }
+  .supplyLandingL3C .supplyOpenTitle { padding-inline-end: 84px; }
+}
+/* Exact Supply Station controls: balanced rails and a zip action on the home row. */
+@media (max-width: 600px) {
+  dialog.catalogPanel.supplyTicketDialog header.supplyCatHeader {
+    display: grid !important;
+    grid-template-columns: auto minmax(0,1fr) auto;
+    align-items: center;
+    gap: 8px;
+  }
+  dialog.catalogPanel.supplyTicketDialog .supplyCloseBtn { grid-column: 1; grid-row: 1; }
+  dialog.catalogPanel.supplyTicketDialog .supplyHeadTitle { grid-column: 2; grid-row: 1; margin: 0; }
+  dialog.catalogPanel.supplyTicketDialog .supplyZipBtn { grid-column: 3; grid-row: 1; min-height: 40px; padding-inline: 9px; }
+  dialog.catalogPanel.supplyTicketDialog header.supplyCatHeader input[type="search"] { grid-column: 1 / -1; grid-row: 2; width: 100%; }
+  dialog.catalogPanel.supplyTicketDialog .supplyKindNav,
+  dialog.catalogPanel.supplyTicketDialog .supplyModeNav {
+    padding: 4px; gap: 4px; align-items: stretch;
+  }
+  dialog.catalogPanel.supplyTicketDialog .supplyKindNav button,
+  dialog.catalogPanel.supplyTicketDialog .supplyModeNav button {
+    display: inline-flex; flex: 1 1 0; align-items: center; justify-content: center;
+    box-sizing: border-box; padding-inline: 7px; min-height: 42px;
+  }
+}
+@media (orientation: landscape) and (max-height: 460px) {
+  dialog.catalogPanel.supplyTicketDialog header.supplyCatHeader {
+    display: grid !important; grid-template-columns: auto minmax(0,1fr) auto; gap: 6px;
+  }
+  dialog.catalogPanel.supplyTicketDialog .supplyCloseBtn { grid-column: 1; grid-row: 1; }
+  dialog.catalogPanel.supplyTicketDialog .supplyHeadTitle { grid-column: 2; grid-row: 1; }
+  dialog.catalogPanel.supplyTicketDialog .supplyZipBtn { grid-column: 3; grid-row: 1; }
+  dialog.catalogPanel.supplyTicketDialog header.supplyCatHeader input[type="search"] { grid-column: 1 / -1; grid-row: 2; width: 100%; }
+}

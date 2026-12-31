@@ -28,7 +28,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Assemble 4.6.1 pre-release Pages artifact
+      - name: Assemble 4.6.2c pre-release Pages artifact
         run: |
           set -euo pipefail
           test -f "${ZIP_FILE}"
@@ -51,7 +51,7 @@ jobs:
           from pathlib import Path
           root = Path("_site")
           release = json.loads((root / "Release.json").read_text())
-          assert release["version"] == "4.6.1", release
+          assert release["version"] == "4.6.2c", release
           assert release["channel"] == "pre-release", release
           shell = json.loads((root / "shell.json").read_text())
           for name, (size, digest) in shell["files"].items():
@@ -106,8 +106,7 @@ jobs:
           python .station-candidate/tools/catalog.py --check
           python tools/release_gate.py --site _site --station .station-candidate \
             --previous-station .station-baseline --critical \
-            --expect-update dino101 --expect-update ecol101 --expect-update envr111 \
-            --expect-update geo101 --expect-update hydr311 --expect-update infr237 --expect-update plan121
+            --expect-update dino101 --expect-update hydr311
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

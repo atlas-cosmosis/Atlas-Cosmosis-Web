@@ -270,6 +270,7 @@ const audioVolumePreview = (() => {
    const portableURL=window.ATLAS_ZIP_URL||"";
    const showStep1=forceAccessStep||shouldShowAccessStep(review);
    const audioKeys=['volume','fxVolume','narrationVolume'];
+   const settingsSnapshot={...state.prefs};
    const previousAudio=Object.fromEntries(audioKeys.map(key=>[key,state.prefs[key]]));
    let audioCommitted=false,cleaned=false;
    const audioNames=['Music volume','Sound effect volume','Narration volume'];
@@ -328,7 +329,9 @@ const audioVolumePreview = (() => {
    const cleanup=()=>{
      if(cleaned)return;cleaned=true;
      if(!audioCommitted){
-       for(const key of audioKeys)state.prefs[key]=previousAudio[key];
+       Object.assign(state.prefs,settingsSnapshot);
+       applyPrefs();
+       if(settingsSnapshot.ambientPaused)stopMusic();else startMusic();
        audioVolumePreview.music(previousAudio.volume);
        if(review)save('prefs');
      }
@@ -338,7 +341,32 @@ const audioVolumePreview = (() => {
    d.addEventListener('close',cleanup,{once:true});
    d.addEventListener('input',e=>{
      if(e.target.matches('.setupLevel input'))e.target.nextElementSibling.value=e.target.value+'%';
+     previewCustomSettings(e.target);
    });
+   d.addEventListener('change',e=>previewCustomSettings(e.target));
+   function previewCustomSettings(target){
+     const option=target?.dataset?.option;
+     if(!option||!d.querySelector('.setupOptions')||d.querySelector('.setupOptions').hidden)return;
+     const checked=target.type==='checkbox'?target.checked:null;
+     if(option==='immersive')state.prefs.immersiveView=checked;
+     else if(option==='contrast')state.prefs.highContrast=checked;
+     else if(option==='scale')state.prefs.textScale=Number(target.value)||100;
+     else if(option==='dyslexicFont')state.prefs.dyslexicFont=checked;
+     else if(option==='theme')state.prefs.appearanceTheme=target.value||'dark';
+     else if(option==='motion'){
+       state.prefs.motion=checked;state.prefs.travelMotion=checked;
+       state.prefs.motionMode=checked?'full':'off';state.prefs.gameTransitions=checked?'full':'off';
+     }else if(option==='sound')state.prefs.sound=checked;
+     else if(option==='music')state.prefs.ambientPaused=!checked;
+     else if(option==='volume'){state.prefs.volume=Number(target.value)||0;audioVolumePreview.music(state.prefs.volume)}
+     else if(option==='fxVolume')state.prefs.fxVolume=Number(target.value)||0;
+     else return;
+     applyPrefs();
+     if(option==='music'||option==='sound'){
+       if(state.prefs.ambientPaused)stopMusic();else startMusic();
+       if(option==='sound'&&state.prefs.sound)window.AtlasGameBridge?.sfx('click',{volume:(state.prefs.fxVolume||20)/100});
+     }
+   }
    async function finish(custom){
      const opt=id=>d.querySelector('[data-option="'+id+'"]').checked;
      const val=id=>d.querySelector('[data-option="'+id+'"]')?.value;

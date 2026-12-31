@@ -74,9 +74,9 @@ const APPROVED_OFFICIAL_ZIPS = Object.freeze({
     "size": 1760145
   },
   "DINO101": {
-    "manifest": "f69c8049c1cb2d1c8cdb0ceff31e1f6696a8286659db72f0671d8466c4875fc8",
-    "sha256": "ff39d87e575e78abb3e045c3249eb80900b45f2ede0a47689ea2dcab64099611",
-    "size": 3459455
+    "manifest": "a629589292ffec8a0f0c55a2462564bd83e179edc70c2ddc650ba7201592c508",
+    "sha256": "bba7b4469cb8e74418abd996002d828c435e6c4c0e7b28da11ad8f27fcf6b162",
+    "size": 3465268
   },
   "ECOL101": {
     "manifest": "f189c3659a8b768cac227a58a23f3b9a0ab636b02c32045b53904b7d79c740a9",
@@ -94,9 +94,9 @@ const APPROVED_OFFICIAL_ZIPS = Object.freeze({
     "size": 1513721
   },
   "HYDR311": {
-    "manifest": "e806485825ec362c45dbd05df789ad7d63a4dae2df569ace70830f1433d157f1",
-    "sha256": "6b79afc132a9fd535b5867b227c9962b5148de4063516f462fd8034f148bb9f7",
-    "size": 596888
+    "manifest": "8eb481138b5213b70b1982d4a292148fadd5ba2d847dd0d85973cc0a2c7b2c65",
+    "sha256": "0a2508b979e0749dfcb0c2a6e1d9f62c9b166f12f3ad375f381496edde4450c6",
+    "size": 597990
   },
   "INFR237": {
     "manifest": "98132508e98de42c2eec2ca39c972c855c466fb29963f7bd9dc1b98f5c71f1c0",
