@@ -28,7 +28,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Assemble 4.5.9 pre-release Pages artifact
+      - name: Assemble 4.6.0 pre-release Pages artifact
         run: |
           set -euo pipefail
           test -f "${ZIP_FILE}"
@@ -51,7 +51,7 @@ jobs:
           from pathlib import Path
           root = Path("_site")
           release = json.loads((root / "Release.json").read_text())
-          assert release["version"] == "4.5.9", release
+          assert release["version"] == "4.6.0", release
           assert release["channel"] == "pre-release", release
           shell = json.loads((root / "shell.json").read_text())
           for name, (size, digest) in shell["files"].items():

@@ -1,6 +1,6 @@
 {
   "format": "atlas-cosmosis-release-v1",
-  "version": "4.5.9",
+  "version": "4.6.0",
   "channel": "pre-release",
   "entry": "Atlas.html",
   "expeditions": 1,
@@ -11,6 +11,6 @@
   "note": "Pre-release UAT candidate for save recovery, official imports, schema 2 packages and MEDI101.",
   "revision": 9,
   "packageSchema": 2,
-  "build": "4.5.9 (Pre-release)",
+  "build": "4.6.0 (Pre-release)",
   "date": "2026-12-31"
 }
