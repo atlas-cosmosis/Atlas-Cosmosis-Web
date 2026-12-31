@@ -441,7 +441,7 @@
       ['Arcade accuracy',total?Math.round(100*correct/total)+'%':'Not measured','#fbbf24']
     ];
     const recentHTML=earnedCount>=1?`<section class="obsPanel obsPatchesPanel o1GlassPanel">
-      <div class="experienceHead"><div><div class="kicker">Mission collection</div><h3>Recent patches</h3></div><div class="row"><span class="obsCountPill">${earnedCount} of ${all.length} earned</span><button class="ac-btn ac-btn--compact" data-ac-role="compact" data-renderPatchCollectionView>View collection</button></div></div>
+      <div class="experienceHead"><div><div class="kicker">Mission collection</div><h3>Recent patches</h3></div><div class="row"><button class="ac-btn ac-btn--compact" data-ac-role="compact" data-renderPatchCollectionView>View collection</button></div></div>
       <div class="obsPatchShowcase">
         ${recent[0]?`<button type="button" class="obsPatchHero" data-patch="${esc(recent[0].id)}">
           <span class="obsPatchBadgeWrap">${insignia(recent[0])}</span>

@@ -899,13 +899,25 @@ function observatoryStats8(items){
     const pill=document.getElementById('hostRadioFloat');
     const top=document.querySelector('header.top');
     const isClassic=document.body.classList.contains('traditionalUi')||document.documentElement.dataset.classicUi==='yes';
-    if(pill&&top){
-      if(isClassic){
-        if(pill.parentElement!==top)top.append(pill);
-      }else{
-        if(pill.parentElement!==document.body)document.body.append(pill);
+    const content=document.getElementById('content');
+    const back=document.getElementById('floatCosmos');
+    const notice=document.getElementById('saveNotice');
+    let dock=document.querySelector('.supplyHostControls');
+    if(!isClassic&&content?.querySelector('.supplyLandingL3C')){
+      if(!dock){
+        dock=document.createElement('div');
+        dock.className='supplyHostControls';
+        content.before(dock);
       }
+      if(back&&back.parentElement!==dock)dock.prepend(back);
+      if(notice&&notice.parentElement!==dock)dock.append(notice);
+    }else{
+      if(dock&&back?.parentElement===dock)document.body.append(back);
+      if(dock&&notice?.parentElement===dock)document.body.append(notice);
+      dock=null;
     }
+    const destination=dock||(isClassic&&top?top:document.body);
+    if(pill&&pill.parentElement!==destination)destination.append(pill);
     const logo=document.querySelector('header.top .classicNavLogo');
     if(logo){
       const onHub=(typeof view!=='undefined'&&view==='hub');

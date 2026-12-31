@@ -547,7 +547,11 @@ async function localMedia(html,path,bucket=figureURLs){
   }
  }
  const media={png:'image/png',webp:'image/webp',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',svg:'image/svg+xml',ogg:'audio/ogg',mp3:'audio/mpeg',wav:'audio/wav'};
- const refs=/(\b(?:src|poster)\s*=\s*["']|"(?:src|poster)"\s*:\s*")([^"'<>\n]{1,1999})(["'])/gi;
+ // NewsroomKit turns each story's image field into an img after launch.
+ const newsroom=/\/Exclusive\//i.test(path)&&html.includes('/Assets/Shared/NewsroomKit.js');
+ const refs=newsroom
+  ? /(\b(?:src|poster)\s*=\s*["']|"(?:src|poster|image)"\s*:\s*")([^"'<>\n]{1,1999})(["'])/gi
+  : /(\b(?:src|poster)\s*=\s*["']|"(?:src|poster)"\s*:\s*")([^"'<>\n]{1,1999})(["'])/gi;
  const urls=new Map();
  for(const [,start,name] of html.matchAll(refs)){
   const drArt=official&&path==='Expeditions/ANAT101/Exclusive/dr-cosmos.html'&&name==='../Assets/Figures/dr-cosmos-ashamed.webp';

@@ -367,21 +367,21 @@ window.suppliesUi=()=>`<section class="libraryUi depot supplyDepot supplyLanding
    </span>
    <span class="supplyPassStub"><b>COSMOS</b><em class="supplyStubCount">${supplyStubCount('expedition','PASSES')}</em><span class="supplyStubBtn">Browse ↗</span></span>
   </button>
-  <button type="button" class="supplyPassCard" data-browse-supplies data-music style="--ticket:#6d47b8;--edge:#c5a8ff">
+  <button type="button" class="supplyPassCard supplyPackCard" data-browse-supplies data-music style="--ticket:#6d47b8;--edge:#c5a8ff">
    <span class="supplyPassArtWrap"><span class="supplyPassArt"><img src="Assets/Shared/radio.svg" alt=""></span></span>
    <span class="supplyPassBody">
     <strong>Cosmic Radio</strong>
     <small>Offline study soundtracks and ambient packs.</small>
+    <span class="supplyPackAction">Browse ↗</span>
    </span>
-   <span class="supplyPassStub"><b>RADIO</b><em class="supplyStubCount">${supplyStubCount('music','PACKS')}</em><span class="supplyStubBtn">Browse ↗</span></span>
   </button>
-  <button type="button" class="supplyPassCard" data-browse-supplies data-themes style="--ticket:#d97136;--edge:#fbbf24">
+  <button type="button" class="supplyPassCard supplyPackCard" data-browse-supplies data-themes style="--ticket:#d97136;--edge:#fbbf24">
    <span class="supplyPassArtWrap"><span class="supplyPassArt"><img src="Assets/Shared/themes.svg" alt=""></span></span>
    <span class="supplyPassBody">
     <strong>Themes</strong>
     <small>Fresh cosmic skies and colour palettes.</small>
+    <span class="supplyPackAction">Browse ↗</span>
    </span>
-   <span class="supplyPassStub"><b>THEMES</b><em class="supplyStubCount">${supplyStubCount('theme','SKINS')}</em><span class="supplyStubBtn">Browse ↗</span></span>
   </button>
  </div>
  <div class="supplyUtilityBar">

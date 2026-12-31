@@ -319,8 +319,8 @@ html[data-custom-sky] body .prefsPanel .tune :is(b,small,span){color:var(--ink)}
 html[data-custom-sky] body :is(.dialog,.depot,.catalogPanel,.panel) :is(h2,h3,h4,p,strong){color:inherit}
 html[data-custom-sky] body .prefsPanel [data-cat][aria-pressed=true]{background:var(--surface-raised);color:var(--ink);box-shadow:inset 3px 0 var(--a)}
 html body #immersiveReminder:not([hidden]){background:var(--panel);color:var(--ink);border-bottom:2px solid var(--a);justify-content:center;gap:12px;padding:5px 10px;z-index:25}
-html body:not(.traditionalUi):not(.playingUi):not(:has(#modal:not([hidden]))):not(:has(.guidedTourPanel)):has(#immersiveReminder:not([hidden])) #hostRadioFloat,
-html body:not(.traditionalUi):not(.playingUi):not(:has(#modal:not([hidden]))):not(:has(.guidedTourPanel)):has(#immersiveReminder:not([hidden])) #floatCosmos,
+html body:not(.traditionalUi):not(.playingUi):not(:has(#modal:not([hidden]))):not(:has(.guidedTourPanel)):has(#immersiveReminder:not([hidden])) #hostRadioFloat:not(.supplyHostControls > *),
+html body:not(.traditionalUi):not(.playingUi):not(:has(#modal:not([hidden]))):not(:has(.guidedTourPanel)):has(#immersiveReminder:not([hidden])) #floatCosmos:not(.supplyHostControls > *),
 html body:not(.playingUi):not(:has(#modal:not([hidden]))):not(:has(.guidedTourPanel)):has(#immersiveReminder:not([hidden])) .navigatorUi .markUi{top:calc(max(var(--immersive-bar-height,54px),54px) + 10px)!important}
 html body:has(#modal:not([hidden])) #immersiveReminder:not([hidden]){display:flex!important;visibility:hidden!important;pointer-events:none!important}
 #immersiveReminder #resumeImmersive{background:var(--a);color:var(--button-ink,#142137);border:0;font-weight:700}
@@ -593,7 +593,6 @@ body.no-motion .radioVizLogoBox,html[data-motion-mode=off] .radioVizLogoBox{anim
 .obsMetricIcon{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:var(--tile-accent,var(--a));background:color-mix(in srgb,var(--tile-accent,var(--a)) 14%,transparent);border:1px solid color-mix(in srgb,var(--tile-accent,var(--a)) 32%,transparent)}
 .obsMetricIcon svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
 .obsMetricVal{font-size:clamp(1.3rem,2.4vw,1.7rem);font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;padding-right:34px}
-.obsCountPill{font-size:.82rem;font-weight:650;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--a) 14%,transparent);border:1px solid color-mix(in srgb,var(--a) 35%,var(--line));color:var(--ink)}
 .obsPatchShowcase{display:grid;gap:12px;margin-top:12px}
 .obsPatchHero{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:16px 18px;border-radius:16px;border:1px solid color-mix(in srgb,var(--a) 45%,var(--line));background:radial-gradient(ellipse at 10% 50%,color-mix(in srgb,var(--a) 16%,transparent),transparent 60%),color-mix(in srgb,var(--surface-raised,var(--panel)) 72%,transparent)}
 .obsPatchBadgeWrap{flex:none;width:68px;height:68px;display:grid;place-items:center}
@@ -735,7 +734,7 @@ html body:not(.hubUi):not(.sharedCourse) #content > :first-child{margin-top:0}
 }
 @media(min-width:720px){.obsPatchShowcase:has(.obsPatchSubRow){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch}
 .obsPatchShowcase:has(.obsPatchSubRow) .obsPatchHero{height:100%}
-.obsPatchShowcase:has(.obsPatchSubRow) .obsPatchSubRow{grid-template-columns:1fr;align-content:start}
+.obsPatchShowcase:has(.obsPatchSubRow) .obsPatchSubRow{grid-template-columns:1fr;grid-auto-rows:1fr;align-content:stretch}
 }
 html body:not(.traditionalUi) .depot .bayPanel.supplyHero > img.heroArt{width:clamp(120px,24%,195px);max-width:195px;max-height:185px}
 @media(max-width:460px) and (orientation:portrait){html body:not(.traditionalUi) .depot .bayPanel.supplyHero > img.heroArt{width:clamp(96px,32vw,136px);max-height:136px}
@@ -1396,6 +1395,29 @@ dialog.catalogPanel.supplyTicketDialog .supplyModeNav button {
   font-weight: 720;
   white-space: nowrap;
   cursor: pointer;
+}
+@media (max-width: 420px) {
+  dialog.catalogPanel.supplyTicketDialog :is(.supplyKindNav, .supplyModeNav, .supplyToolsRight) {
+    width: 100%;
+    min-width: 0;
+  }
+  dialog.catalogPanel.supplyTicketDialog :is(.supplyKindNav, .supplyModeNav) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    box-sizing: border-box;
+    border-radius: 18px;
+    overflow: visible;
+  }
+  dialog.catalogPanel.supplyTicketDialog .supplyKindNav {
+    grid-template-columns: 0.7fr 1.2fr 1.2fr 0.9fr;
+  }
+  dialog.catalogPanel.supplyTicketDialog :is(.supplyKindNav, .supplyModeNav) button {
+    min-width: 0;
+    min-height: 36px;
+    padding: 4px 2px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }
 dialog.catalogPanel.supplyTicketDialog .supplyKindNav button[aria-pressed="true"],
 dialog.catalogPanel.supplyTicketDialog .supplyModeNav button[aria-pressed="true"] {
@@ -2233,6 +2255,24 @@ html body section.libraryUi.depot.supplyDepot.supplyLandingL3C button.supplyPass
     font-size: 0.72rem;
   }
 }
+html body section.libraryUi.depot.supplyDepot.supplyLandingL3C button.supplyPackCard {
+  grid-template-columns: var(--supply-pack-art-width, 112px) minmax(0, 1fr);
+  background: color-mix(in srgb, var(--ticket) 24%, #111a2c);
+  border-width: 1px;
+  box-shadow: none;
+}
+.supplyPackCard .supplyPackAction {
+  margin-top: 4px;
+  color: var(--edge);
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+@media (max-width: 600px) {
+  .supplyLandingL3C { --supply-pack-art-width: 84px; }
+}
+@media (orientation: landscape) and (max-height: 460px) {
+  .supplyLandingL3C { --supply-pack-art-width: 68px; }
+}
 /* === End Supply Station Landing L3C Redesign === */
 
 /* Radio packs and themes use regular pack cards, not boarding passes. */
@@ -2297,6 +2337,24 @@ body:has(.supplyLandingL3C) .shell {
 body:has(.supplyLandingL3C) #content {
   padding-top: 0 !important;
 }
+
+/* Dock the existing host controls above the Supply Station header. */
+.supplyHostControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 8px;
+}
+.supplyHostControls:empty { display: none; }
+html body .supplyHostControls > :is(#floatCosmos, #hostRadioFloat, #saveNotice) {
+  position: relative !important;
+  inset: auto !important;
+}
+.supplyHostControls > #hostRadioFloat { order: 2; margin-inline-start: auto; }
+.supplyHostControls > #saveNotice { order: 1; margin-inline-start: auto; }
+.supplyHostControls > #saveNotice:not(.visible) { display: none; }
+.supplyHostControls:has(> #saveNotice.visible) > #hostRadioFloat { margin-inline-start: 0; }
 
 /* === Atlas Cosmosis Constellations C2 Full-Bleed HUD Redesign === */
 body:has(.graphC2) #hostRadioFloat {
@@ -4072,6 +4130,9 @@ html body .libraryUi.shelfET1 .shelfUi.et1Grid button.et1Ticket > .cardCopy.et1B
   color: #eef5ff;
   font-weight: 600;
 }
+/* Let the action drop below progress when a two-column ticket is narrow. */
+.shelfET1 .et1Grid:not(.singleUi) .et1Foot { flex-wrap: wrap; }
+.shelfET1 .et1Grid:not(.singleUi) .et1Meta { overflow-wrap: normal; }
 /* Bright Expedition-Tinted CTA Pill (from ET1-B) */
 html body .libraryUi.shelfET1 .shelfUi.et1Grid button.et1Ticket .et1Cta {
   padding: 4px 11px;
@@ -4114,11 +4175,13 @@ html body .libraryUi.shelfET1 .shelfUi.et1Grid button.et1Ticket > .ticketStub.et
     padding: 0 148px 0 70px;
   }
   .shelfET1 .et1CountPill { display: none; }
-  html body .libraryUi.shelfET1 .shelfUi.et1Grid {
-    grid-template-columns: 1fr;
-  }
   html body .libraryUi.shelfET1 .shelfUi.et1Grid.singleUi {
     grid-template-columns: minmax(0, 660px);
+  }
+}
+@media (max-width: 960px) and (orientation: portrait) {
+  html body .libraryUi.shelfET1 .shelfUi.et1Grid:not(.singleUi) {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 @media (max-width: 520px) {
@@ -4269,3 +4332,400 @@ html body .libraryUi.shelfET1 .shelfUi.et1Grid button.et1Ticket > .ticketStub.et
     letter-spacing: 0.08em !important;
   }
 }
+
+/* === Atlas Cosmosis Classic Navigation Home CN3 Command Deck Redesign === */
+html body.traditionalUi #content:has(.cn3Home) {
+  padding: 16px 20px 30px !important;
+  max-width: 1220px;
+  margin: 0 auto;
+}
+html body.traditionalUi .classicHome.cn3Home {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #f4f9ff;
+}
+html body.traditionalUi .cn3Home .cn3Hero {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 174px;
+  background: linear-gradient(
+    108deg,
+    color-mix(in srgb, var(--c) 48%, #0e1430) 0%,
+    rgba(14, 22, 46, 0.82) 64%
+  );
+  border: 1px solid color-mix(in srgb, var(--e) 70%, rgba(255, 255, 255, 0.22));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 14px 34px rgba(4, 6, 18, 0.46);
+  display: flex;
+  align-items: center;
+}
+html body.traditionalUi .cn3Home .cn3HeroArt {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 44%;
+  z-index: 1;
+  pointer-events: none;
+}
+html body.traditionalUi .cn3Home .cn3HeroArt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  -webkit-mask-image: linear-gradient(270deg, #000 52%, transparent 100%);
+  mask-image: linear-gradient(270deg, #000 52%, transparent 100%);
+}
+html body.traditionalUi .cn3Home .cn3HeroBody {
+  position: relative;
+  z-index: 2;
+  padding: 20px 24px;
+  max-width: 64%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+html body.traditionalUi .cn3Home .cn3HeroMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  font-weight: 700;
+  color: #cde2fa;
+}
+html body.traditionalUi .cn3Home .cn3Rank {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(9, 15, 34, 0.72);
+  color: #fbbf24;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+}
+html body.traditionalUi .cn3Home .cn3HeroBody h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.18;
+  color: #ffffff;
+}
+html body.traditionalUi .cn3Home .cn3HeroBody p {
+  margin: 0;
+  font-size: 12.5px;
+  color: #d8ebff;
+  line-height: 1.42;
+}
+html body.traditionalUi .cn3Home .cn3HeroBar {
+  height: 7px;
+  max-width: 300px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+html body.traditionalUi .cn3Home .cn3HeroBar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--c), var(--e));
+}
+html body.traditionalUi .cn3Home .cn3HeroBtns {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+html body.traditionalUi .cn3Home button.cn3Launch {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 0;
+  font-size: 12px;
+  font-weight: 800;
+  color: #091324 !important;
+  text-shadow: none !important;
+  background: color-mix(in srgb, var(--e) 92%, #ffffff);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--c) 36%, rgba(4, 8, 22, 0.35));
+  cursor: pointer;
+}
+html body.traditionalUi .cn3Home button.cn3SubBtn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(164, 194, 236, 0.34);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #eaf4ff !important;
+  background: rgba(14, 22, 46, 0.72);
+  cursor: pointer;
+}
+html body.traditionalUi .cn3Home .cn3SecHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+html body.traditionalUi .cn3Home .cn3SecHead h2 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #eaf4ff;
+}
+html body.traditionalUi .cn3Home button.cn3All {
+  background: transparent;
+  border: 0;
+  padding: 4px 6px;
+  color: #8eeae4 !important;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+html body.traditionalUi .cn3Home .cn3Dock {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+html body.traditionalUi .cn3Home button.cn3DockItem {
+  padding: 12px 10px;
+  border-radius: 15px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: rgba(14, 22, 46, 0.74);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--t) 44%, rgba(164, 194, 236, 0.22));
+  border-bottom: 2.5px solid var(--t);
+  color: #f4f9ff;
+  box-shadow: 0 8px 22px rgba(4, 6, 18, 0.34);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+html body.traditionalUi .cn3Home button.cn3DockItem:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--t) 75%, #ffffff);
+}
+html body.traditionalUi .cn3Home .cn3DockIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--t) 20%, rgba(10, 16, 36, 0.86));
+  display: grid;
+  place-items: center;
+}
+html body.traditionalUi .cn3Home .cn3DockIcon img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+html body.traditionalUi .cn3Home button.cn3DockItem strong {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #ffffff;
+}
+html body.traditionalUi .cn3Home button.cn3DockItem small {
+  font-size: 10px;
+  color: #bdd3ee;
+  line-height: 1.25;
+}
+html body.traditionalUi .cn3Home .cn3ExpGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+html body.traditionalUi .cn3Home .cn3ExpGrid.cn3Single {
+  grid-template-columns: minmax(0, 420px);
+}
+html body.traditionalUi .cn3Home .cn3Card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(14, 22, 46, 0.74);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--e) 58%, rgba(164, 194, 236, 0.22));
+  box-shadow: 0 10px 24px rgba(4, 6, 18, 0.4);
+}
+html body.traditionalUi .cn3Home .cn3Art {
+  position: relative;
+  height: 86px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--c) 36%, #0a1022);
+}
+html body.traditionalUi .cn3Home .cn3Art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html body.traditionalUi .cn3Home .cn3Fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-family: ui-monospace, monospace;
+  font-weight: 800;
+  font-size: 14px;
+  color: color-mix(in srgb, var(--e) 88%, #ffffff);
+}
+html body.traditionalUi .cn3Home .cn3Badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-family: ui-monospace, monospace;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(7, 12, 28, 0.82);
+  border: 1px solid color-mix(in srgb, var(--e) 65%, transparent);
+  color: #ffffff;
+}
+html body.traditionalUi .cn3Home .cn3Copy {
+  padding: 11px 13px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+html body.traditionalUi .cn3Home .cn3Copy strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffffff;
+}
+html body.traditionalUi .cn3Home .cn3Copy small {
+  font-size: 10.5px;
+  color: #bdd3ee;
+}
+html body.traditionalUi .cn3Home .cn3Bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  margin-top: 2px;
+}
+html body.traditionalUi .cn3Home .cn3Bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--c), var(--e));
+}
+html body.traditionalUi .cn3Home .cn3Foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 10.5px;
+  color: #9fc4ea;
+  font-weight: 700;
+}
+html body.traditionalUi .cn3Home button.cn3Go {
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 0;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #091324 !important;
+  text-shadow: none !important;
+  background: color-mix(in srgb, var(--e) 92%, #ffffff);
+  cursor: pointer;
+}
+html body.traditionalUi .cn3Home .cn3EmptyMsg {
+  margin: 0;
+  font-size: 12.5px;
+  color: #bdd3ee;
+}
+@media (max-width: 1040px) {
+  html body.traditionalUi .cn3Home .cn3Dock {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 820px) {
+  html body.traditionalUi .cn3Home .cn3ExpGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  html body.traditionalUi #content:has(.cn3Home) {
+    padding: 10px 10px 22px !important;
+  }
+  html body.traditionalUi .cn3Home .cn3HeroBody {
+    max-width: 100%;
+    padding: 14px;
+  }
+  html body.traditionalUi .cn3Home .cn3HeroArt {
+    width: 44%;
+    opacity: 0.6;
+  }
+  html body.traditionalUi .cn3Home .cn3HeroBody h1 {
+    font-size: 18px;
+  }
+  html body.traditionalUi .cn3Home .cn3HeroBody p {
+    display: none;
+  }
+  html body.traditionalUi .cn3Home .cn3Dock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  html body.traditionalUi .cn3Home button.cn3DockItem small {
+    display: none;
+  }
+  html body.traditionalUi .cn3Home .cn3ExpGrid,
+  html body.traditionalUi .cn3Home .cn3ExpGrid.cn3Single {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-height: 440px) and (orientation: landscape) {
+  html body.traditionalUi .top {
+    min-height: 42px;
+    padding: 4px 10px;
+  }
+  html body.traditionalUi .top .nav.classicSingleLine {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px;
+  }
+  html body.traditionalUi .top .nav.classicSingleLine .classicNav {
+    white-space: nowrap;
+    padding: 4px 8px;
+    font-size: 11.5px;
+  }
+  html body.traditionalUi #content:has(.cn3Home) {
+    padding: 8px 12px 16px !important;
+  }
+  html body.traditionalUi .cn3Home {
+    gap: 9px;
+  }
+  html body.traditionalUi .cn3Home .cn3Hero {
+    min-height: 108px;
+  }
+  html body.traditionalUi .cn3Home .cn3HeroBody {
+    padding: 11px 16px;
+    gap: 4px;
+  }
+  html body.traditionalUi .cn3Home .cn3HeroBody h1 {
+    font-size: 17px;
+  }
+  html body.traditionalUi .cn3Home .cn3HeroBody p {
+    display: none;
+  }
+  html body.traditionalUi .cn3Home .cn3Dock {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 7px;
+  }
+  html body.traditionalUi .cn3Home button.cn3DockItem {
+    padding: 8px 7px;
+  }
+  html body.traditionalUi .cn3Home button.cn3DockItem small {
+    display: none;
+  }
+  html body.traditionalUi .cn3Home .cn3ExpGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+/* === End Classic Navigation Home CN3 Command Deck Redesign === */

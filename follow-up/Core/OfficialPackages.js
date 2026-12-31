@@ -99,9 +99,9 @@ const APPROVED_OFFICIAL_ZIPS = Object.freeze({
     "size": 596888
   },
   "INFR237": {
-    "manifest": "6209384223ce6733d25924b4c96744c23aaee591db233258383bf391e70508be",
-    "sha256": "204991c351948bb495a2df5b62d26565c8bf0a2ce088b421ce251480ed5fa199",
-    "size": 2626862
+    "manifest": "98132508e98de42c2eec2ca39c972c855c466fb29963f7bd9dc1b98f5c71f1c0",
+    "sha256": "33ab02e1419e7768f360e07ef2aa2a2e437676be2ff8f90a661b281a6383a46f",
+    "size": 2626948
   },
   "MEDI101": {
     "manifest": "7158d08489cc1ded17a12e8db30578713ff2d25eb840a4bde8c7d803ca8ed8a4",
