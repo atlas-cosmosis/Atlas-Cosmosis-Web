@@ -334,8 +334,8 @@
       "47149f2fc1da211bea583bf590c60764198067913e600aba7327a295bccf0ed2"
     ],
     "Atlas.html": [
-      5726,
-      "6ddb58ac67a8ee5b9ed04f041ba2aaaa3255cae01e600184024e8705ad565949"
+      5680,
+      "a8d349eb3c7a25fc9b8747f299a63327af943cd3242cc015c92635d3ecdbce9d"
     ],
     "Core/Artwork.js": [
       3490,
@@ -434,8 +434,8 @@
       "420227fc7a8f398a923dc4a542b111fb8e4fa6457f2ef57b31c251274ff3d450"
     ],
     "Core/HostExperienceAndBreaks.js": [
-      64247,
-      "abddac9d6e3c8f48e1bae8bd2e64c34a1256f31aa51f7170ae9bc0d39f2267c6"
+      64524,
+      "8bb77d9eac3cc80659db998d13ced0c0e509713e8606f7afbc94d7a44fd22bf5"
     ],
     "Core/HostLayout.css": [
       133732,
@@ -443,11 +443,11 @@
     ],
     "Core/HostSetupAndNavigator.js": [
       88982,
-      "0b681db58b20681684041320f1721d3ae08601a41a655cc6d40ec02de5a6440e"
+      "9c932901d53f2f4d6776555466086428c2b3bd8d96a0d824b670915412063b6b"
     ],
     "Core/HostSupplyAndSettings.js": [
-      74270,
-      "30f7ec3c05376f439b5919c8c6087c16e7b90dbed35ad8d392794496bc10847c"
+      74955,
+      "0f2c5a436c6638a4fac2f2034911b09c3994f61f3e57fdb438aecc1032d2f0ec"
     ],
     "Core/MissionBriefing.js": [
       5726,
@@ -466,8 +466,8 @@
       "b144fa9dd3ac3f6a3239a688e0f5e0eedbc30ff3ddfff91852d11dcf4765069f"
     ],
     "Core/OfficialPackages.js": [
-      86291,
-      "8df6fa3bd88a15a99beda807063919e62c1d9d80b25e59e7fd8199df073b83ea"
+      4063,
+      "4fa83c64eb910e4090ffb5c1d73ac11e6ebdd130153327089937c858278a31e0"
     ],
     "Core/ReplayEngine.js": [
       3960,
@@ -490,48 +490,48 @@
       "8423e13a41cd45f4d54befbf9abc736e40c629e94b76e72e12dc55021ec4f233"
     ],
     "Core/SharedPlatform.js": [
-      57130,
-      "c447da96bbd42a8e3a8e9103e66bd9de4eb89d2ae5eb9dff8e1752e343ce32e8"
+      57023,
+      "ecb513dd409451fd0e180ecc0c9488f588472e9cd59464122b3cffd5571e4ffa"
     ],
-    "Expeditions/ATLAS101 - Cosmos Flight School/Exclusive/flight-news.html": [
-      230872,
-      "395a728870719a60449537685a7ebbde4d8b43f6b3dea71e2142d1d5aed6387b"
+    "Expeditions/ATLAS101/Exclusive/flight-news.html": [
+      230870,
+      "546597503b8d8ea6b00f804b350fca593f9d2be48a90ab2bddea71f9e6b42391"
     ],
-    "Expeditions/ATLAS101 - Cosmos Flight School/Exclusive/fragment-run.html": [
+    "Expeditions/ATLAS101/Exclusive/fragment-run.html": [
       64428,
       "43f3ce8f1abf65b19256713b4b8433a6414489be06e8d2a4de76273d5e21f262"
     ],
-    "Expeditions/ATLAS101 - Cosmos Flight School/Exclusive/orbit-navigator.html": [
+    "Expeditions/ATLAS101/Exclusive/orbit-navigator.html": [
       59487,
       "ffee46e419c764c34adc204d1f0cda3b6b84a06becbf49605231a2f244151b10"
     ],
-    "Expeditions/ATLAS101 - Cosmos Flight School/Expedition.html": [
+    "Expeditions/ATLAS101/Expedition.html": [
       145822,
-      "096f415416fdb8d73f0f7050bcc097193dd87842b4f4e784514c5bc30ddc037b"
+      "6c9c43798fd1d05a2328bc9ba158b83b1fbafc73f11bd8141fc5237999502398"
     ],
-    "Expeditions/ATLAS101 - Cosmos Flight School/Hardmode.html": [
+    "Expeditions/ATLAS101/Hardmode.html": [
       146777,
-      "8faadbe1a419c81439b7e0dcbe600c53c917d6f936e5e563b9dd114678637557"
+      "8c04c114b8ffeb369810e065fe8b58e0146243a3477f6d1d32541a41121ba062"
     ],
-    "Expeditions/ATLAS101 - Cosmos Flight School/Knowledge-base.js": [
-      52603,
-      "ce2aa734a99f22501908ef99d63c53c48ef8e59ce394550166938b55607265a7"
+    "Expeditions/ATLAS101/Knowledge-base.js": [
+      52580,
+      "4c536ecc99ba549a6966fbddc6acb1bbb9efade56487f12a3bf5a52081485447"
     ],
-    "Expeditions/ATLAS101 - Cosmos Flight School/Knowledge-hardmode.js": [
-      52941,
-      "5a02050e71fa918f638e9bc6e40effec94365c89fcc78758f1aa59343c87f1af"
+    "Expeditions/ATLAS101/Knowledge-hardmode.js": [
+      52918,
+      "f86806564a0fe251a64870bd105ae90b7c8c163e41437b10eb061c6bff40897e"
     ],
-    "Expeditions/ATLAS101 - Cosmos Flight School/Package.json": [
-      1588,
-      "badb912ec5d1e6ebc5a47abf9015763261e2dbee4dccfe078545e03ab766277f"
+    "Expeditions/ATLAS101/Package.json": [
+      1592,
+      "1e779172e2b898c004f1012df14326cafe6bec148d7faeb74f819ddded592517"
     ],
-    "Expeditions/ATLAS101 - Cosmos Flight School/README.md": [
+    "Expeditions/ATLAS101/README.md": [
       289,
       "518cdb3cb8a7b5a869ff763157c4c2e104817934cf54f3273d90a53480bc134b"
     ],
     "Release.json": [
-      454,
-      "3449fbd71b67e47d9cc1dcd97f56c89bfb973e57724e29758f372bba51440761"
+      431,
+      "b3aef7fcef7b455825858cfb05f64fb8ff752cc15d0cc47f3275ed9a4755e031"
     ],
     "icon-192-maskable.png": [
       26778,
@@ -562,6 +562,6 @@
       "64f9de536091fe43926f791680a10103550d8b93c22613679157c9a2f2dd6559"
     ]
   },
-  "bytes": 10644654,
-  "build": "4542153ed0d41640"
+  "bytes": 10563168,
+  "build": "f95d4e93cbecfd87"
 }

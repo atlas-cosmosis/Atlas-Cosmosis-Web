@@ -28,7 +28,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Assemble 4.5.8 pre-release Pages artifact
+      - name: Assemble 4.5.9 pre-release Pages artifact
         run: |
           set -euo pipefail
           test -f "${ZIP_FILE}"
@@ -38,6 +38,8 @@ jobs:
           mkdir -p _site
           unzip -q "${ZIP_FILE}" -d _site
           unzip -oq "${OVERLAY_FILE}" -d _site
+          # Replace the bundled expedition directory supplied by the older overlay.
+          python3 -c "import shutil; shutil.rmtree('_site/Expeditions/ATLAS101 - Cosmos Flight School')"
           cp -a follow-up/. _site/
           touch _site/.nojekyll
           test -f _site/index.html
@@ -49,14 +51,14 @@ jobs:
           from pathlib import Path
           root = Path("_site")
           release = json.loads((root / "Release.json").read_text())
-          assert release["version"] == "4.5.8", release
+          assert release["version"] == "4.5.9", release
           assert release["channel"] == "pre-release", release
           shell = json.loads((root / "shell.json").read_text())
           for name, (size, digest) in shell["files"].items():
               data = (root / name).read_bytes()
               assert len(data) == size, f"size mismatch: {name}"
               assert hashlib.sha256(data).hexdigest() == digest, f"sha256 mismatch: {name}"
-          package = root / "Expeditions/ATLAS101 - Cosmos Flight School/Package.json"
+          package = root / "Expeditions/ATLAS101/Package.json"
           manifest = json.loads(package.read_text())
           for name, record in manifest["files"].items():
               data = (package.parent / name).read_bytes()
@@ -67,7 +69,7 @@ jobs:
 
       - name: Require an exact Supply Station commit
         env:
-          SUPPLY_STATION_COMMIT: 1f9bc84fb46a28046766c8394ad3bc8028f854d4
+          SUPPLY_STATION_COMMIT: 4d7a134aee41f7031ad472d8f162cf8bfb3ce049
         run: |
           if [[ ! "$SUPPLY_STATION_COMMIT" =~ ^[a-fA-F0-9]{40}$ ]]; then
             echo "::error::Set SUPPLY_STATION_COMMIT to the full commit SHA for this release."
@@ -78,8 +80,16 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: atlas-cosmosis/Supply-Station
-          ref: 1f9bc84fb46a28046766c8394ad3bc8028f854d4
+          ref: 4d7a134aee41f7031ad472d8f162cf8bfb3ce049
           path: .station-candidate
+          persist-credentials: false
+
+      - name: Check out Supply Station upgrade baseline
+        uses: actions/checkout@v4
+        with:
+          repository: atlas-cosmosis/Supply-Station
+          ref: 83e7f69d8aec45d59fc717a7852261852eff69cf
+          path: .station-baseline
           persist-credentials: false
 
       - name: Set up browser regression runner
@@ -94,7 +104,10 @@ jobs:
           echo "Host: $(git rev-parse HEAD)"
           echo "Supply Station: $(git -C .station-candidate rev-parse HEAD)"
           python .station-candidate/tools/catalog.py --check
-          python tools/release_gate.py --site _site --station .station-candidate
+          python tools/release_gate.py --site _site --station .station-candidate \
+            --previous-station .station-baseline --critical \
+            --expect-update dino101 --expect-update ecol101 --expect-update envr111 \
+            --expect-update geo101 --expect-update hydr311 --expect-update infr237 --expect-update plan121
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

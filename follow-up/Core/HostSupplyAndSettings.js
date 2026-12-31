@@ -396,7 +396,7 @@ async function install(i,status){
   report('Downloading',0);
   const file=await download(i,report);
   if(i.type==='expedition'){
-   const known=Object.values(OFFICIAL_PACKAGES).some(pkg=>pkg.id.toLowerCase()===i.id);
+   const known=Object.hasOwn(APPROVED_OFFICIAL_ZIPS,i.id.toUpperCase());
    const trustOpts=i.official===true||(!Object.hasOwn(i,'official')&&known)?{trustedOfficial:true}:null;
    report('Extracting expedition');
    await paintSupplyStage();
@@ -624,6 +624,23 @@ if(typeof prepareCommunityDocument5==='function'){
    }
    action.disabled=false;
    let next;
+   const backup=document.createElement('button');
+   backup.type='button';
+   backup.textContent='Export backup';
+   backup.onclick=()=>exportBackupSnapshot();
+   backup.hidden=true;
+   close.before(backup);
+   function saveBeforeContinuing(){
+    if(save()) {
+     backup.hidden=true;
+     return true;
+    }
+    backup.hidden=false;
+    status.textContent=profileStore4.lastReason==='conflict'
+     ? 'Another tab saved a newer profile. Export a backup of your work in this tab before reopening Atlas Cosmosis.'
+     : 'Your progress could not be saved. Export a backup or free browser storage, then try again.';
+    return false;
+   }
    action.onclick=async()=>{
     action.disabled=true;
     try{
@@ -642,11 +659,12 @@ if(typeof prepareCommunityDocument5==='function'){
       status.textContent=(bytes/1e6).toFixed(1)+' MB to download. Close other Atlas Cosmosis tabs first.';
       action.textContent=current?'Download update':'Save offline';
      }else{
-      save();
+      if(!saveBeforeContinuing())return;
       status.textContent='Downloading…';
       await ask(worker,'install',next,status);
       status.textContent='Ready offline. Reopen Atlas Cosmosis to use the saved version. Use your browser’s Install or Add to Home Screen option to add an icon.';
-      action.textContent='Reopen Atlas Cosmosis';action.onclick=()=>location.reload();
+      action.textContent='Reopen Atlas Cosmosis';
+      action.onclick=()=>{if(saveBeforeContinuing())location.reload()};
      }
     }catch(err){status.textContent='Could not complete the request. '+err.message+' Check your connection and free storage.';next=null;action.textContent='Try again'}
     finally{action.disabled=false}

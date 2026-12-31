@@ -1,0 +1,703 @@
+<!doctype html><html lang="en-AU" data-system="ATLAS101" data-edition="base"><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; object-src 'none'; form-action 'none'; script-src 'self' file: blob: 'unsafe-inline'; style-src 'self' file: blob: 'unsafe-inline'; img-src 'self' file: blob: data:; font-src 'self' file: data: blob:; media-src 'self' file: data: blob:; frame-src 'self' file: blob:"><script>document.addEventListener('click',e=>{
+const link=e.target.closest('a[href]');if(!link||!/^https?:/.test(link.protocol))return;
+e.preventDefault();e.stopImmediatePropagation();
+if(e.isTrusted&&link.protocol==='https:')parent.postMessage({referencePanel:link.getAttribute('href')},'*')
+},true)</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Constellation Builder</title><style>:root{color-scheme:dark;font-family:system-ui,sans-serif;--c:#8aabff;color:#e9f3fa;background:#0b1629}
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 15% 0%,#294b64,#111c33 54%,#0a1223)}
+header{display:flex;align-items:center;gap:10px;padding:10px 15px;background:#101d30;border-bottom:1px solid #405879}
+header img{width:38px;height:38px}header h1{font-size:calc(clamp(17px,3vmin,25px) * var(--ac-scale,1));margin:0}header small,.tag{font:700 calc(11px * var(--ac-scale,1)) ui-monospace,monospace;letter-spacing:.11em;color:var(--c)}
+header #exit{margin-left:auto}button{font:inherit;color:inherit;background:#20364e;border:1px solid #507493;border-radius:10px;min-height:42px;padding:7px 13px;cursor:pointer}
+button:focus-visible,button:hover:not(:disabled){outline:2px solid var(--c);outline-offset:2px}button:disabled{opacity:.48;cursor:default}
+button.primary{background:#9ce6df;color:#102a35;font-weight:800;border-color:#9ce6df}
+main{width:min(960px,100%);margin:auto;padding:clamp(10px,2.5vmin,24px)}
+.playPanel,.resultView{border:1px solid #4b6886;background:linear-gradient(135deg,#1b304b,#11213a);border-radius:18px;padding:clamp(12px,2.5vmin,23px);display:grid;gap:12px}
+h2,p{margin:0}p,small{color:#bad0e1;line-height:1.4}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.routeMap{position:relative;aspect-ratio:2.15;min-height:220px;border-radius:13px;overflow:hidden;background:radial-gradient(ellipse,#274968,#101d35 72%);border:1px solid #446888}
+.routeMap svg{position:absolute;inset:0;width:100%;height:100%}
+.nodeView{position:absolute;transform:translate(-50%,-50%);min-height:30px;padding:4px 7px;font-size:calc(clamp(10px,1.8vmin,15px) * var(--ac-scale,1));white-space:nowrap;border-radius:20px;background:#25465c}
+.nodeView:disabled{opacity:.78}.nodeView.currentUi{border-color:#9ce6df;box-shadow:0 0 12px #9ce6df88;opacity:1}.nodeView.goalUi{border-color:#e1a1ef}
+.packetRack,.channelRack,.powerGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.packetRack{padding:14px;background:#0e1d33;border-radius:12px;border:1px solid #456786}
+.packetUi,.channelUi{display:grid;gap:8px;justify-items:center;align-content:center;min-height:80px;text-align:center}
+.packetUi span,.channelUi span{font-size:calc(25px * var(--ac-scale,1));color:var(--c)}.selectedUi{border:2px solid #9ce6df;background:#285568}
+.channelUi{min-height:100px;border-top:4px solid var(--c)}
+.powerGrid>div{display:grid;gap:8px;border:1px solid #476786;background:#11243b;padding:12px;border-radius:13px}
+.powerBar,.reserveUi{height:10px;background:#29445d;border-radius:10px;overflow:hidden}.powerBar i{display:block;height:100%;background:var(--c);transition:width .18s}
+.powerGrid .row{justify-content:space-between}.powerGrid button{min-height:34px;padding:3px 10px}
+.resultScore{font-size:2rem;color:var(--c)}
+#missionBrief[hidden]{display:none}#missionBrief{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:14px;background:#101c30f5;overflow:auto}
+.missionBriefPanel{width:min(850px,100%);border:1px solid #527493;border-radius:18px;padding:20px;background:#172a43;display:grid;gap:13px}
+.missionBriefKicker{font:700 calc(11px * var(--ac-scale,1)) ui-monospace,monospace;color:var(--c);letter-spacing:.1em}.missionBriefGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.missionBriefGrid article{background:#102139;border:1px solid #405d78;padding:12px;border-radius:12px}.missionBriefGrid h2{font-size:calc(16px * var(--ac-scale,1));color:var(--c)}
+.missionBriefActions{display:flex;justify-content:end;gap:9px;flex-wrap:wrap}.missionBriefCosmos{width:32px;height:32px;vertical-align:middle;margin-right:7px}
+@media(max-width:570px){.missionBriefGrid,.powerGrid{grid-template-columns:1fr}.routeMap{min-height:260px}.nodeView{font-size:calc(10px * var(--ac-scale,1));padding:3px}.channelRack,.packetRack{gap:5px}.packetUi,.channelUi{padding:5px}}
+@media(prefers-reduced-motion:reduce){*{animation:none;transition:none}}
+
+/* Constellation Builder celestial upgrade */
+.cbHudBar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.cbRibbon{display:inline-flex;align-items:center;gap:7px;overflow:visible;padding:2px 4px}
+.cbPip{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;padding:0;line-height:1;font-size:12px;flex:none;border:1px solid #435b73;background:#0e1930;color:#7f96b4;transition:all .2s ease}
+.cbPip.done{background:#183a47;border-color:#99e2df;color:#99e2df;box-shadow:0 0 8px #99e2df55}
+.cbPip.current{border-color:#bb9dff;color:#edf6fc;box-shadow:0 0 9px #bb9dff66}
+.cbSoundBtn{padding:5px 12px;min-height:34px;border-radius:999px;font-size:.82rem;border:1px solid #435b73;background:#142137;color:#edf6fc;cursor:pointer}
+.cbSoundBtn:hover{border-color:#99e2df}
+.starMap.cbSky{position:relative;overflow:hidden;border-radius:18px;border:1px solid #435b73;background:radial-gradient(ellipse at 50% 45%,#152847 0%,#081022 72%);min-height:clamp(215px,36dvh,310px)}
+.cbActions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.cbInlineFeedback{flex:1;min-width:200px;font-size:.9rem;color:#dbeafe;margin:0}
+@media(orientation:landscape) and (max-height:900px){
+  header{padding:6px 14px}
+  main{padding:8px 16px}
+  .playPanel{padding:12px 16px;gap:8px}
+  .cbHudBar{margin-bottom:2px}
+  .playPanel h2{font-size:clamp(16px,2.2vw,20px)}
+  .starMap.cbSky{min-height:clamp(195px,34dvh,275px)}
+  .cbActions button{min-height:38px;padding:6px 14px}
+}
+.starMap.cbSky canvas.cbSkyCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+.starMap.cbSky .starNode{
+ position:absolute;z-index:2;transform:translate(-50%,-50%);
+ display:flex;align-items:center;gap:8px;max-width:44%;
+ padding:10px 14px;border-radius:999px;
+ border:1px solid #5a7899;background:rgba(16,29,52,.88);backdrop-filter:blur(6px);
+ color:#edf6fc;font-weight:600;text-align:left;cursor:pointer;
+ box-shadow:0 4px 16px rgba(0,0,0,.42);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.starMap.cbSky .starNode .cbOrb{
+ flex:none;width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;padding:0;line-height:1;
+ background:radial-gradient(circle at 35% 30%,#ffffff,#99e2df 55%,#3e7994);color:#0b1424;font-size:12px;
+ box-shadow:0 0 12px #99e2df88;
+}
+.starMap.cbSky .starNode:hover{transform:translate(-50%,-50%) scale(1.04);border-color:#99e2df}
+.starMap.cbSky .starNode[aria-pressed=true]{border-color:#99e2df;background:rgba(24,58,76,.94);box-shadow:0 0 0 2px #99e2df55,0 0 22px #99e2df66}
+.starMap.cbSky .starNode[aria-pressed=true] .cbOrb{background:radial-gradient(circle at 35% 30%,#ffffff,#ffe08a 60%,#bb9dff);box-shadow:0 0 16px #ffe08aaa}
+.cbActions{display:flex;gap:10px;align-items:center;margin-top:12px}
+.cbActions .primary{background:#99e2df;color:#0b1424;border:0;font-weight:750}
+
+/* Atlas Cosmosis #14 & #15: Constellation Builder mobile portrait node fit & hide stray Sound button */
+.cbSoundBtn { display: none !important; }
+@media (max-width: 600px) and (orientation: portrait) {
+  .starMap.cbSky .starNode {
+    max-width: 46% !important;
+    min-width: 0 !important;
+    padding: 8px 10px !important;
+    border-radius: 16px !important;
+    font-size: 12.5px !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    text-align: left !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    box-sizing: border-box !important;
+  }
+  .starMap.cbSky .starNode span,
+  .starMap.cbSky .starNode strong {
+    min-width: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: break-word !important;
+  }
+}
+
+</style><script>/* Embedded in every exclusive. The parent validates home and exit messages. */
+(()=>{
+  function send(type){
+    if(parent===window)return false;
+    parent.postMessage({atlasMsg:type},'*');return true;
+  }
+  function mount(){
+    const head=document.querySelector('body>header');
+    if(!head||head.querySelector('[data-game-home]'))return;
+    let image=head.querySelector('img[alt="Cosmos"]');
+    if(!image){image=document.createElement('img');image.alt='';}
+    const button=document.createElement('button');
+    button.type='button';button.dataset.gameHome='';button.title='Atlas Cosmosis home';
+    button.setAttribute('aria-label','Return to Atlas Cosmosis home');
+    button.style.cssText='display:grid;place-items:center;flex:none;width:44px;height:44px;min-width:44px;padding:2px;border:1px solid #52778a;border-radius:50%;background:#132b3a;cursor:pointer;';
+    image.style.cssText='width:38px;height:38px;max-width:none;object-fit:contain;border-radius:50%;';
+    if(image.parentElement===head)image.replaceWith(button);else head.prepend(button);
+    button.append(image);
+    button.onclick=()=>{if(!send('gameHome'))history.back()};
+    window.addEventListener('message',e=>{
+      if(e.source===parent&&e.data?.atlasMsg==='init'&&e.data.homeLogo&&!image.getAttribute('src'))image.src=e.data.homeLogo;
+    });
+    // Existing game headers may use either exit or exitBtnLegacy.
+    document.addEventListener('click',e=>{
+      if(!e.target.closest('#exit,#exit27,button[aria-label="Exit game"]'))return;
+      if(window.AtlasGameBridge){window.AtlasGameBridge.exit();}else{return;}
+      e.preventDefault();e.stopImmediatePropagation();
+    },true);
+    window.addEventListener('keydown',e=>{
+      if(e.key!=='Escape'||e.defaultPrevented||document.querySelector('#missionBrief:not([hidden]),dialog.experienceDialog[open]'))return;
+      if(window.AtlasGameBridge){window.AtlasGameBridge.exit();}else{return;}
+      e.preventDefault();e.stopImmediatePropagation();
+    },true);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+})();
+</script>
+
+
+
+
+
+
+<style data-atlas-theme-css>/* Shared surfaces and interaction states. Art retains its authored colours. */
+:root{--ac-bg:#0b1424;--ac-panel:#142137;--ac-raised:#1c2d45;--ac-text:#edf6fc;--ac-muted:#b7cadb;--ac-line:#435b73;--ac-accent:#99e2df;--ac-focus:#ffe08a;--ac-scale:1}
+html[data-atlas-scheme=light] body{background-color:var(--ac-bg);color:var(--ac-text);background-image:none}
+html[data-atlas-scheme=light] :is(.panel,.dialog,.obsPanel,.experienceDialog,.setupDialog,.settingsPanelUi,.settingsSectionUi,.collectionUi,.flightInvite,.core,.fragment,.sys,.lessonhead,.visualColumn,.cosmosLearned,.playPanel,.resultView,.arcadeDebrief,.settingsrow,.briefing,.briefingPanel,.modal-content){background-color:var(--ac-panel);color:var(--ac-text);border-color:var(--ac-line)}
+html[data-atlas-scheme=light] :is(h1,h2,h3,h4,p,label,small,.muted,.kicker,.caption,.tag,.setupKicker,.experienceHead){color:var(--ac-text)}
+html[data-atlas-scheme=light] :is(button,select,input:not([type=checkbox]),textarea){background-color:var(--ac-raised);color:var(--ac-text);border-color:var(--ac-line)}
+html[data-atlas-scheme=light] :is(button.primary,.primary,.primaryUi){background-color:var(--ac-accent);color:#10232a}
+html[data-atlas-scheme=light] :is(.visual,.screen,.routeMap,.nodeView,.arcade-card .screen){background-color:#101c2b}
+html[data-atlas-scheme=light] :is(.nodeView){color:#eef6fc}
+html[data-atlas-contrast=high]{--ac-line:currentColor;--ac-muted:var(--ac-text)}
+html[data-atlas-contrast=high] :is(button,select,input,textarea,.panel,.settingsSectionUi){border:2px solid var(--ac-line)}
+:focus-visible{outline:3px solid var(--ac-focus);outline-offset:3px}
+html[data-atlas-reduced=yes] :is(.saveNotice,.flightInvite,.guideUi,.patchArtUi){animation:none;transition:none}
+@media(prefers-reduced-motion:reduce){.saveNotice,.flightInvite,.guideUi,.patchArtUi{animation:none;transition:none}}
+.settingsPanelUi,.collectionUi{color:var(--ac-text)}
+.settingsPanelUi{display:grid;gap:16px;max-width:1000px;margin:auto}
+.settingsIntroUi{display:flex;align-items:center;gap:14px}
+.settingsIntroUi h2,.settingsIntroUi p,.settingsSectionUi h3,.settingsSectionUi p{margin:0}
+.settingsSectionUi{background:var(--ac-panel);border:1px solid var(--ac-line);border-radius:18px;padding:18px;display:grid;gap:12px}
+.settingsGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}
+.settingUi{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;background:var(--ac-raised);border-radius:12px;border:1px solid var(--ac-line)}
+.settingUi span{display:grid;gap:3px}.settingUi small,.settingsSectionUi>p{color:var(--ac-muted)}
+.settingUi :is(select,input[type=range]){max-width:45%;min-width:68px}.settingUi input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac-accent)}
+.settingsActions{display:flex;gap:9px;flex-wrap:wrap}.settingsActions button{min-height:42px}
+.saveNotice{position:fixed;z-index:2147483000;right:16px;top:68px;display:flex;align-items:center;gap:8px;background:var(--ac-panel);border:1px solid var(--ac-line);color:var(--ac-text);border-radius:30px;padding:8px 14px;box-shadow:0 4px 20px #0005;pointer-events:none;opacity:0;transform:translateY(-5px);transition:opacity .18s,transform .18s;font:600 calc(13px * var(--ac-scale,1)) system-ui}
+.saveNotice.visible{opacity:1;transform:none}.saveNotice b{color:var(--ac-accent)}
+.guideUi,.flightInvite{border:1px solid var(--ac-line);background:var(--ac-panel);color:var(--ac-text);border-radius:18px;padding:18px}
+.guideUi{margin:12px 0;display:grid;gap:8px}.guideHighlight{outline:3px solid var(--ac-accent);outline-offset:4px}
+.flightInvite{max-width:700px;margin:clamp(12px,4vh,40px) auto;text-align:left;display:grid;gap:12px}
+.flightInvite h1,.flightInvite p{margin:0}.flightInvite .row{display:flex;gap:10px;flex-wrap:wrap}
+.patchGridUi{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;margin-top:16px}
+.patchCard{display:grid;justify-items:center;text-align:center;gap:7px;padding:14px;border:1px solid var(--ac-line);border-radius:15px;background:var(--ac-panel)}
+.patchCard h3,.patchCard p{margin:0}.patchArtUi{width:78px;height:78px;filter:drop-shadow(0 3px 5px #0005)}
+.patchCard.locked .patchArtUi{filter:grayscale(1);opacity:.55}
+.collectionFiltersUi{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.collectionFiltersUi label{display:grid;gap:5px}.collectionFiltersUi input,.collectionFiltersUi select{padding:8px;border-radius:9px;max-width:100%}
+@media(max-width:600px){.settingsSectionUi{padding:12px}.settingUi{flex-wrap:wrap}.settingUi :is(select,input[type=range]){max-width:100%}.saveNotice{top:58px}}
+
+html{font-size:calc(100% * var(--ac-scale))}
+.saveCue{display:none}
+/* Map the existing interface tokens to the shared light palette. */
+html[data-atlas-scheme=light]{
+ --bg:var(--ac-bg);--panel:var(--ac-panel);--line:var(--ac-line);
+ --ink:var(--ac-text);--muted:var(--ac-muted);--a:var(--ac-accent);
+ --space:var(--ac-bg);--surface:var(--ac-panel);--surface-raised:var(--ac-raised);
+ --focus:var(--ac-focus);--subtle-line:var(--ac-line);
+}
+html[data-atlas-scheme=light] :is(.hero,.top,.nav,.obsHero,.obsMetrics>div,.arcade-card,.cabinet,.settingsPanel,.settingGroup,.settingsSection,.immersiveSettings,.setupHero,.setupBody,.setupFoot,.home-orbit,.cwnQuestion,.evidenceDesk){
+ background:var(--ac-panel);color:var(--ac-text);border-color:var(--ac-line)
+}
+html[data-atlas-scheme=light] :is(.stars,.starfield){opacity:.12}
+html[data-atlas-scheme=light] :is(.cwnMast,.cwnLower,.cwnBulletin,.cwnName,.cwnScreen,.routeMap) :is(p,span,b,small,strong){color:inherit}
+html[data-atlas-scheme=light] :is(.cwnMast,.cwnLower,.cwnBulletin,.cwnName){background:var(--ac-raised);color:var(--ac-text)}
+</style>
+<style data-atlas-polish>/* Shared interface refinements. Artwork and playfields retain their own palettes. */
+html{ -webkit-text-size-adjust:100%;text-size-adjust:100% }
+body{font-size:calc(16px * var(--ac-scale,1))}
+html[data-atlas-effects=off] :is(.spaceDrifter,.spaceDrifter i,#spaceDrifter,.stars,.starfield){display:none}
+html[data-atlas-reduced=yes] :is(.cosmos,.stars,.starfield,.spaceDrifter i){animation:none}
+html[data-atlas-scheme=light] {
+ --ink:var(--ac-text);--muted:var(--ac-muted);--bg:var(--ac-bg);
+ --panel:var(--ac-panel);--line:var(--ac-line);--surface:var(--ac-panel);
+ --surface-raised:var(--ac-raised);--space:var(--ac-bg);--a:var(--ac-accent);
+ --accent:var(--ac-accent);--focus:var(--ac-focus);--on-accent:#fff;
+}
+html[data-atlas-scheme=light] :is(.top,.nav,.header,.courseHeader,.course-header,.lessonhead,.section-title,
+ .missionProgress,.missionLogUi,.settingsPanelUi,.settingsSectionUi,.settingsCategory,
+ .cosmosLearned,.inside,.section,.section summary,.section[open],.visualColumn,.visual-caption,
+ .settingsrow,.settingsPanel,.settingGroup,.settingsSection,.obsHero,.obsMetrics>div,
+ .arcade-card,.cabinet,.cwnQuestion,.evidenceDesk,.missionProgress,.journeyUi,
+ .flightInvite,.guideUi,.briefingPanel,.playPanel,.resultView,.arcadeDebrief,
+ .dialog,.experienceDialog,.setupDialog,.setupHero,.setupBody,.setupFoot,
+ .panel,.hero,.sys,.core,.fragment,.settingsSectionUi,.visualColumn,.lessonhead,.cosmosLearned,
+ .graphTitle,.toolbar,.navPath,.overlaybar,.foot){
+ background-color:var(--ac-panel);background-image:none;
+ color:var(--ac-text);border-color:var(--ac-line);
+}
+html[data-atlas-scheme=light] :is(.top,.nav,.header,.courseHeader,.course-header,.lessonhead,.section-title,
+ .missionProgress,.missionLogUi,.settingsPanelUi,.settingsSectionUi,.settingsCategory,
+ .cosmosLearned,.inside,.section,.section summary,.section[open],.visualColumn,.visual-caption,
+ .obsHero,.obsMetrics>div,.arcade-card,.cabinet,.cwnQuestion,.evidenceDesk,
+ .journeyUi,.flightInvite,.guideUi,.briefingPanel,.playPanel,.resultView,
+ .arcadeDebrief,.dialog,.experienceDialog,.setupDialog,.panel,.hero,.sys,.core,.fragment)
+ :is(h1,h2,h3,h4,p,small,label,summary,.kicker,.caption,.muted,.tag){color:var(--ac-text)}
+html[data-atlas-scheme=light] :is(.section summary,.settingsCategory>summary,.settingUi,.settingsActions,.planetpill,.visual-controls){
+ color:var(--ac-text);background-color:var(--ac-raised)
+}
+html[data-atlas-scheme=light] :is(button,select,textarea,input:not([type=checkbox]):not([type=range])){
+ color:var(--ac-text);background-color:var(--ac-raised);border-color:var(--ac-line)
+}
+html[data-atlas-scheme=light] :is(button.primary,.primary,.primaryUi){
+ background-color:var(--ac-accent);color:#fff;border-color:var(--ac-accent)
+}
+html[data-atlas-scheme=light] :is(.platformIcon,button svg){stroke:currentColor}
+html[data-atlas-scheme=light] :is(.bar,.progress){background-color:var(--ac-raised)}
+html[data-atlas-scheme=light] .warp,html[data-atlas-scheme=light] #warp,
+html[data-atlas-scheme=light] :is(.flightTransition,.gameTransitionUi){
+ background:#17263b;color:#f6f7ff
+}
+html[data-atlas-scheme=light] :is(.warp,#warp,.flightTransition,.gameTransitionUi) :is(h1,h2,p,small,span,strong){
+ color:#f6f7ff
+}
+/* Flight School uses its own colours in both editions, with readable light surfaces. */
+html[data-system=ATLAS101]:not([data-edition=hardmode]){
+ --expedition-accent:#b54cff;--expedition-secondary:#e2a6ff;
+ --expedition-bg:#1b102a;--expedition-panel:#302044;
+}
+html[data-system=ATLAS101]:not([data-edition=hardmode])[data-atlas-scheme=dark]{
+ --bg:#1b102a;--panel:#302044;--line:#74518e;--ink:#f8f0ff;--muted:#ddc9ec;
+ --a:#e2a6ff;--space:#1b102a;--surface:#302044;--surface-raised:#402858;
+ --accent:#b54cff;--edition-accent:#b54cff;--on-accent:#190d26;
+}
+html[data-system=ATLAS101]:not([data-edition=hardmode])[data-atlas-scheme=dark] body{
+ background:radial-gradient(ellipse at 18% 10%,#43215f 0,transparent 50%),#1b102a;color:#f8f0ff
+}
+html[data-system=ATLAS101]:not([data-edition=hardmode])[data-atlas-scheme=dark] :is(.panel,.core,.section,.lessonhead,.cosmosLearned,.journeyUi){
+ background-color:#302044;border-color:#74518e;color:#f8f0ff
+}
+html[data-system=ATLAS101]:not([data-edition=hardmode])[data-atlas-scheme=dark] :is(button.primary,.primary){
+ background:#b54cff;color:#190d26;border-color:#e2a6ff
+}
+html[data-system=ATLAS101]:not([data-edition=hardmode])[data-atlas-scheme=light]{
+ --bg:#f5edff;--panel:#fffaff;--line:#a68bb8;--ink:#251333;--muted:#593b6c;
+ --a:#7035a0;--accent:#7035a0;--edition-accent:#7035a0;
+ --ac-bg:#f5edff;--ac-panel:#fffaff;--ac-raised:#eee0f8;
+ --ac-text:#251333;--ac-muted:#593b6c;--ac-line:#a68bb8;--ac-accent:#7035a0;--ac-focus:#653094;
+}
+/* Settings cards remain closed until requested. */
+.settingsCategory{border:1px solid var(--ac-line);border-radius:16px;background:var(--ac-panel);overflow:hidden}
+.settingsCategory>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:14px 17px;cursor:pointer}
+.settingsCategory>summary::-webkit-details-marker{display:none}
+.settingsCategory>summary::after{content:"+";margin-inline-start:auto;font-size:1.4rem;color:var(--ac-accent)}
+.settingsCategory[open]>summary::after{content:"−"}
+.settingsCategory>summary .categoryIcon{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--ac-line);border-radius:11px;color:var(--ac-accent);flex:none}
+.settingsCategory>summary span:nth-child(2){display:grid;gap:2px}
+.settingsCategory>summary small{color:var(--ac-muted)}
+.settingsCategory>.categoryBody{padding:0 14px 14px;display:grid;gap:12px}
+.settingsCategory .settingsSectionUi{border-radius:12px;padding:12px}
+.guideDock{position:fixed;z-index:2147482000;inset:auto 16px 16px auto;width:min(390px,calc(100vw - 32px));max-height:65dvh;overflow:auto;background:var(--ac-panel);border:1px solid var(--ac-line);border-radius:18px;padding:16px;box-shadow:0 8px 32px #0005;color:var(--ac-text)}
+.guideDock h2,.guideDock p{margin:0 0 8px}
+.guideDock .settingsActions{margin-top:12px}
+.tourTarget{outline:3px solid var(--ac-accent);outline-offset:4px;scroll-margin:20px}
+@media(max-width:650px){.guideDock{inset:auto 8px 8px;width:calc(100vw - 16px);max-height:48dvh}}
+.missionComplete{display:grid;gap:16px;max-width:1100px;margin:auto}
+.missionHero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:clamp(16px,3vw,30px);border:1px solid var(--line,#567088);border-radius:22px;background:var(--panel,#17233c)}
+.missionHero .missionArt{width:clamp(72px,13vw,142px);flex:none}
+.missionHero .missionArt img,.missionHero .missionArt svg{width:100%;height:auto}
+.missionHero .missionCopy{flex:1;min-width:min(220px,100%)}
+.missionHero h1,.missionHero h2,.missionHero p{margin:0 0 6px}
+.missionCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.missionCards .panel{min-width:0}
+.missionActions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.evidenceUi{display:block;width:100%;max-height:clamp(130px,27dvh,300px);object-fit:contain;border-radius:10px;background:#101d30}
+.evidenceButton{display:block;width:100%;margin-top:8px}
+.evidenceDialog{width:min(96vw,1150px);max-width:96vw;max-height:94dvh;overflow:auto;border:1px solid #58738b;border-radius:16px;background:#15263a;color:#f5f8ff;padding:14px}
+.evidenceDialog .evidenceUi{max-height:75dvh}
+.evidenceDialog::backdrop{background:#060b16cb}
+.puzzleUi{display:grid;gap:12px}
+.puzzleNodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;position:relative;padding:12px;border-radius:15px;background:#141e37}
+.puzzleNodes button{min-height:55px;background:#263758;color:#f5f2ff;border:1px solid #657bb1}
+.puzzleNodes button[aria-pressed=true]{border-color:#e6a6ff;background:#63378b;box-shadow:0 0 0 2px #b54cff}
+.puzzleLink{min-height:38px;display:grid;place-items:center;border:1px dashed #7894bd;border-radius:10px;padding:8px}
+.puzzleSteps{display:grid;gap:7px}
+.puzzleSteps button{text-align:left}
+@media(max-width:480px){.puzzleNodes{grid-template-columns:1fr}}
+
+.puzzleNodes button{position:relative;padding:12px 12px 12px 34px}
+.puzzleNodes button::before{content:"✦";position:absolute;inset-inline-start:12px;color:#e2a6ff}
+.puzzleFeedback{padding:12px;border:1px solid #7894bd;border-radius:12px;background:#1b2d47;color:#f2f6ff}
+.puzzleFeedback p{margin:5px 0 10px}
+html[data-atlas-scheme=light] .puzzleFeedback{background:var(--ac-panel);color:var(--ac-text)}
+html[data-system=ATLAS101]:not([data-edition=hardmode])[data-atlas-scheme=dark]{
+ --nebula:#43215f;--expedition-accent:#b54cff;--edition-accent:#b54cff;
+}
+html[data-system=ATLAS101]:not([data-edition=hardmode])[data-atlas-scheme=dark] .systemmap{
+ background:radial-gradient(ellipse at 30% 45%,#43215f,transparent 65%),
+ radial-gradient(circle,#c7a2e477 .55px,transparent 1px) 0 0/41px 39px,#1b102a;
+}
+.missionComplete{gap:clamp(16px,2.5vw,28px)}
+.missionHero{background:linear-gradient(125deg,var(--panel,#17233c),var(--surface-raised,#27354c));border-color:var(--line,#567088)}
+.missionCopy .bar,.missionCopy .progress{margin:10px 0 0}
+.missionSection{margin:0 0 12px}
+.missionSection h2,.missionSection p,.missionReview h2,.missionReview p{margin:0 0 4px}
+.missionCards{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}
+.missionPlanet,.missionReview{padding:clamp(16px,2.5vw,24px);background:var(--panel,#17233c);border:1px solid var(--line,#567088);border-radius:18px}
+.missionPlanet{display:grid;gap:12px}
+.missionPlanetHead{display:flex;align-items:center;gap:14px}
+.missionPlanetHead .planetDisc{width:clamp(52px,8vw,80px);height:clamp(52px,8vw,80px)}
+.missionPlanetHead h3,.missionPlanetHead p,.missionPlanet>p{margin:0}
+.missionPlanetProgress{display:grid;gap:5px}
+.missionReview{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+/* Keep the Arcade's neon artwork legible on light surfaces. */
+html[data-atlas-scheme=light] .arcadeZone{
+ background:radial-gradient(ellipse at 10% 0,#f1dfff,transparent 62%),#f8f4ff;
+ border-color:#a18ab5;box-shadow:none;color:#251638
+}
+html[data-atlas-scheme=light] .arcadeMarquee{
+ background:radial-gradient(ellipse at 50% 100%,#e5c9ff,transparent 80%),#f8edff;
+ border-color:#ad88c8;box-shadow:inset 0 0 16px #a64bed22
+}
+html[data-atlas-scheme=light] .arcadeMarquee :is(h1,p,.kicker){
+ color:#512477;text-shadow:none
+}
+html[data-atlas-scheme=light] .arcadeKnowledge{
+ background:#f3eafa;border-color:#b19ac7;color:#332044
+}
+html[data-atlas-scheme=light] .arcadeKnowledge :is(.knowledgeHeading,.knowledgeField,.knowledgeHint,.knowledgeField>span:first-child,.knowledgeSelect){
+ color:#332044
+}
+html[data-atlas-scheme=light] .knowledgeField{background:#fffaff;border-color:#b19ac7}
+html[data-atlas-scheme=light] :is(.starPanel,.starInspector) :is(h2,h3,h4,p,small,strong){
+ color:#edf6fc
+}
+html[data-atlas-scheme=light] .arcadeSign span{color:#512477}
+</style>
+<style data-polish>/* These rules are also embedded into the Flight School game documents. */
+.starMap{position:relative;height:clamp(190px,33vh,320px);border:1px solid #8064b0;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 40% 35%,#50306e,#17182c 70%)}
+.starMap svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.starNode{position:absolute;transform:translate(-50%,-50%);width:42%;padding:5px;font-size:calc(13px * var(--ac-scale,1));display:grid;justify-items:center;gap:2px;background:#302044;color:#f5eeff;border:1px solid #9d75cb}
+.starNode span{color:#c5a0ff;font-size:22px;line-height:1}
+.starNode[aria-pressed=true],.gateButtons button[aria-pressed=true]{border-color:#f0c3ff;box-shadow:0 0 0 2px #c17aff}
+.runHud,.gateButtons{display:flex;gap:8px;justify-content:space-between}
+.gateButtons button{flex:1;min-width:0;overflow-wrap:anywhere}
+#runCanvas{display:block;width:100%;height:clamp(125px,29vh,310px);border-radius:12px;touch-action:none}
+.flightRunUi{display:grid;gap:8px}
+.flightRunUi h2,.flightRunUi p{margin:0}
+@media(max-width:480px){.gateButtons{flex-direction:column}.starNode{font-size:calc(11px * var(--ac-scale,1))}}
+/* Flight School's newsroom follows the edition palette. The live indicator
+   retains its broadcast red. Other expeditions keep their own colours. */
+html[data-system=ATLAS101]:not([data-edition=hardmode]) body[data-game=cosmos-world-news]{
+ --cwn-edge:#9975b9;--cwn-surface:#302044;--cwn-light:#e7c5ff;--cwn-studio:#493064;
+}
+html[data-system=ATLAS101][data-edition=hardmode] body[data-game=cosmos-world-news]{
+ --cwn-edge:#b5667a;--cwn-surface:#392032;--cwn-light:#ffd0df;--cwn-studio:#623047;
+}
+html[data-system=ATLAS101] body[data-game=cosmos-world-news] .cwnQuestion .choices button{
+ background:linear-gradient(140deg,var(--cwn-studio),var(--cwn-surface));border-color:var(--cwn-edge);
+}
+html[data-system=ATLAS101][data-atlas-scheme=light] body[data-game=cosmos-world-news]{
+ --cwn-edge:#9479a6;--cwn-surface:#f5eaff;--cwn-light:#37204e;--cwn-studio:#e8d4f8;
+}
+html[data-system=ATLAS101][data-edition=hardmode][data-atlas-scheme=light] body[data-game=cosmos-world-news]{
+ --cwn-edge:#a27082;--cwn-surface:#fff0f4;--cwn-light:#49192a;--cwn-studio:#f4d9e3;
+}
+html[data-system=ATLAS101][data-atlas-scheme=light] body[data-game=cosmos-world-news] .cwnBulletin{
+ color:var(--cwn-light)
+}
+</style><style>.lanesUi{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.lanesUi button{padding:8px;min-height:48px;font-size:clamp(13px,2vw,18px)}.lanesUi button[aria-pressed=true]{color:#091d30;background:#82efe4;outline:2px solid white}.runHud{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.flightRunUi h2{font-size:clamp(17px,2.5vw,24px)}#runCanvas{height:clamp(160px,38dvh,430px)}#cue394{min-height:2em}</style><script src="../../../Assets/Shared/GameBridge.js"></script>
+  <link rel="stylesheet" href="../../../Assets/Shared/ExclusiveGameShell.css">
+</head><body><header><img src="data:image/webp;base64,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" alt="Cosmos"><div><small>COSMOS FLIGHT SCHOOL</small><h1>Constellation Builder</h1></div><button id="exit">Exit game</button></header><main id="game"></main><script>window.MISSION_BRIEF=["Connect related knowledge stars.","Select two stars on the map, then confirm their link. Clear to start again.","Build five links. Three correct links pass the mission."];</script><script>/* Exclusive briefings pause their game until the host requests a launch. */
+(()=>{
+  let paused=false,open=false,launch=null,modal,button,serial=0,pending=null,holdingToken=null;
+  const raf=window.requestAnimationFrame.bind(window),caf=window.cancelAnimationFrame.bind(window);
+  const si=window.setInterval.bind(window),st=window.setTimeout.bind(window);
+  const ct=window.clearTimeout.bind(window),ci=window.clearInterval.bind(window);
+  const frames=new Map(),timers=new Map();
+  window.requestAnimationFrame=fn=>{
+    const id=++serial;
+    const run=t=>{
+      if(!frames.has(id))return;
+      if(paused||document.hidden){frames.set(id,{handle:st(()=>run(performance.now()),100),timeout:true});return}
+      frames.delete(id);fn(t);
+    };
+    frames.set(id,{handle:raf(run),timeout:false});return id;
+  };
+  window.cancelAnimationFrame=id=>{if(frames.has(id)){const f=frames.get(id);(f.timeout?ct:caf)(f.handle);frames.delete(id)}};
+  window.setInterval=(fn,ms,...args)=>{
+    const id=++serial;timers.set(id,{id:si(()=>{if(!paused&&!document.hidden)fn(...args)},ms),interval:true});return id;
+  };
+  window.setTimeout=(fn,ms,...args)=>{
+    const id=++serial;
+    const run=()=>{if(!timers.has(id))return;if(paused||document.hidden){timers.get(id).id=st(run,100);return}
+      timers.delete(id);fn(...args)};
+    timers.set(id,{id:st(run,ms),interval:false});return id;
+  };
+  function clear(id){const t=timers.get(id);if(t){(t.interval?ci:ct)(t.id);timers.delete(id)}}
+  window.clearTimeout=window.clearInterval=clear;
+  function send(type,token,message){if(parent!==window)parent.postMessage({atlasMsg:type,token,message},'*')}
+  function create(){
+    if(modal)return;
+    modal=document.createElement('div');modal.id='missionBrief';modal.hidden=true;
+    modal.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="missionBriefTitle" class="missionBriefPanel"><p class="missionBriefKicker">ATLAS COSMOSIS · EXPEDITION EXCLUSIVE</p><h1 id="missionBriefTitle"></h1><div class="missionBriefGrid"><article><h2>Mission</h2><p></p></article><article><h2>Controls & gameplay</h2><p></p></article><article><h2>Success & scoring</h2><p></p></article></div><div class="missionBriefActions"><button id="missionBriefBack">Close briefing</button><button class="primary" id="missionBriefStart">Start mission →</button></div></section>';
+    document.body.append(modal);modal.querySelector('h1').textContent=document.title;
+    const cat=document.querySelector('header img');
+    if(cat?.src){const im=document.createElement('img');im.className='missionBriefCosmos';im.src=cat.src;im.alt='Cosmos';modal.querySelector('.missionBriefKicker').prepend(im)}
+    modal.querySelectorAll('article p').forEach((el,i)=>el.textContent=window.MISSION_BRIEF[i]);
+    modal.querySelector('#missionBriefBack').onclick=()=>{
+      if(open){hide();return}
+      if(window.AtlasGameBridge){window.AtlasGameBridge.exit();return;}
+    };
+    modal.querySelector('#missionBriefStart').onclick=()=>{
+      const fn=launch;if(!fn){hide();return}
+      launch=null;window.dispatchEvent(new Event('atlas-replay-start'));hide();
+      Promise.resolve().then(()=>fn()).catch(err=>{console.error(err);});
+    };
+    button=document.createElement('button');button.id='missionHelpBtn';button.textContent='?';
+    button.title='Mission instructions';button.setAttribute('aria-label','Mission instructions');
+    button.onclick=()=>show(null);
+    const head=document.querySelector('body>header');
+    if(head)head.insertBefore(button,head.lastElementChild);else document.body.append(button);
+    button.hidden=true;
+  }
+  function hide(){
+    pending=null;if(modal)modal.querySelector('#missionBriefStart').disabled=false;
+    modal.hidden=true;paused=false;open=false;document.body.classList.remove('missionBriefPaused');
+    button.hidden=false;document.querySelector('main')?.removeAttribute('inert');button.focus();
+  }
+  function show(fn){
+    create();launch=fn;open=!fn;paused=true;modal.hidden=false;
+    document.body.classList.add('missionBriefPaused');document.querySelector('main')?.setAttribute('inert','');button.hidden=true;
+    modal.querySelector('#missionBriefBack').textContent=open?'Resume game':'Close briefing';
+    modal.querySelector('#missionBriefStart').textContent=open?'Resume mission →':'Start mission →';
+    modal.querySelector('#missionBriefStart').focus();
+  }
+  window.addEventListener('message',e=>{
+    if(e.source!==parent)return;
+    if(e.data?.atlasMsg==='missionActivate'&&e.data.token===holdingToken){holdingToken=null;paused=false;return}
+    if(!pending||e.data?.token!==pending.token)return;
+    if(e.data.atlasMsg==='missionContinue'){const go=pending.go;pending=null;go()}
+    if(e.data.atlasMsg==='missionCancel'){pending=null;modal.querySelector('#missionBriefStart').disabled=false}
+  });
+  window.showMissionBrief=show;
+  window.addEventListener('keydown',e=>{
+    if(modal&&!modal.hidden){e.stopImmediatePropagation();if(e.key==='Escape'&&open)hide()}
+  },true);
+  window.addEventListener('pagehide',()=>{
+    for(const f of frames.values())(f.timeout?ct:caf)(f.handle);frames.clear();
+    for(const id of [...timers.keys()])clear(id);
+  });
+})();
+</script><script>/* Focused Flight School missions, embedded in their offline game documents. */
+const DATA={"id":"orbit-navigator"};
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const send=(atlasMsg,p={})=>{if(parent!==window)parent.postMessage({atlasMsg,...p},'*')};
+const links=[
+ {prompt:'Link the destination that lists recovered fragments to its purpose.',nodes:['Knowledge','Browse collected fragments','Constellations','Inspect links between ideas'],pair:[0,1],why:'Knowledge lists the fragments. Constellations shows how ideas connect.'},
+ {prompt:'Link a lesson note to where it is kept.',nodes:['Lesson notebook','The lesson where you wrote it','Arcade result','The game you played'],pair:[0,1],why:'Notes belong to the lesson in which you wrote them.'},
+ {prompt:'Link the star chart to what selecting a world opens.',nodes:['World on the chart','Its assigned lesson','Expedition catalogue','An edition briefing'],pair:[0,1],why:'A world opens the lesson assigned to it. The catalogue opens edition details.'},
+ {prompt:'Link Constellations to what you can inspect there.',nodes:['Constellations','Relationships between ideas','Knowledge','The list of recovered fragments'],pair:[0,1],why:'Select a star in Constellations to inspect connections between ideas.'},
+ {prompt:'Link an earned patch to the place you can browse it.',nodes:['Mission patch','Observatory','Lesson note','Notes in its original lesson'],pair:[0,1],why:'Open the patch collection in Observatory to browse earned patches.'}
+];
+let round=0,score=0,chosen=[],answered=false,frame=0,cleanup=()=>{},settingsPaused=false;
+let preferencesUi={};
+window.addEventListener('message',e=>{
+ if(e.source!==parent)return;
+ if(['init','settings'].includes(e.data?.atlasMsg))preferencesUi={...preferencesUi,...e.data.prefs};
+ if(e.data?.atlasMsg==='settingsClosed'){if(e.data.prefs)preferencesUi={...preferencesUi,...e.data.prefs};settingsPaused=false}
+});
+function openSoundSettings(){settingsPaused=true;send('openSettings',{section:'sound'})}
+function finish(total,won=score>=Math.ceil(total*.6)){
+ cleanup();cancelAnimationFrame(frame);
+ $('game').innerHTML='<section class="resultView"><p class="tag">MISSION DEBRIEF</p><h2>'+(won?'Mission passed':'Mission ended')+'</h2><strong class="resultScore">'+score+' / '+total+'</strong><p>'+(won?'Your mission is complete.':'Review the guidance and try again when ready.')+'</p><button id="again" class="primary">Play again</button></section>';
+ $('again').onclick=()=>showMissionBrief(start);send('report',{correct:score,total,won});
+}
+function linkRound(){
+ cleanup();
+ const item=links[round],order=[[2,0,3,1],[1,3,0,2],[3,1,2,0],[0,2,1,3],[2,1,3,0]][round];
+ const positions=[[24,28],[76,28],[24,74],[76,74]];
+ const ribbon=links.map((_,i)=>'<span class="cbPip '+(i<round?'done':i===round?'current':'')+'" aria-hidden="true">'+(i<round?'★':'✦')+'</span>').join('');
+ $('game').innerHTML='<section class="playPanel puzzleUi"><div class="cbHudBar"><div class="cbRibbon" aria-label="Round '+(round+1)+' of '+links.length+'">'+ribbon+'<span class="tag" style="margin-left:6px">CONSTELLATION BUILDER · '+(round+1)+' / '+links.length+'</span></div><button type="button" class="cbSoundBtn" data-sound-settings>Sound settings</button></div><h2>'+esc(item.prompt)+'</h2>'+
+ '<div class="starMap cbSky" id="cbSky"><canvas class="cbSkyCanvas" id="cbCanvas" aria-hidden="true"></canvas>'+
+ order.map((n,i)=>'<button type="button" class="starNode" data-node-ui="'+n+'" aria-pressed="false" style="left:'+positions[i][0]+'%;top:'+positions[i][1]+'%"><span class="cbOrb" aria-hidden="true">✦</span><span>'+esc(item.nodes[n])+'</span></button>').join('')+'</div>'+
+ '<div class="cbActions"><button type="button" data-clear>Clear</button><button type="button" class="primary" data-confirm disabled>Confirm link</button></div><div data-feedback role="status"></div></section>';
+ const sky=$('cbSky'),cv=$('cbCanvas'),ctx=cv.getContext('2d');
+ let pointer=null,sparks=[],skyActive=true;
+ const stars=Array.from({length:48},(_,i)=>({x:((i*173+19)%1000)/1000,y:((i*311+41)%1000)/1000,r:0.8+(i%4)*0.45,ph:i*0.85}));
+ function spawnBurst(px,py,col='#99e2df'){
+  if(preferencesUi.motion===false)return;
+  for(let i=0;i<14;i++){const a=Math.random()*Math.PI*2,sp=35+Math.random()*85;sparks.push({x:px,y:py,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,col})}
+ }
+ function nodePos(n){
+  const idx=order.indexOf(n);if(idx<0)return null;
+  const r=sky.getBoundingClientRect();
+  return {x:r.width*positions[idx][0]/100,y:r.height*positions[idx][1]/100};
+ }
+ function paint(now){
+  if(!skyActive||!cv.isConnected)return;
+  const r=sky.getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height);
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,w,h);
+  const t=(preferencesUi.motion===false||settingsPaused)?0:now*0.001;
+  // Astrolabe rings
+  ctx.save();ctx.strokeStyle='rgba(153,226,223,0.12)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.arc(w/2,h/2,Math.min(w,h)*0.42,0,Math.PI*2);ctx.stroke();
+  ctx.setLineDash([3,6]);ctx.beginPath();ctx.arc(w/2,h/2,Math.min(w,h)*0.28,0,Math.PI*2);ctx.stroke();
+  ctx.restore();
+  // Twinkling stars
+  for(const st of stars){
+   const a=0.25+0.45*(0.5+0.5*Math.sin(t*2.1+st.ph));
+   ctx.fillStyle=`rgba(220,242,255,${a.toFixed(3)})`;
+   ctx.beginPath();ctx.arc(st.x*w,st.y*h,st.r,0,Math.PI*2);ctx.fill();
+  }
+  // Starlight tether
+  if(chosen.length>=1){
+   const p1=nodePos(chosen[0]);
+   const p2=chosen.length===2?nodePos(chosen[1]):pointer;
+   if(p1&&p2){
+    const grad=ctx.createLinearGradient(p1.x,p1.y,p2.x,p2.y);
+    grad.addColorStop(0,'#99e2df');grad.addColorStop(1,'#bb9dff');
+    ctx.save();ctx.strokeStyle=grad;ctx.lineWidth=chosen.length===2?3:2;
+    if(chosen.length===1)ctx.setLineDash([6,5]);
+    ctx.shadowColor='#99e2df';ctx.shadowBlur=12;
+    ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();
+    ctx.restore();
+   }
+  }
+  // Stardust bursts
+  for(let i=sparks.length-1;i>=0;i--){
+   const s=sparks[i];s.x+=s.vx*0.016;s.y+=s.vy*0.016;s.vx*=0.94;s.vy*=0.94;s.life-=0.035;
+   if(s.life<=0){sparks.splice(i,1);continue}
+   ctx.globalAlpha=s.life;ctx.fillStyle=s.col;ctx.beginPath();ctx.arc(s.x,s.y,2.4*s.life,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  frame=requestAnimationFrame(paint);
+ }
+ sky.onpointermove=e=>{const r=sky.getBoundingClientRect();pointer={x:e.clientX-r.left,y:e.clientY-r.top}};
+ sky.onpointerleave=()=>{pointer=null};
+ function update(){
+  $('game').querySelectorAll('[data-node-ui]').forEach(b=>b.setAttribute('aria-pressed',String(chosen.includes(+b.dataset.nodeUi))));
+  $('game').querySelector('[data-confirm]').disabled=chosen.length!==2;
+ }
+ $('game').querySelector('[data-sound-settings]').onclick=openSoundSettings;
+ $('game').querySelectorAll('[data-node-ui]').forEach(b=>b.onclick=()=>{
+  if(answered)return;
+  const n=+b.dataset.nodeUi;
+  if(chosen.includes(n))chosen=chosen.filter(x=>x!==n);
+  else if(chosen.length<2){chosen.push(n);const p=nodePos(n);if(p)spawnBurst(p.x,p.y,'#99e2df');send('sound',{effect:'click'})}
+  update();
+ });
+ $('game').querySelector('[data-clear]').onclick=()=>{if(answered)return;chosen=[];update()};
+ $('game').querySelector('[data-confirm]').onclick=()=>{
+  if(answered||chosen.length!==2)return;answered=true;
+  const ok=item.pair.every(n=>chosen.includes(n));if(ok)score++;
+  const p1=nodePos(chosen[0]),p2=nodePos(chosen[1]);
+  if(p1&&p2)spawnBurst((p1.x+p2.x)/2,(p1.y+p2.y)/2,ok?'#99e2df':'#ff9aa8');
+  send('sound',{effect:ok?'signalOK':'signalFail'});
+  $('game').querySelectorAll('[data-node-ui],[data-clear],[data-confirm]').forEach(b=>b.disabled=true);
+  const acts=$('game').querySelector('.cbActions');
+  const f=$('game').querySelector('[data-feedback]');
+  if(f)f.innerHTML='';
+  acts.innerHTML='<p class="cbInlineFeedback" role="status"><strong>'+(ok?'Link confirmed':'Review the link')+'</strong> · '+esc(item.why)+'</p><button type="button" class="primary" data-next-round>Continue →</button>';
+  acts.querySelector('[data-next-round]').onclick=()=>{round++;chosen=[];answered=false;if(round===links.length)finish(links.length);else linkRound()};
+ };
+ update();
+ cleanup=()=>{skyActive=false;cancelAnimationFrame(frame)};
+ frame=requestAnimationFrame(paint);
+}
+function start(){cleanup();round=score=0;chosen=[];answered=false;linkRound()}
+window.addEventListener('message',e=>{if(e.source===parent&&e.data?.atlasMsg==='breakComplete')$('again')?.remove()});
+showMissionBrief(start);
+</script>
+
+
+
+
+
+
+<script data-atlas-theme-runtime>/* Shared appearance preferences for Atlas Cosmosis, expeditions and games. */
+(function () {
+  'use strict';
+  const defaults=Object.freeze({appearanceTheme:'dark',highContrast:false,textScale:100});
+  const names=Object.freeze(['bg','panel','raised','text','muted','line','accent','focus']);
+  const themes=new Map([
+    ['dark',{name:'Dark',scheme:'dark',tokens:['#0b1424','#142137','#1c2d45','#edf6fc','#b7cadb','#435b73','#99e2df','#ffe08a']}],
+    ['light',{name:'Light',scheme:'light',tokens:['#eef3f8','#ffffff','#e2ebf4','#15263a','#40566d','#8295a9','#00696e','#853900']}],
+    ['midnight',{name:'Midnight',scheme:'dark',tokens:['#070b14','#101a2b','#19263b','#f5f8ff','#c2d2e7','#556b85','#a9e5ff','#ffe08a']}]
+  ]);
+  const media=window.matchMedia('(prefers-color-scheme: light)');
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let prefs={motion:true,...defaults},last='';
+  function luminance(hex){
+    const rgb=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255)
+      .map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+    return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2];
+  }
+  function contrast(a,b){const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+  function apply(value={}) {
+    prefs={...prefs,...value};
+    document.documentElement.classList.toggle('dyslexicFont',!!prefs.dyslexicFont);
+    if(prefs.dyslexicFont&&!document.getElementById('dyslexicFontStyle')&&window!==parent)parent.postMessage({dyslexicFontRequest:true},'*');
+    const requested=prefs.appearanceTheme;
+    const theme=requested==='system'?(media.matches?'light':'dark'):themes.has(requested)?requested:'dark';
+    const flightPalette=document.documentElement.dataset.system==='ATLAS101'&&document.documentElement.dataset.edition!=='hardmode';
+    const raw=themes.get(theme);
+    const flightTokens=raw.scheme==='light'
+      ?['#f5edff','#fffaff','#eee0f8','#251333','#593b6c','#a68bb8','#7035a0','#653094']
+      :['#1b102a','#302044','#402858','#f8f0ff','#ddc9ec','#74518e','#b54cff','#ffe08a'];
+    const entry=flightPalette?{...raw,tokens:flightTokens}:raw,scale=Math.max(90,Math.min(140,Number(prefs.textScale)||100))/100;
+    const quiet=prefs.motion===false||!!prefs.calm||reduced.matches;
+    const effects=prefs.backgroundEffects==='on'||(prefs.backgroundEffects!=='off'&&entry.scheme!=='light');
+    const key=JSON.stringify([theme,entry.tokens,!!prefs.highContrast,quiet,scale,effects]);
+    if(key===last)return;
+    last=key;
+    const root=document.documentElement;
+    root.dataset.atlasTheme=theme;root.dataset.atlasScheme=entry.scheme;
+    root.dataset.atlasContrast=prefs.highContrast?'high':'normal';
+    root.dataset.atlasReduced=quiet?'yes':'no';
+    root.dataset.atlasEffects=effects?'on':'off';
+    root.style.colorScheme=entry.scheme;
+    names.forEach((name,i)=>root.style.setProperty('--ac-'+name,entry.tokens[i]));
+    root.style.setProperty('--ac-scale',String(scale));
+  }
+  // A future theme package may supply data only. Reject incomplete or unreadable palettes.
+  function registerTheme(manifest){
+    if(!manifest||manifest.version!==1||!/^[a-z][a-z0-9-]{2,40}$/.test(manifest.id||'')||
+       ['dark','light','system','midnight'].includes(manifest.id)||themes.has(manifest.id)||
+       typeof manifest.name!=='string'||!manifest.name.trim()||manifest.name.length>60||
+       !['dark','light'].includes(manifest.scheme)||!Array.isArray(manifest.tokens)||
+       manifest.tokens.length!==names.length||manifest.tokens.some(t=>!/^#[0-9a-f]{6}$/i.test(t))||
+       contrast(manifest.tokens[3],manifest.tokens[0])<4.5||
+       contrast(manifest.tokens[3],manifest.tokens[1])<4.5||
+       contrast(manifest.tokens[4],manifest.tokens[1])<4.5)return false;
+    themes.set(manifest.id,{name:manifest.name.trim(),scheme:manifest.scheme,tokens:manifest.tokens.slice()});
+    return true;
+  }
+  function list(){return [...themes].map(([id,t])=>({id,name:t.name,scheme:t.scheme}))}
+  media.addEventListener?.('change',()=>apply());
+  reduced.addEventListener?.('change',()=>apply());
+  window.AtlasTheme=Object.freeze({apply,registerTheme,list,defaults,names});
+  apply();
+  if(window.AtlasClient){
+    apply(window.AtlasClient.getState().prefs);
+    window.AtlasClient.onUpdate((message,state)=>{
+      if(['init','settings'].includes(message.atlasMsg))apply(state.prefs);
+    });
+  }
+  window.addEventListener('message',e=>{
+    if(e.source!==parent)return;
+    if(e.data?.dyslexicFontData&&!document.getElementById('dyslexicFontStyle')){
+      const css=document.createElement('style');css.id='dyslexicFontStyle';
+      css.textContent='.dyslexicFont body,.dyslexicFont body *{font-family:OpenDyslexic,sans-serif!important}';
+      document.head.append(css);e.data.dyslexicFontData.forEach((x,i)=>{if(typeof x==='string'&&/^[A-Za-z0-9+/=]+$/.test(x))document.fonts.add(new FontFace('OpenDyslexic','url(data:font/woff2;base64,'+x+')',{weight:i?'700':'400'}))})
+    }
+    if(e.data?.atlasTheme||e.data?.atlasMsg==='init')apply(e.data.prefs);
+    if(e.data?.atlasMsg==='init'&&e.data.autoStartGame){
+      const start=document.getElementById('missionBriefStart');
+      if(start&&!start.disabled&&!start.closest('[hidden]'))start.click();
+    }
+  });
+  if(parent===window&&new URLSearchParams(location.search||'').get('autostart')==='1'){
+    const start=document.getElementById('missionBriefStart');
+    if(start&&!start.disabled&&!start.closest('[hidden]'))start.click();
+  }
+  if(parent!==window)parent.postMessage({atlasTheme:'request'},'*');
+})();
+</script>
+<script data-atlas-autostart>
+window.addEventListener('message',e=>{
+ if(e.source!==parent||e.data?.atlasMsg!=='autoStartRun')return;
+ const b=document.getElementById('missionBriefStart');
+ if(b&&!b.disabled)b.click();
+},{once:false});
+</script>
+<script>if (window.AtlasGameBridge && AtlasGameBridge.enableUniversalPause) AtlasGameBridge.enableUniversalPause({ title: 'Constellation Builder', timed: true });</script>
+</body></html>

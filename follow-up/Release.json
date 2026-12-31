@@ -1,6 +1,6 @@
 {
   "format": "atlas-cosmosis-release-v1",
-  "version": "4.5.8",
+  "version": "4.5.9",
   "channel": "pre-release",
   "entry": "Atlas.html",
   "expeditions": 1,
@@ -8,9 +8,9 @@
   "lessons": 12,
   "musicTracks": 3,
   "publicReleaseTarget": "5.0.0",
-  "note": "Pre-release UAT update for shared navigation, game controls, mission patch artwork, and official expedition updates.",
-  "revision": 8,
+  "note": "Pre-release UAT candidate for save recovery, official imports, schema 2 packages and MEDI101.",
+  "revision": 9,
   "packageSchema": 2,
-  "build": "4.5.8 (Pre-release)",
+  "build": "4.5.9 (Pre-release)",
   "date": "2026-12-31"
 }

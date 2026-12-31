@@ -24,8 +24,11 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def verified(report, label):
+def verified(report, label, historical=False):
     require(not report.errors, label + ":\n" + "\n".join(report.errors))
+    if not historical:
+        require(report.manifest.get("schemaVersion") == 2, f"{label}: expected schema 2")
+        require(not report.warnings, label + ":\n" + "\n".join(report.warnings))
     if report.warnings:
         print(f"{label}: {len(report.warnings)} preflight warnings (run expedition_preflight.py for details)", flush=True)
     return report
@@ -52,7 +55,7 @@ def verify_site(site):
     return bundled
 
 
-def verify_archive(station, item, site=None):
+def verify_archive(station, item, site=None, historical=False):
     name = item["file"]
     require(safe_path(name) and PurePosixPath(name).parent.as_posix() == "packages/expeditions",
             f"Invalid catalogue package path: {name}")
@@ -69,6 +72,8 @@ def verify_archive(station, item, site=None):
                     f"{item['id']}: download part {index} size or SHA-256 mismatch")
             chunks.append(chunk)
         data = b"".join(chunks)
+        if not historical:
+            require((station / name).read_bytes() == data, f"{name}: direct ZIP differs from multipart")
         archive = io.BytesIO(data)
         source = "verified multipart download"
     else:
@@ -78,12 +83,12 @@ def verify_archive(station, item, site=None):
     require(len(data) == item["bytes"] and digest(data) == item["sha256"],
             f"{item['id']}: {source} size or SHA-256 mismatch")
     with ZipFile(archive) as package:
-        report = verified(inspect_archive(package, site), name)
+        report = verified(inspect_archive(package, site), name, historical=historical)
     manifest = report.manifest
     require(manifest["id"].lower() == item["id"] and manifest["version"] == item["version"],
             f"{name}: package ID or version differs from catalogue")
-    if item.get("official") is True:
-        require(manifest["kind"] in {"official", "official-legacy"}, f"{name}: wrong package kind")
+    if not historical:
+        require(item.get("official") is True and manifest["kind"] == "official", f"{name}: expected official catalogue and manifest flags")
     print(f"Verified {manifest['id']} {manifest['version']} via {source} | {len(data)} bytes | {digest(data)}", flush=True)
     return station / name, manifest, report.games
 
@@ -211,7 +216,7 @@ def save_offline_and_reopen(page, manifest):
     page.context.set_offline(True)
     try:
         page.reload()
-        require(page.evaluate("id=>AtlasLocalPackages.ensureReady(id)", manifest["id"]),
+        require(page.evaluate("async id=>(await AtlasLocalPackages.ensureReady(id)).ok", manifest["id"]),
                 f"{manifest['id']}: package did not restore with network disabled")
         for edition in manifest["editions"]:
             page.evaluate("id=>launch(id)", edition["id"])
@@ -239,6 +244,8 @@ def record_update_progress(page, previous, current):
     common_ids = {edition["id"] for edition in previous["editions"]} & {
         edition["id"] for edition in current["editions"]
     }
+    require(common_ids == {edition["id"] for edition in current["editions"]} and common_ids,
+            f"{current['id']}: missing edition IDs for required update checks")
     progress = {}
     for edition_id in sorted(common_ids):
         page.evaluate("id=>launch(id)", edition_id)
@@ -254,8 +261,6 @@ def record_update_progress(page, previous, current):
         progress[edition_id] = first["id"]
         page.locator("#returnFlight").evaluate("(el)=>el.click()")
         page.wait_for_function("()=>!active")
-    if not progress:
-        print(f"Update {current['id']}: no unchanged edition IDs for progress comparison", flush=True)
     return progress
 
 
@@ -351,7 +356,7 @@ def exercise_item(browser, url, item, archive, manifest, expected_games, truncat
         install(page, previous_manifest["kind"] if previous else manifest["kind"])
         if previous:
             page.reload()
-            require(page.evaluate("id=>AtlasLocalPackages.ensureReady(id)", manifest["id"]),
+            require(page.evaluate("async id=>(await AtlasLocalPackages.ensureReady(id)).ok", manifest["id"]),
                     "Previous edition did not restore before update")
             progress = record_update_progress(page, previous_manifest, manifest)
             chosen, chosen_archive = item, archive
@@ -359,7 +364,7 @@ def exercise_item(browser, url, item, archive, manifest, expected_games, truncat
         page.reload()
         require(page.evaluate("[state.prefs.volume,state.prefs.fxVolume,state.prefs.narrationVolume]") == [0, 21, 62],
                 "Audio preferences did not survive reload")
-        require(page.evaluate("id=>AtlasLocalPackages.ensureReady(id)", manifest["id"]),
+        require(page.evaluate("async id=>(await AtlasLocalPackages.ensureReady(id)).ok", manifest["id"]),
                 "Expedition did not restore after reload")
         require(page.evaluate("id=>localStorage.getItem('atlasPanel.pack.'+id)", item["id"]) == item["sha256"],
                 "Reload did not retain the exact installed catalogue hash")
@@ -371,6 +376,9 @@ def exercise_item(browser, url, item, archive, manifest, expected_games, truncat
                   f", progress retained in {len(progress)} editions", flush=True)
         games = exercise_editions_and_games(page, manifest, expected_games)
         save_offline_and_reopen(page, manifest)
+        if manifest["id"] == "MEDI101":
+            from critical_uat import verify_medi_evidence
+            verify_medi_evidence(page, archive)
         require(not errors, "Browser page errors: " + " | ".join(errors))
         print(f"Browser PASS {manifest['id']}: install, reload, offline reopen, {len(VIEWPORTS)} sizes, {len(games)} game exits",
               flush=True)
@@ -386,7 +394,12 @@ def main():
     parser.add_argument("--previous-station", type=Path, help="Previous Station checkout for exact update checks")
     parser.add_argument("--chromium", type=Path, help="Optional installed Chromium executable")
     parser.add_argument("--only", action="append", default=[], help="Limit browser tests to this catalogue ID. Repeatable.")
+    parser.add_argument("--critical", action="store_true", help="Require the full catalogue, update checks, and critical browser regressions")
+    parser.add_argument("--expect-update", action="append", default=[], help="Require an exact update test for this catalogue ID")
     args = parser.parse_args()
+    if args.critical:
+        require(not args.only and args.previous_station and args.expect_update,
+                "Critical mode requires the full catalogue, a previous Station, and explicit expected updates")
     bundled = verify_site(args.site)
     catalogue_path = args.station / "catalog.json"
     catalogue = read_json(catalogue_path)
@@ -409,12 +422,20 @@ def main():
         for item, _, _, _ in cases:
             prior = old.get(item["id"])
             if prior and prior["sha256"] != item["sha256"]:
-                prior_archive, prior_manifest, _ = verify_archive(args.previous_station, prior, args.site)
+                prior_archive, prior_manifest, _ = verify_archive(args.previous_station, prior, args.site, historical=True)
+                if prior_manifest["schemaVersion"] == 1:
+                    print(f"{prior['id']}: schema 1 requires a fresh package install", flush=True)
+                    continue
                 previous[item["id"]] = (prior, prior_archive, prior_manifest)
         print("Exact update cases: " + (", ".join(previous) or "none in the selected catalogues"), flush=True)
     else:
         print("Exact update cases not run: supply --previous-station", flush=True)
 
+    missing = set(args.expect_update) - previous.keys()
+    require(not missing, f"Required update cases missing: {sorted(missing)}")
+    if args.critical:
+        expected = {"anat101", "astr101", "dino101", "ecol101", "envr111", "geo101", "hydr311", "infr237", "medi101", "plan121"}
+        require(expected <= {item["id"] for item, *_ in cases}, "An official expedition is missing from the critical gate")
     single = next((item["id"] for item, *_ in cases if not item.get("parts")), None)
     handler = partial(QuietHandler, directory=args.site.resolve())
     failures = []
@@ -425,6 +446,9 @@ def main():
         try:
             options = {"executable_path": str(args.chromium)} if args.chromium else {}
             with playwright.chromium.launch(**options) as browser:
+                if args.critical:
+                    from critical_uat import verify_critical_flows
+                    verify_critical_flows(browser, url, args.site, cases, complete_setup, open_supply)
                 for manifest, expected_games in bundled:
                     try:
                         exercise_bundled(browser, url, manifest, expected_games)

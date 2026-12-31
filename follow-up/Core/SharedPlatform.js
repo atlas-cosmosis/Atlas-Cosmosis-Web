@@ -95,9 +95,9 @@ async function officialDescriptor5(dir,entries){
   const id=m.id;
   if(typeof id!=='string'||!/^[A-Z][A-Z0-9_-]{1,31}$/.test(id)||m.directory!==dir)
     throw Error('Use a valid official course ID and matching package directory');
-  const legacy=m.schemaVersion===1 && (/^3\.9\.[459](?:[-+.][A-Za-z0-9.-]+)?$/.test(m.version)||/^\d+\.\d+\.\d+$/.test(m.version));
-  const current=m.schemaVersion===2 && m.format==='atlas-expedition-2' && /^\d+\.\d+\.\d+$/.test(m.version);
-  if(!['official','official-legacy'].includes(m.kind)||typeof m.version!=='string'||!(legacy||current))
+  const current=m.schemaVersion===2 && m.format==='atlas-expedition-2' &&
+    m.kind==='official' && dir===id && typeof m.version==='string' && /^\d+\.\d+\.\d+$/.test(m.version);
+  if(!current)
     throw Error('Unsupported official expedition package version or schema.');
   if(!m.files||Array.isArray(m.files)||Object.keys(m.files).length!==entries.size-1)
     throw Error('Package.json must list every file except itself');
@@ -129,12 +129,11 @@ async function communityDescriptor5(dir,entries){
   if(typeof id!=='string'||!/^[A-Z][A-Z0-9_-]{1,31}$/.test(id)||m.directory!==dir||
      Object.hasOwn(OFFICIAL_PACKAGES,id)||packageInventory5().some(p=>p.directory.toLowerCase()===dir.toLowerCase()&&p.id!==id))
     throw Error('Use a unique course ID and matching package directory');
-  const legacy=m.schemaVersion===1 && /^3\.9\.[459](?:[-+.][A-Za-z0-9.-]+)?$/.test(m.version);
   const current=m.schemaVersion===2 && ['community','official'].includes(m.kind) && m.format==='atlas-expedition-2' &&
     /^\d+\.\d+\.\d+$/.test(m.version) && /^[A-Z][A-Z0-9]{1,31}$/.test(id) && dir===id;
-  if(typeof m.version!=='string'||!(legacy||current))
+  if(typeof m.version!=='string'||!current)
     throw Error('Unsupported expedition package version or schema. Use a compatible Atlas Cosmosis expedition package.');
-  if(current && Array.isArray(m.editions)){
+  if(Array.isArray(m.editions)){
     const modes=new Set();
     for(const e of m.editions){
       const mode=e?.id?.split(':')[1];
@@ -193,7 +192,8 @@ async function scanRegistry5(files, restoring=false, opts=null){
   const root=roots[0],top=list[0].webkitRelativePath.split('/')[0],prefix=root?root.webkitRelativePath.slice(0,-root.name.length):top+'/';
   if(!prefix||list.some(f=>!f.webkitRelativePath.startsWith(prefix)))throw Error('Mixed folder selection');
   if(replaceTarget&&root)throw Error('Select a single replacement expedition for '+replaceTarget.systemId+', not the full Atlas Cosmosis folder');
-  const groups=new Map(),nextAssets=root?new Map():new Map(sharedFiles),nextBooks=root?new Map():new Map(availableDeck),nextFiles=root?new Map():new Map(scannedFiles);
+  // Merge the selected folder with the current library, including packages outside the folder.
+  const groups=new Map(),nextAssets=new Map(sharedFiles),nextBooks=new Map(availableDeck),nextFiles=new Map(scannedFiles);
   const byDirectory=new Map(),seen=new Set();
   for(const f of list){const rel=f.webkitRelativePath.slice(prefix.length);if(rel.split('/').some(x=>x==='.DS_Store'||x==='Thumbs.db'||x==='desktop.ini'||x.startsWith('._')))continue;if(root&&rel.startsWith('Solar systems/'))throw Error('This is an older Atlas Cosmosis folder. Select the current Expeditions installation');if(!packagePath5(rel)||seen.has(rel.toLowerCase()))throw Error('Unsafe or duplicate file path: '+rel);seen.add(rel.toLowerCase());let path=root?rel:'Expeditions/'+(top==='Expeditions'?'':top+'/')+rel;
    if(!path.startsWith('Expeditions/')){if(root)nextAssets.set(path,f);continue}
@@ -205,7 +205,7 @@ async function scanRegistry5(files, restoring=false, opts=null){
     const official=Object.values(OFFICIAL_PACKAGES).find(p=>p.directory===dir);
     const expectedManifest=Object.hasOwn(APPROVED_OFFICIAL_ZIPS,dir)?APPROVED_OFFICIAL_ZIPS[dir].manifest:null;
     const manifest=entries.get('Package.json');
-    const approvedRevision=Boolean(official && expectedManifest && manifest && manifest.size<=1024*1024 &&
+    const approvedRevision=Boolean(expectedManifest && manifest && manifest.size<=1024*1024 &&
       await AtlasSHA256.digest(await manifest.arrayBuffer())===expectedManifest);
     const p=opts?.trustedOfficial===true||approvedRevision
       ? await officialDescriptor5(dir,entries) : (official||await communityDescriptor5(dir,entries));
@@ -213,7 +213,7 @@ async function scanRegistry5(files, restoring=false, opts=null){
     if(p.community&&knownPackage5(p.id)&&knownPackage5(p.id).directory!==dir)throw Error('Existing expedition directory differs');
     groups.set(p.id,{p,files:entries});
   }
-  if(!root&&!groups.size)throw Error('No compatible expedition package found');
+  if(!groups.size)throw Error('No compatible expedition package found');
   if(replaceTarget){
    if(groups.size!==1)throw Error('Select exactly one replacement expedition for '+replaceTarget.systemId);
    const only=[...groups.values()][0].p;
@@ -263,7 +263,7 @@ async function scanRegistry5(files, restoring=false, opts=null){
   const ordered=new Map([...new Set([...Object.keys(OFFICIAL_PACKAGES),...nextBooks.keys()])].filter(id=>nextBooks.has(id)).map(id=>[id,nextBooks.get(id)]));
   if(archiveReady9&&(syncArchive9()||archiveDirty9)&&!save())throw Error('Could not preserve earned knowledge; export a backup before removing expeditions');
   if(!restoring) {
-   const saved=await AtlasLocalPackages.save(groups,!replaceTarget&&!!root);
+   const saved=await AtlasLocalPackages.save(groups,false);
    // Use the detached copies immediately, including before the next reload.
    for(const record of saved){const pin=groups.get(record.id).p,copies=new Map(record.files),base='Expeditions/'+pin.directory+'/';
     for(const [name,file] of copies)nextAssets.set(base+name,file);
@@ -274,6 +274,8 @@ async function scanRegistry5(files, restoring=false, opts=null){
   try{write(K+'-registry5',{schema:1,ids:[...ordered.keys()]})}catch{console.warn('Startup list unavailable. Installed packages remain in IndexedDB.')}
   for(const {p} of groups.values()){
    if(p.trustedOfficial){
+    if(!restoring&&p.files['Package.json'].sha256!==knownPackage5(p.id)?.files['Package.json'].sha256)
+     forgetExpeditionCatalogueHash(p.id);
     communityPackages5.delete(p.id);
     trustedOfficialPackages5.set(p.id,p);
    }else if(p.community){
