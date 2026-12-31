@@ -33,12 +33,12 @@ const OFFICIAL_PACKAGES = {
         "sha256": "ffee46e419c764c34adc204d1f0cda3b6b84a06becbf49605231a2f244151b10"
       },
       "Expedition.html": {
-        "size": 145822,
-        "sha256": "6c9c43798fd1d05a2328bc9ba158b83b1fbafc73f11bd8141fc5237999502398"
+        "size": 145664,
+        "sha256": "13083fb7dc8774776e83933124e8a81d24576c7edeee8e9890da08cf001428c7"
       },
       "Hardmode.html": {
-        "size": 146777,
-        "sha256": "8c04c114b8ffeb369810e065fe8b58e0146243a3477f6d1d32541a41121ba062"
+        "size": 146619,
+        "sha256": "fb5aee9215b3ae2031cc74ce12d466331dd97a3b6412550ee2222515a5ddc22a"
       },
       "Knowledge-base.js": {
         "size": 52580,
@@ -54,7 +54,7 @@ const OFFICIAL_PACKAGES = {
       },
       "Package.json": {
         "size": 1592,
-        "sha256": "1e779172e2b898c004f1012df14326cafe6bec148d7faeb74f819ddded592517"
+        "sha256": "df326fac9105ca462f3db5bd53b6439d8be5fbd94846b2901bab36bf635a4d93"
       }
     },
     "format": "atlas-expedition-2"
