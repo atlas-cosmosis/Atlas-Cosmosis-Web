@@ -199,7 +199,7 @@ def exercise_bundled(browser, url, manifest, expected_games):
 def open_supply(page):
     award = page.locator("dialog.awardBadge[open] .awardContinue6")
     if award.is_visible():
-        award.click()
+        award.evaluate("el => el.click()")
     page.evaluate("navigate('hub')")
     page.locator('.navigatorUi [data-visit="supply"]:visible').click()
 
@@ -296,7 +296,7 @@ def exercise_item(browser, url, item, archive, manifest, expected_games, truncat
             p.set_default_timeout(20000)
             p.on("pageerror", lambda error: errors.append(str(error)))
             award = p.locator("dialog.awardBadge[open] .awardContinue6")
-            p.add_locator_handler(award, lambda: award.click())
+            p.add_locator_handler(award, lambda: award.evaluate("el => el.click()"))
             p.route("**/Supply-Station/catalog.json*", lambda route: route.fulfill(
                 json={"schemaVersion": 1, "items": [chosen]}, headers=cors))
             p.route("**/Supply-Station/packages/expeditions/**", serve)
