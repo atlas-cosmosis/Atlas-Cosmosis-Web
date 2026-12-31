@@ -317,7 +317,7 @@ def exercise_item(browser, url, item, archive, manifest, expected_games, truncat
         page.get_by_role("button", name="Connect", exact=True).click()
         if update:
             page.locator(".catalogPanel [data-mode=Updates]").click()
-        page.get_by_role("button", name="Update" if update else "Download and install", exact=True).click()
+        page.get_by_role("button", name="Update ready" if update else "Install", exact=True).click()
         page.locator(".supplyInstallConfirm button[value=accept]").click()
         parts = chosen.get("parts", [])
         expected = [p["file"] for p in parts] if parts else [chosen["file"]]
