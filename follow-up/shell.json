@@ -426,8 +426,8 @@
       "277f59ada49f4a5b0c9cfe56b0b5bfa6891ea4db97961b4349a32cffc876047c"
     ],
     "Core/HostArcadeAndPackages.js": [
-      106816,
-      "71e5e48f1fc89c2b62dee83dcfbd8ff50a520dce41e5517241786ef4696ca92b"
+      106919,
+      "30b19d11134e5e02a6e7f65e926c8c3453f744b3ba103405fa9397f7674739fc"
     ],
     "Core/HostCore.css": [
       135024,
@@ -562,6 +562,6 @@
       "64f9de536091fe43926f791680a10103550d8b93c22613679157c9a2f2dd6559"
     ]
   },
-  "bytes": 10563168,
-  "build": "f95d4e93cbecfd87"
+  "bytes": 10563271,
+  "build": "bf55f98f9a9efc78"
 }
