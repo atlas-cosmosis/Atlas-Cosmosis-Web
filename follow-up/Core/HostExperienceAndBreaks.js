@@ -397,6 +397,25 @@
     d.querySelectorAll('select').forEach(s=>s.onchange=draw);
     d.addEventListener('click',e=>{const b=e.target.closest('[data-patch]');if(b){d.close();patchDetail(b.dataset.patch)}});draw();
   }
+  function obsO1Color(book) {
+    const map = {
+      ANAT101: ['#1fb56f', '#4ade98'],
+      ASTR101: ['#5358be', '#8681d0'],
+      DINO101: ['#2a7448', '#5bbf87'],
+      ECOL101: ['#34d399', '#6ee7b7'],
+      ENVR111: ['#a5e7c3', '#c3f3d9'],
+      GEO101:  ['#25a3b2', '#67d4e0'],
+      HYDR311: ['#72cddd', '#9be3ef'],
+      INFR237: ['#d97136', '#e3a36c'],
+      MEDI101: ['#7a2e6e', '#d692af'],
+      PLAN121: ['#f59e0b', '#fbbf24'],
+      ATLAS101:['#b54cff', '#e2a6ff']
+    };
+    const key = String(book?.id || book?.code || book?.systemId || '').toUpperCase().split(/[-_\s]/)[0];
+    if (map[key]) return map[key];
+    const base = validColor(book?.appearance?.primary || systemColor(book) || '#8eeae4');
+    return [base, base];
+  }
   observatory=function() {
     const fs=allFragments(),books=knowledgeBooks9(),rank=getExplorerRank(fs.length),all=renderAchievementCard();
     const byId=new Map(all.map(p=>[p.id,p])),earnedIds=state.prefs.earnedPatches||[];
@@ -413,19 +432,15 @@
     const bestEntry=scoreEntries[0];
     const bestLabel=bestEntry?`${bestEntry[1]} (${gameNames[bestEntry[0]]||bestEntry[0]})`:'No score yet';
     const favBook=[...books].filter(b=>(snap(b).seconds||0)>0).sort((a,b)=>(snap(b).seconds||0)-(snap(a).seconds||0))[0];
-    const metricIcons={
-      time:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
-      frags:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 10l-9 11L3 10z"/></svg>',
-      systems:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-24 12 12)"/></svg>',
-      acc:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6L21 9.5l-4.5 4.2 1.1 6.3L12 17l-5.6 3 1.1-6.3L3 9.5l6.4-.9z"/></svg>'
-    };
+    const rankPct=rank.next?Math.min(100,Math.max(0,Math.round(100*(fs.length-rank.start)/Math.max(1,rank.next[0]-rank.start)))):100;
+    const toGo=rank.next?Math.max(0,rank.next[0]-fs.length):0;
     const metrics=[
-      ['Time spent exploring',fmt(totalSeconds()),metricIcons.time,'#99e2df'],
-      ['Fragments',fs.length,metricIcons.frags,'#bb9dff'],
-      ['Solar systems',new Set(fs.map(f=>f.b.systemId)).size,metricIcons.systems,'#8dc7e8'],
-      ['Arcade accuracy',total?Math.round(100*correct/total)+'%':'Not measured',metricIcons.acc,'#ffe08a']
+      ['Time exploring',fmt(totalSeconds()),'#8eeae4'],
+      ['Fragments',String(fs.length),'#b996ff'],
+      ['Solar systems',String(new Set(fs.map(f=>f.b.systemId)).size),'#67d4e0'],
+      ['Arcade accuracy',total?Math.round(100*correct/total)+'%':'Not measured','#fbbf24']
     ];
-    const recentHTML=earnedCount>=1?`<section class="obsPanel obsPatchesPanel">
+    const recentHTML=earnedCount>=1?`<section class="obsPanel obsPatchesPanel o1GlassPanel">
       <div class="experienceHead"><div><div class="kicker">Mission collection</div><h3>Recent patches</h3></div><div class="row"><span class="obsCountPill">${earnedCount} of ${all.length} earned</span><button class="ac-btn ac-btn--compact" data-ac-role="compact" data-renderPatchCollectionView>View collection</button></div></div>
       <div class="obsPatchShowcase">
         ${recent[0]?`<button type="button" class="obsPatchHero" data-patch="${esc(recent[0].id)}">
@@ -435,10 +450,10 @@
         ${recent.length>1?`<div class="obsPatchSubRow">${recent.slice(1).map(p=>`<button type="button" class="obsPatchMini" data-patch="${esc(p.id)}">${insignia(p)}<span><strong>${esc(p.name)}</strong><small>${esc(p.why)}</small></span></button>`).join('')}</div>`:''}
       </div>
     </section>`:'';
-    const activityHTML=activeDaySet.size>=5?`<section class="obsPanel"><h3>Expedition activity</h3><div class="heat" role="list" aria-label="Daily activity">${Array.from({length:activityDays()},(_,i)=>{
+    const activityHTML=activeDaySet.size>=5?`<section class="obsPanel o1GlassPanel"><h3>Expedition activity</h3><div class="heat" role="list" aria-label="Daily activity">${Array.from({length:activityDays()},(_,i)=>{
       const d=new Date();d.setDate(d.getDate()-activityDays()+1+i);
       const c=log.filter(l=>currentActivityDay(l.time)===d.toDateString()).length+records.filter(r=>currentActivityDay(r.time)===d.toDateString()).length;
-      return `<i role="listitem" title="${esc(d.toDateString())}: ${c} events" style="background:${['#27364e','#38596a','#4b8b8e','#8ac8ae','#c8eec3'][Math.min(4,c)]}"></i>`
+      return `<i role="listitem" title="${esc(d.toDateString())}: ${c} events" style="background:${['rgba(38,52,86,0.72)','#2d5574','#3d8794','#74c5b0','#b7f0ca'][Math.min(4,c)]}"></i>`
     }).join('')}</div></section>`:'';
     const worldsCount=new Set(fs.map(f=>f.b.systemId+'|'+f.planet?.name)).size;
     const connCount=graphData('universe','earned').edges.length;
@@ -446,45 +461,84 @@
     const completedExp=books.filter(b=>earned(b).length>=b.total).length;
     const masteredCount=Object.values(reviews).filter(r=>r.correct>=3&&r.correct/r.total>=.8).length;
     const breaksCount=books.reduce((n,b)=>n+(snap(b).breaks?.length||0),0);
-    return `<section class="obsUi">
-      <div class="obsHero">${img('happy')}<div><div class="kicker">The Observatory</div><h2>Explorer profile</h2><p>${esc(rank.name)} · ${fs.length} fragment${fs.length===1?'':'s'}</p>${rank.next?bar(fs.length-rank.start,rank.next[0]-rank.start):''}${rank.next?`<small>Next rank · ${esc(rank.next[1])} at ${rank.next[0]} ${rank.next[0]===1?'fragment':'fragments'}</small>`:''}</div></div>
-      <div class="obsMetrics obsMetricsGrid">${metrics.map(([n,v,svg,accent])=>`<div class="obsMetricTile" style="--tile-accent:${accent}"><span class="obsMetricIcon">${svg}</span><strong class="obsMetricVal">${esc(v)}</strong><small>${esc(n)}</small></div>`).join('')}</div>
+    const sysCardsHTML=systems().map(([id,bs])=>{
+      const n=bs.reduce((a,b)=>a+earned(b).length,0),t=bs.reduce((a,b)=>a+b.total,0),pct=t?Math.round(100*n/t):0;
+      const sec=bs.reduce((a,b)=>a+(snap(b).seconds||0),0);
+      const [c,e]=obsO1Color(bs[0]);
+      return `<article class="obsSysCard o1SysCard" style="--systemUi:${c};--c:${c};--e:${e}">
+        <div class="obsSysHead o1SysHead"><strong>${esc(bs[0].systemName)}</strong><span class="obsSysPct o1SysPct">${pct}%</span></div>
+        <div class="o1BarTrack"><div class="o1BarFill" style="width:${pct}%;--c:${c};--e:${e}"></div></div>
+        <div class="o1SysFoot"><span>${n}/${t} fragment${t===1?'':'s'}</span><span>${fmt(sec)}</span></div>
+      </article>`;
+    }).join('');
+    return `<section class="obsUi obsO1">
+      <header class="o1Header">
+        <div class="o1Brand">
+          <img class="o1BrandIcon" src="Assets/Shared/Navigator/observatory.webp" alt="">
+          <div>
+            <div class="o1Kicker">Atlas Cosmosis &middot; The Observatory</div>
+            <h1 class="o1Title">Observatory</h1>
+          </div>
+        </div>
+        <span class="o1RankChip">✦ ${esc(rank.name)} &middot; ${fs.length} fragment${fs.length===1?'':'s'}</span>
+      </header>
+      <section class="obsHero o1Passport">
+        <div class="o1PassMain">
+          <div class="o1PassTop">
+            <h2>${esc(rank.name)}</h2>
+            <small>${fs.length} fragment${fs.length===1?'':'s'} recovered</small>
+          </div>
+          <div class="o1BarTrack"><div class="o1BarFill" style="width:${rankPct}%;--c:#8eeae4;--e:#b996ff"></div></div>
+          <div class="o1PassNext">${rank.next?`Next rank: ${esc(rank.next[1])} at ${rank.next[0]} fragment${rank.next[0]===1?'':'s'} (${toGo} to go)`:'Highest explorer rank reached'}</div>
+        </div>
+        <button type="button" class="o1PassStub" data-renderPatchCollectionView title="View mission patches">
+          <span>EXPLORER RANK</span>
+          <strong>${rankPct}%</strong>
+          <small>${earnedCount} patch${earnedCount===1?'':'es'} earned</small>
+        </button>
+      </section>
+      <div class="obsMetrics obsMetricsGrid o1Metrics">
+        ${metrics.map(([n,v,acc])=>`<div class="obsMetricTile o1Tile" style="--acc:${acc};--tile-accent:${acc}"><strong class="obsMetricVal">${esc(v)}</strong><small>${esc(n)}</small></div>`).join('')}
+      </div>
+      <div class="o1SecTitle">Solar system progress</div>
+      <section class="systemsUi obsSystemsGrid o1SysGrid">${sysCardsHTML}</section>
       ${recentHTML}
       ${activityHTML}
-      <section class="obsPanel"><h3>Solar system progress</h3><div class="systemsUi obsSystemsGrid">${systems().map(([id,bs])=>{
-        const n=bs.reduce((a,b)=>a+earned(b).length,0),t=bs.reduce((a,b)=>a+b.total,0),pct=t?Math.round(100*n/t):0;
-        const sec=bs.reduce((a,b)=>a+(snap(b).seconds||0),0);
-        return `<div class="obsSysCard" style="--systemUi:${validColor(bs[0].appearance?.primary||systemColor(bs[0]))}"><div class="obsSysHead"><strong>${esc(bs[0].systemName)}</strong><span class="obsSysPct">${pct}%</span></div>${bar(n,t)}<small>${n}/${t} fragments · ${fmt(sec)}</small></div>`
-      }).join('')}</div></section>
-      <details class="obsPanel obsStatsDetails"><summary>Detailed statistics</summary>
-        <div class="obsHighlightsGrid">
-          <div class="obsHighlight"><small>Worlds discovered</small><strong>${worldsCount}</strong></div>
-          <div class="obsHighlight"><small>Cosmic connections</small><strong>${connCount}</strong></div>
-          <div class="obsHighlight"><small>Technical terms</small><strong>${termsCount}</strong></div>
-          <div class="obsHighlight"><small>Expeditions completed</small><strong>${completedExp}</strong></div>
-        </div>
-        <div class="obsStatsCols">
-          <div class="obsStatGroup">
-            <h4>Exploration</h4>
-            <dl>
-              <div><dt>Study activity streak</dt><dd>${esc(countLabel8(streak,'day'))}</dd></div>
-              <div><dt>Breaks recorded</dt><dd>${breaksCount}</dd></div>
-              <div><dt>Favourite solar system</dt><dd>${esc(favBook?favBook.systemName:'None yet')}</dd></div>
-              <div><dt>Explorer rank</dt><dd>${esc(rank.name)}</dd></div>
-            </dl>
+      <details class="obsPanel obsStatsDetails o1Details">
+        <summary class="o1DetailsSummary">
+          <span class="o1DetailsLeft">&#9656; Detailed statistics &amp; Arcade high scores</span>
+          <span class="o1DetailsRight">Worlds &middot; Streak &middot; Patches</span>
+        </summary>
+        <div class="o1DetailsBody">
+          <div class="obsHighlightsGrid">
+            <div class="obsHighlight"><small>Worlds discovered</small><strong>${worldsCount}</strong></div>
+            <div class="obsHighlight"><small>Cosmic connections</small><strong>${connCount}</strong></div>
+            <div class="obsHighlight"><small>Technical terms</small><strong>${termsCount}</strong></div>
+            <div class="obsHighlight"><small>Expeditions completed</small><strong>${completedExp}</strong></div>
           </div>
-          <div class="obsStatGroup">
-            <h4>Arcade</h4>
-            <dl>
-              <div><dt>Arcade answers</dt><dd>${total}</dd></div>
-              <div><dt>Concepts mastered</dt><dd>${masteredCount}</dd></div>
-              <div><dt>Best Arcade score</dt><dd>${esc(bestLabel)}</dd></div>
-            </dl>
+          <div class="obsStatsCols">
+            <div class="obsStatGroup">
+              <h4>Exploration</h4>
+              <dl>
+                <div><dt>Study activity streak</dt><dd>${esc(countLabel8(streak,'day'))}</dd></div>
+                <div><dt>Breaks recorded</dt><dd>${breaksCount}</dd></div>
+                <div><dt>Favourite solar system</dt><dd>${esc(favBook?favBook.systemName:'None yet')}</dd></div>
+                <div><dt>Explorer rank</dt><dd>${esc(rank.name)}</dd></div>
+              </dl>
+            </div>
+            <div class="obsStatGroup">
+              <h4>Arcade</h4>
+              <dl>
+                <div><dt>Arcade answers</dt><dd>${total}</dd></div>
+                <div><dt>Concepts mastered</dt><dd>${masteredCount}</dd></div>
+                <div><dt>Best Arcade score</dt><dd>${esc(bestLabel)}</dd></div>
+              </dl>
+            </div>
           </div>
-        </div>
-        <div class="obsScoreStrip">
-          <h4>Arcade high scores by game</h4>
-          <div class="obsScorePills">${scoreEntries.length?scoreEntries.map(([id,val])=>`<span class="obsScorePill"><span>${esc(gameNames[id]||id)}</span><strong>${val}</strong></span>`).join(''):'<small class="muted">Play a game in the Arcade to record your first high score.</small>'}</div>
+          <div class="obsScoreStrip">
+            <h4>Arcade high scores by game</h4>
+            <div class="obsScorePills">${scoreEntries.length?scoreEntries.map(([id,val])=>`<span class="obsScorePill"><span>${esc(gameNames[id]||id)}</span><strong>${val}</strong></span>`).join(''):'<small class="muted">Play a game in the Arcade to record your first high score.</small>'}</div>
+          </div>
         </div>
       </details>
     </section>`;

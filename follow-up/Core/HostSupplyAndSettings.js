@@ -256,54 +256,169 @@ async function removeTheme(id){
  refreshThemes();tell('Theme removed.')
 }
 const kinds={expedition:['Expeditions','expeditions'],music:['Cosmic Radio','radio'],theme:['Themes','themes']};
-window.suppliesUi=()=>`<section class="libraryUi depot supplyDepot">
- <div class="bayPanel supplyHero">
-  <div class="supplyHeroTop">
+const SUPPLY_HOME_MARK='<span class="supplyBackArrow" aria-hidden="true">←</span><svg class="atlasHomeLogo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill-rule="evenodd" fill="currentColor" d="M14 49L12 10Q12 6 16 8L37 19Q50 15 63 19L84 8Q88 6 88 10L86 37L77 41C67 22 24 23 23 54L23 61L15 64ZM21 78L30 75C46 83 76 78 78 60L88 56C87 86 47 100 21 78ZM20 18L29 23L21 30Z M80 18L71 23L79 30Z"/><path d="M86 32C109 26 97 46 52 62C5 79 -11 77 15 55" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><g transform="translate(48 45) scale(11)"><path fill-rule="evenodd" fill="currentColor" d="M0 -1 Q.08 -.09 1 0 Q.08 .09 0 1 Q-.08 .09 -1 0 Q-.08 -.09 0 -1"/></g></svg>';
+const SUPPLY_LEVELS=[
+ {id:'7+',label:'7+',tone:'l7',color:'#9af5ce'},
+ {id:'13+',label:'13+',tone:'l13',color:'#b7d2ff'},
+ {id:'Uni prep',label:'Uni prep',tone:'uniprep',color:'#ffe7a6'},
+ {id:'1st year uni',label:'1st year uni',tone:'uni1',color:'#e1d0ff'},
+ {id:'Uni',label:'Uni',tone:'uni',color:'#ffc6bc'}
+];
+const SUPPLY_SUBJECTS=['Planning','Environment & Water','Space & Earth','Health & Biology','Media & Society'];
+const EXPEDITION_COLOR_MAP={
+ ANAT101:{ticket:'#1fb56f',edge:'#4ade98'},
+ ASTR101:{ticket:'#5358be',edge:'#8681d0'},
+ DINO101:{ticket:'#2a7448',edge:'#5bbf87'},
+ ECOL101:{ticket:'#34d399',edge:'#6ee7b7'},
+ ENVR111:{ticket:'#a5e7c3',edge:'#c3f3d9'},
+ GEO101:{ticket:'#25a3b2',edge:'#67d4e0'},
+ HYDR311:{ticket:'#72cddd',edge:'#9be3ef'},
+ INFR237:{ticket:'#d97136',edge:'#e3a36c'},
+ MEDI101:{ticket:'#7a2e6e',edge:'#d692af'},
+ PLAN121:{ticket:'#f59e0b',edge:'#fbbf24'},
+ ATLAS101:{ticket:'#b54cff',edge:'#e2a6ff'}
+};
+const EXPEDITION_LEVEL_MAP={
+ astr101:'7+',dino101:'7+',geo101:'7+',
+ medi101:'13+',
+ ecol101:'Uni prep',
+ plan121:'1st year uni',anat101:'1st year uni',envr111:'1st year uni',
+ infr237:'Uni',hydr311:'Uni'
+};
+const EXPEDITION_SUBJECT_MAP={
+ plan121:['Planning'],
+ infr237:['Planning','Environment & Water'],
+ ecol101:['Environment & Water'],
+ envr111:['Environment & Water'],
+ hydr311:['Environment & Water'],
+ astr101:['Space & Earth'],
+ dino101:['Space & Earth'],
+ geo101:['Space & Earth'],
+ anat101:['Health & Biology'],
+ medi101:['Media & Society']
+};
+function supplyCodeOf(i){
+ return (i.id||'').replace(/[^a-z0-9]/gi,'').toUpperCase();
+}
+function supplyColorsOf(i){
+ const code=supplyCodeOf(i);
+ if(i.type==='expedition'&&Object.hasOwn(EXPEDITION_COLOR_MAP,code))return EXPEDITION_COLOR_MAP[code];
+ if(i.type==='music')return {ticket:'#5b4bb7',edge:'#b8a8ff'};
+ if(i.type==='theme')return {ticket:'#2f6f8f',edge:'#99e2df'};
+ const pal=[['#f59e0b','#fbbf24'],['#25a3b2','#67d4e0'],['#34d399','#6ee7b7'],['#5358be','#8681d0'],['#d97136','#e3a36c'],['#7a2e6e','#d692af']];
+ let h=0;for(const ch of code)h=((h*31)+ch.charCodeAt(0))>>>0;
+ const pick=pal[h%pal.length];
+ return {ticket:pick[0],edge:pick[1]};
+}
+function supplyLevelOf(i){
+ if(i.type!=='expedition')return '';
+ const id=(i.id||'').toLowerCase();
+ if(Object.hasOwn(EXPEDITION_LEVEL_MAP,id))return EXPEDITION_LEVEL_MAP[id];
+ const aud=String(i.audience||'').toLowerCase();
+ if(/\b7\+/.test(aud))return '7+';
+ if(/\b13\+/.test(aud))return '13+';
+ if(/prep|bridge|foundation/.test(aud))return 'Uni prep';
+ if(/first year|1st year/.test(aud))return '1st year uni';
+ if(/uni|tertiary|advanced|undergrad/.test(aud))return 'Uni';
+ return '1st year uni';
+}
+function supplySubjectsOf(i){
+ if(i.type!=='expedition')return [];
+ const id=(i.id||'').toLowerCase();
+ if(Object.hasOwn(EXPEDITION_SUBJECT_MAP,id))return EXPEDITION_SUBJECT_MAP[id];
+ const txt=((Array.isArray(i.themes)?i.themes.join(' '):'')+' '+i.title+' '+(i.summary||i.description||'')).toLowerCase();
+ const out=[];
+ if(/plan|urban|cit(y|ies)|transport|infrastructure|civic/.test(txt))out.push('Planning');
+ if(/ecolog|environ|water|climate|hydro|catchment|coast|stormwater|sustain|biodiv/.test(txt))out.push('Environment & Water');
+ if(/space|planet|solar|astron|dino|fossil|geograph|earth|map|culture/.test(txt))out.push('Space & Earth');
+ if(/anatom|physiol|body|health|biolog|medic/.test(txt))out.push('Health & Biology');
+ if(/media|news|literacy|society|communicat/.test(txt))out.push('Media & Society');
+ return out.length?out:['Space & Earth'];
+}
+function supplyStubCount(kind,fallback){
+ try{
+  const raw=JSON.parse(localStorage.getItem('atlas.supply.counts.v1')||'null');
+  const n=raw&&Number.isSafeInteger(raw[kind])&&raw[kind]>0?raw[kind]:0;
+  if(n)return n+(n===1?' PACK':' PACKS');
+ }catch{}
+ return fallback;
+}
+window.suppliesUi=()=>`<section class="libraryUi depot supplyDepot supplyLandingL3C">
+ <header class="supplyOpenHead">
+  <div class="supplyOpenTitle">
+   <img src="Assets/Shared/Navigator/supply.webp" alt="">
    <div>
-    <small class="kicker">ATLAS COSMOSIS</small>
+    <small class="kicker">ATLAS COSMOSIS · SUPPLY STATION</small>
     <h1>Supply Station</h1>
-    <p>Browse and install expeditions, Cosmic Radio packs and themes for your next adventure.</p>
    </div>
-   <img class="heroArt ac-float" alt="" src="Assets/Shared/Navigator/supply.webp">
   </div>
-  <div class="supplyCategoryGrid" aria-label="Available supply types">
-   <button type="button" class="supplyCatCard" data-browse-supplies data-expeditions>
-    <img src="Assets/Shared/Navigator/expeditions.webp" alt="">
-    <span><strong>Expeditions</strong><small>Learn something new</small></span>
-   </button>
-   <button type="button" class="supplyCatCard" data-browse-supplies data-music>
-    <img src="Assets/Shared/radio.svg" alt="">
-    <span><strong>Cosmic Radio</strong><small>Tunes for the journey</small></span>
-   </button>
-   <button type="button" class="supplyCatCard" data-browse-supplies data-themes>
-    <img src="Assets/Shared/themes.svg" alt="">
-    <span><strong>Themes</strong><small>Get a new paint job</small></span>
-   </button>
+  <div class="supplyOpenActions">
+   <button type="button" class="primary ac-btn ac-btn--primary" data-ac-role="primary" data-browse-supplies>Browse all online supplies ↗</button>
+   <button type="button" class="ac-btn ac-btn--compact supplyHeadZip" data-ac-role="compact" data-add>Install .zip</button>
   </div>
-  <div class="heroCtaRow">
-   <button class="primary ac-btn ac-btn--primary" data-ac-role="primary" data-browse-supplies>Browse online supplies ↗</button>
-   <small class="muted">DOWNLOADS STAY OFFLINE ON THIS DEVICE</small>
-  </div>
+ </header>
+ <div class="supplyPassGrid" aria-label="Available supply types">
+  <button type="button" class="supplyPassCard supplyPassFlag" data-browse-supplies data-expeditions style="--ticket:#25a3b2;--edge:#67d4e0">
+   <span class="supplyPassArtWrap"><span class="supplyPassArt"><img src="Assets/Shared/Navigator/expeditions.webp" alt=""></span></span>
+   <span class="supplyPassBody">
+    <span class="supplyPassLevels" aria-hidden="true"><span>7+</span><span>13+</span><span>Uni prep</span><span>1st year uni</span><span>Uni</span></span>
+    <strong>Expeditions</strong>
+    <small>Filter boarding-pass expeditions by level or subject area. Everything stays offline on this device.</small>
+   </span>
+   <span class="supplyPassStub"><b>COSMOS</b><em class="supplyStubCount">${supplyStubCount('expedition','PASSES')}</em><span class="supplyStubBtn">Browse ↗</span></span>
+  </button>
+  <button type="button" class="supplyPassCard" data-browse-supplies data-music style="--ticket:#6d47b8;--edge:#c5a8ff">
+   <span class="supplyPassArtWrap"><span class="supplyPassArt"><img src="Assets/Shared/radio.svg" alt=""></span></span>
+   <span class="supplyPassBody">
+    <strong>Cosmic Radio</strong>
+    <small>Offline study soundtracks and ambient packs.</small>
+   </span>
+   <span class="supplyPassStub"><b>RADIO</b><em class="supplyStubCount">${supplyStubCount('music','PACKS')}</em><span class="supplyStubBtn">Browse ↗</span></span>
+  </button>
+  <button type="button" class="supplyPassCard" data-browse-supplies data-themes style="--ticket:#d97136;--edge:#fbbf24">
+   <span class="supplyPassArtWrap"><span class="supplyPassArt"><img src="Assets/Shared/themes.svg" alt=""></span></span>
+   <span class="supplyPassBody">
+    <strong>Themes</strong>
+    <small>Fresh cosmic skies and colour palettes.</small>
+   </span>
+   <span class="supplyPassStub"><b>THEMES</b><em class="supplyStubCount">${supplyStubCount('theme','SKINS')}</em><span class="supplyStubBtn">Browse ↗</span></span>
+  </button>
  </div>
  <div class="supplyUtilityBar">
   <div class="supplyUtilityLeft">
-   <span class="supplyUtilityLabel">Install from this device</span>
-   <button class="ac-btn ac-btn--compact" data-ac-role="compact" data-add>Expedition (.zip)</button>
-   <button class="ac-btn ac-btn--compact" data-ac-role="compact" data-radio>Radio pack</button>
-   <button class="ac-btn ac-btn--compact" data-ac-role="compact" data-theme-install>Theme</button>
+   <span class="supplyUtilityLabel">Install from device</span>
+   <button type="button" class="ac-btn ac-btn--compact" data-ac-role="compact" data-add>Expedition (.zip)</button>
+   <button type="button" class="ac-btn ac-btn--compact" data-ac-role="compact" data-radio>Radio pack</button>
+   <button type="button" class="ac-btn ac-btn--compact" data-ac-role="compact" data-theme-install>Theme</button>
   </div>
-  <div class="supplyUtilityRight">${location.protocol==="file:"?'<details><summary>Installing Atlas Cosmosis on this device</summary>'+installGuide()+'</details>':'<button class="ac-btn ac-btn--compact" data-ac-role="compact" data-offline>Manage offline app</button>'}</div>
+  <div class="supplyUtilityRight">${location.protocol==="file:"?'<details><summary>Installing Atlas Cosmosis on this device</summary>'+installGuide()+'</details>':'<button type="button" class="ac-btn ac-btn--compact" data-ac-role="compact" data-offline>Manage offline app</button>'}</div>
  </div>
  ${typeof AtlasRecoveryUi!=='undefined'?AtlasRecoveryUi.render('supply'):''}
 </section>`;
 function dialog(){
- const d=document.createElement('dialog');d.className='catalogPanel';d.setAttribute('aria-label','Online supplies');
- d.innerHTML=`<header><img src="Assets/Shared/Navigator/supply.webp" alt=""><h2>Supply Station</h2><input type="search" aria-label="Search supplies" placeholder="Search supplies"><button type="button" aria-label="Close">Close</button></header>
- <nav aria-label="Supply type">${[['','All'],['expedition','Expeditions'],['music','Cosmic Radio'],['theme','Themes'],['misc','Miscellaneous']].map(([k,v])=>'<button type="button" data-kind="'+k+'">'+(catIcons[k]||'')+'<span>'+v+'</span></button>').join('')}</nav>
- <nav aria-label="Availability">${['Latest','Available','Updates','Installed'].map(x=>'<button type="button" data-mode="'+x+'">'+x+'</button>').join('')}</nav>
+ const d=document.createElement('dialog');d.className='catalogPanel supplyTicketDialog';d.setAttribute('aria-label','Online supplies');
+ d.innerHTML=`<header class="supplyCatHeader">
+  <button type="button" class="supplyCloseBtn" aria-label="Close" title="Return to Supply Station">${SUPPLY_HOME_MARK}</button>
+  <div class="supplyHeadTitle">
+   <img src="Assets/Shared/Navigator/supply.webp" alt="">
+   <div><small class="kicker">ATLAS COSMOSIS · SUPPLY STATION</small><h2>Supply Station</h2></div>
+  </div>
+  <input type="search" aria-label="Search supplies" placeholder="Search expeditions, codes, or subjects...">
+ </header>
+ <div class="supplyHeaderTools">
+  <nav class="supplyKindNav" aria-label="Supply type">${[['','All'],['expedition','Expeditions'],['music','Cosmic Radio'],['theme','Themes']].map(([k,v])=>'<button type="button" data-kind="'+k+'"><span>'+v+'</span></button>').join('')}</nav>
+  <div class="supplyToolsRight">
+   <nav class="supplyModeNav" aria-label="Availability">${['Latest','Available','Updates','Installed'].map(x=>'<button type="button" data-mode="'+x+'">'+x+'</button>').join('')}</nav>
+   <button type="button" class="supplyZipBtn" data-add>Install .zip</button>
+  </div>
+ </div>
+ <div class="supplyFilterDeck" aria-label="Filter expeditions">
+  <div class="supplyAgeStrip" role="group" aria-label="Filter by level"></div>
+  <div class="supplySubjectRow" role="group" aria-label="Filter by subject"></div>
+ </div>
  <div class="supplyInstallProgress" hidden><strong role="status"></strong><progress aria-label="Download progress"></progress><small></small></div>
- <p role="status">Loading catalogue…</p><div class="packsPanel"></div>`;
- const list=d.lastElementChild,status=d.querySelector('p');
+ <p role="status">Loading catalogue…</p><div class="packsPanel supplyTicketGrid"></div>`;
+ const list=d.lastElementChild,status=d.querySelector(':scope > p[role="status"]');
  d.querySelector('header button').onclick=()=>{if(!busy)d.close()};
  d.addEventListener('cancel',event=>{if(busy)event.preventDefault()});
  document.body.append(d);d.onclose=()=>d.remove();d.showModal();return {d,status,list}
@@ -388,7 +503,7 @@ async function install(i,status){
  if(busy||renderOfflineGuide())return false;
  busy=true;
  const dialog=status.closest('dialog');
- const buttons=dialog.querySelectorAll('article button,header button,header input,nav button');
+ const buttons=dialog.querySelectorAll('article button,header button,header input,nav button,.supplyFilterDeck button,.supplyZipBtn');
  buttons.forEach(x=>x.disabled=true);
  const report=supplyProgress(status,i);
  status.textContent='';
@@ -458,47 +573,123 @@ async function browse(category=""){
   const response=await fetch(base+'catalog.json?release=400c7',{credentials:'omit',cache:'no-cache',redirect:'error'});
   if(!response.ok)throw Error();const data=await response.json();
   if(data.schemaVersion!==1||!Array.isArray(data.items))throw Error();
-  const items=data.items.filter(validItem);status.textContent=items.length?items.length+' supplies available.':'No supplies have been published yet.';
-  const expeditionCovers={astr101:'astr101',engt237:'engt237',infr237:'engt237',anat101:'anatomy',ecol101:'ecology',envr111:'environment',hydr311:'hydrology',plan121:'planning'};
+  const items=data.items.filter(validItem);status.textContent=items.length?items.length+' supplies available.':'No supplies have been published yet.';try{localStorage.setItem('atlas.supply.counts.v1',JSON.stringify({expedition:items.filter(i=>i.type==='expedition').length,music:items.filter(i=>i.type==='music').length,theme:items.filter(i=>i.type==='theme').length}));if(view==='supply')document.querySelectorAll('.supplyPassCard').forEach(c=>{const em=c.querySelector('.supplyStubCount');if(!em)return;if(c.hasAttribute('data-expeditions'))em.textContent=supplyStubCount('expedition','PASSES');else if(c.hasAttribute('data-music'))em.textContent=supplyStubCount('music','PACKS');else if(c.hasAttribute('data-themes'))em.textContent=supplyStubCount('theme','SKINS');});}catch{}
+ const expeditionCovers={astr101:'astr101',dino101:'dino101',geo101:'geo101',engt237:'engt237',infr237:'engt237',anat101:'anatomy',ecol101:'ecology',envr111:'environment',hydr311:'hydrology',plan121:'planning'};
   const kindWords={expedition:'expedition',music:'cosmic radio music',theme:'theme',misc:'miscellaneous'};
-  const indexed=items.map(i=>({i,stamp:Date.parse(i.updated||i.published)||0,hay:(i.title+' '+i.description+' '+(i.audience||'')+' '+(Array.isArray(i.themes)?i.themes.join(' '):'')+' '+(kindWords[i.type]||i.type)).toLowerCase()}));
+  const indexed=items.map(i=>{
+   const level=supplyLevelOf(i),subjects=supplySubjectsOf(i),code=supplyCodeOf(i);
+   return {i,level,subjects,code,stamp:Date.parse(i.updated||i.published)||0,hay:(code+' '+i.title+' '+i.description+' '+level+' '+subjects.join(' ')+' '+(Array.isArray(i.themes)?i.themes.join(' '):'')+' '+(kindWords[i.type]||i.type)).toLowerCase()};
+  });
   const byTitle=[...indexed].sort((a,b)=>a.i.title.localeCompare(b.i.title,'en')||a.i.id.localeCompare(b.i.id));
   const byLatest=[...indexed].sort((a,b)=>(b.stamp-a.stamp)||a.i.title.localeCompare(b.i.title,'en')||a.i.id.localeCompare(b.i.id));
   const kindButtons=[...d.querySelectorAll('[data-kind]')],modeButtons=[...d.querySelectorAll('[data-mode]')],searchInput=d.querySelector('input');
+  const filterDeck=d.querySelector('.supplyFilterDeck'),ageStrip=d.querySelector('.supplyAgeStrip'),subjectRow=d.querySelector('.supplySubjectRow');
   await radioReadyPanel;
-  let kind=category,mode=category?'Available':'Latest';
+  let kind=category,mode=category?'Available':'Latest',activeLevel='',activeSubject='';
   function matches(i){
    if(i.type==='theme')return library.has(i.id);
    if(i.type==='music')return radioPacks.some(p=>p.id===i.id||p.name===i.title);
    const code=localStorage.getItem('atlasPanelAlt.code.'+i.id)||i.id.replaceAll('-','').toUpperCase();
    return catalog.some(b=>b.systemId===code||b.systemName===i.title||i.id==='beacon-drift'&&b.systemId==='BEACON')
   }
+  function renderFilters(){
+   const showExpedFilters=!kind||kind==='expedition';
+   filterDeck.hidden=!showExpedFilters;
+   if(!showExpedFilters)return;
+   const expedItems=indexed.filter(x=>x.i.type==='expedition');
+   ageStrip.innerHTML=SUPPLY_LEVELS.map(lv=>{
+    const count=expedItems.filter(x=>x.level===lv.id&&(!activeSubject||x.subjects.includes(activeSubject))).length;
+    const pressed=activeLevel===lv.id;
+    return `<button type="button" class="supplyAgeTile${pressed?' isActive':''}" data-level="${esc(lv.id)}" aria-pressed="${pressed}"><strong style="color:${lv.color}">${esc(lv.label)}</strong><small>${count} expedition${count===1?'':'s'}</small></button>`;
+   }).join('');
+   const allSubjPressed=!activeSubject;
+   subjectRow.innerHTML=`<button type="button" class="supplySubjPill${allSubjPressed?' isActive':''}" data-subject="" aria-pressed="${allSubjPressed}">All subjects</button>`+SUPPLY_SUBJECTS.map(s=>{
+    const count=expedItems.filter(x=>x.subjects.includes(s)&&(!activeLevel||x.level===activeLevel)).length;
+    const pressed=activeSubject===s;
+    return `<button type="button" class="supplySubjPill${pressed?' isActive':''}" data-subject="${esc(s)}" aria-pressed="${pressed}">${esc(s)} <span class="supplyCnt">${count}</span></button>`;
+   }).join('');
+  }
   function draw(message){
    const scrollY=list.scrollTop;
    kindButtons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.kind===kind));
    modeButtons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+   renderFilters();
    const term=searchInput.value.trim().toLowerCase();
    const ordered=mode==='Latest'?byLatest:byTitle;
    const frag=document.createDocumentFragment();
-   for(const {i,hay} of ordered){
+   for(const {i,level,subjects,code,hay} of ordered){
     if((kind&&i.type!==kind)||(term&&!hay.includes(term)))continue;
+    if(activeLevel&&(i.type!=='expedition'||level!==activeLevel))continue;
+    if(activeSubject&&(i.type!=='expedition'||!subjects.includes(activeSubject)))continue;
     const exists=matches(i),key='atlasPanel.pack.'+i.id,st=packStatus(i,exists);
     const actionable=st.update||st.unverified;
     if(mode==='Installed'?!exists:mode==='Updates'?!actionable:exists)continue;
 
-    const row=document.createElement('article'),title=document.createElement('h3'),p=document.createElement('p'),button=document.createElement('button');
-    row.dataset.kind=i.type;row.dataset.id=i.id;
-    if(i.type==='music')row.innerHTML=RadioArt.art(i.preview,i.id);
-    else if(i.type==='theme')row.innerHTML=renderArtworkTile(i.preview,i.id);
-    else{const image=new Image();image.alt='';const cover=typeof i.cover==='string'&&/^assets\/covers\/[A-Za-z0-9_-]+\.(webp|png|jpe?g)$/i.test(i.cover)?new URL(i.cover,base).href:null;const fallback=Object.hasOwn(expeditionCovers,i.id)?'Assets/Orbit/'+expeditionCovers[i.id]+'.webp':i.id==='beacon-drift'?'Assets/Shared/beacon.svg':'Assets/Shared/Navigator/expeditions.webp';image.addEventListener('error',()=>{if(image.getAttribute('src')!==fallback)image.src=fallback},{once:true});image.src=cover||fallback;row.append(image)}
-    const copy=document.createElement('div'),meta=document.createElement('small');
+    const colors=supplyColorsOf(i);
+    const row=document.createElement('article');
+    row.className='supplyTicketCard';
+    row.dataset.kind=i.type;row.dataset.id=i.id;row.dataset.code=code;
+    row.style.setProperty('--ticket',colors.ticket);
+    row.style.setProperty('--edge',colors.edge);
+
+    const artWrap=document.createElement('div');
+    artWrap.className='supplyTicketArtWrap';
+    const artFrame=document.createElement('div');
+    artFrame.className='supplyTicketArt';
+    if(i.type==='music')artFrame.innerHTML=RadioArt.art(i.preview,i.id);
+    else if(i.type==='theme')artFrame.innerHTML=renderArtworkTile(i.preview,i.id);
+    else{
+     const image=new Image();image.alt='';
+     const cover=typeof i.cover==='string'&&/^assets\/covers\/[A-Za-z0-9_-]+\.(webp|png|jpe?g)$/i.test(i.cover)?new URL(i.cover,base).href:null;
+     const fallback=Object.hasOwn(expeditionCovers,i.id)?'Assets/Orbit/'+expeditionCovers[i.id]+'.webp':i.id==='beacon-drift'?'Assets/Shared/beacon.svg':'Assets/Shared/Navigator/expeditions.webp';
+     image.addEventListener('error',()=>{if(image.getAttribute('src')!==fallback)image.src=fallback},{once:true});
+     image.src=cover||fallback;artFrame.append(image);
+    }
+    artWrap.append(artFrame);
+
+    const body=document.createElement('div');
+    body.className='supplyTicketBody';
+    const tags=document.createElement('div');
+    tags.className='supplyTicketTags';
+    if(i.type==='expedition'){
+     const lvInfo=SUPPLY_LEVELS.find(x=>x.id===level)||SUPPLY_LEVELS[3];
+     const lvBadge=document.createElement('span');
+     lvBadge.className='supplyLvlBadge lvl-'+lvInfo.tone;
+     lvBadge.textContent=level;
+     tags.append(lvBadge);
+     for(const s of subjects){
+      const sp=document.createElement('span');
+      sp.className='supplySubjTag';
+      sp.textContent=s;
+      tags.append(sp);
+     }
+    }else{
+     const kBadge=document.createElement('span');
+     kBadge.className='supplySubjTag';
+     kBadge.textContent=i.type==='music'?'Cosmic Radio':'Theme';
+     tags.append(kBadge);
+    }
+
+    const title=document.createElement('h3');
+    title.textContent=i.type==='expedition'?i.title.replace(/^Solar System\s+/i,''):i.title;
+    const p=document.createElement('p');
+    p.textContent=typeof i.summary==='string'&&i.summary.trim()?i.summary:i.description;
+
+    const foot=document.createElement('div');
+    foot.className='supplyTicketFoot';
+    const meta=document.createElement('small');
     const sizeText=i.bytes<1000?i.bytes+' B':i.bytes<1e6?Math.ceil(i.bytes/1000)+' KB':(i.bytes/1e6).toFixed(1)+' MB';
-    meta.textContent=({expedition:'EXPEDITION',music:'RADIO PACK',theme:'THEME'})[i.type]+' · v'+i.version+' · '+sizeText+(st.unverified?' · Installed version unverified':'');
-    title.textContent=i.type==='expedition'?i.title.replace(/^Solar System\s+/i,''):i.title;p.textContent=typeof i.summary==='string'&&i.summary.trim()?i.summary:i.description;button.type='button';button.textContent='Download and install';
+    const worldText=i.type==='expedition'&&Number.isFinite(i.worlds)?i.worlds+' worlds · ':'';
+    meta.textContent=worldText+'v'+i.version+' · '+sizeText+(st.unverified?' · Unverified':'');
+
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='supplyActionBtn';
+    button.textContent='Install';
     if(exists){
-     if(st.update){button.textContent='Update';button.disabled=false}
-     else if(st.unverified){button.textContent='Reinstall / update';button.disabled=false}
-     else{button.textContent='Installed ✓';button.disabled=true;button.dataset.finished='yes'}
+     if(st.update){button.textContent='Update ready';button.classList.add('isUpdate');button.disabled=false}
+     else if(st.unverified){button.textContent='Reinstall / update';button.classList.add('isUpdate');button.disabled=false}
+     else{button.textContent='Installed ✓';button.classList.add('isInstalled');button.disabled=true;button.dataset.finished='yes'}
     }
     button.onclick=async()=>{if(busy)return;
      const action=st.unverified?'Reinstall':st.update?'Update':'Install';
@@ -511,17 +702,20 @@ async function browse(category=""){
       localStorage.setItem(key,i.sha256);document.querySelector('.playerPanel')?.refresh();draw(status.textContent)
      }
     };
-    copy.append(meta,title);
-    if(i.type==='expedition'){
-     const audience=document.createElement('strong');
-     if(typeof i.audience==='string'&&i.audience.trim()){audience.textContent=i.audience;copy.append(audience)}
-     if(Array.isArray(i.themes)){
-      const themes=document.createElement('small');
-      themes.textContent=i.themes.filter(t=>typeof t==='string').slice(0,8).join(' · ');
-      if(themes.textContent)copy.append(themes);
-     }
-    }
-    copy.append(p);row.append(copy,button);frag.append(row)
+    foot.append(meta,button);
+    body.append(tags,title,p,foot);
+
+    const stub=document.createElement('div');
+    stub.className='ticketStub supplyTicketStub';
+    stub.setAttribute('aria-hidden','true');
+    const stubBrand=document.createElement('b');
+    stubBrand.textContent=i.type==='expedition'?'COSMOS':i.type==='music'?'RADIO':'THEME';
+    const stubCode=document.createElement('span');
+    stubCode.textContent=i.type==='expedition'?code:i.version;
+    stub.append(stubBrand,stubCode);
+
+    row.append(artWrap,body,stub);
+    frag.append(row);
    }
    list.replaceChildren(frag);
    list.scrollTop=scrollY;
@@ -531,8 +725,10 @@ async function browse(category=""){
   d.addEventListener('click',e=>{
    const btn=e.target.closest('button');if(!btn||busy)return;
    const x=btn.dataset;
-   if('kind'in x){kind=x.kind;d.querySelector('input').value='';list.scrollTop=0;draw()}
-   if('mode'in x){mode=x.mode;list.scrollTop=0;draw()}
+   if('kind'in x){kind=x.kind;if(kind&&kind!=='expedition'){activeLevel='';activeSubject=''}d.querySelector('input').value='';list.scrollTop=0;draw()}
+   else if('mode'in x){mode=x.mode;list.scrollTop=0;draw()}
+   else if('level'in x){activeLevel=activeLevel===x.level?'':x.level;list.scrollTop=0;draw()}
+   else if('subject'in x){activeSubject=activeSubject===x.subject?'':x.subject;list.scrollTop=0;draw()}
   });
   draw();
  }catch{status.textContent='Could not load online supplies. You can still install a local file.'}

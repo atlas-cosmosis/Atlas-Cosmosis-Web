@@ -1,4 +1,44 @@
 'use strict';
+// Audio sliders preview the live host audio; persistence stays with Save/change.
+const audioVolumePreview = (() => {
+  const pending = new WeakMap(), keyboard = new WeakSet();
+  const adjustmentKeys = new Set(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End','PageUp','PageDown']);
+  function slider(target) {
+    if (!(target instanceof HTMLInputElement) || target.type !== 'range') return null;
+    const key = target.dataset.pref || (target.matches('.setupLevel input') ? target.dataset.option : '');
+    return ['volume','fxVolume'].includes(key) ? {el:target,key} : null;
+  }
+  function music(value) { radioAction('volume',value,false); }
+  function sample(el) {
+    if (!pending.has(el)) return;
+    const volume = pending.get(el);pending.delete(el);
+    const soundOption = el.closest('.setupView')?.querySelector('[data-option="sound"]');
+    if (!(soundOption ? soundOption.checked : state.prefs.sound) || volume <= 0) return;
+    window.AtlasGameBridge?.sfx('click',{volume:volume/100});
+  }
+  document.addEventListener('input',e=>{
+    const item=slider(e.target);if(!item)return;
+    const {el,key}=item,value=Math.max(0,Math.min(100,Number(el.value)));
+    if(!Number.isFinite(value))return;
+    if(key==='volume')music(value);
+    else {state.prefs.fxVolume=value;pending.set(el,value);}
+    if(el.nextElementSibling)el.nextElementSibling.textContent=value+'%';
+  });
+  document.addEventListener('change',e=>{
+    const item=slider(e.target);if(item?.key==='fxVolume'&&!keyboard.has(item.el))sample(item.el);
+  });
+  document.addEventListener('keydown',e=>{
+    const item=slider(e.target);if(item?.key==='fxVolume'&&adjustmentKeys.has(e.key))keyboard.add(item.el);
+  });
+  document.addEventListener('keyup',e=>{
+    const item=slider(e.target);
+    if(item?.key==='fxVolume'&&adjustmentKeys.has(e.key)&&keyboard.delete(item.el))sample(item.el);
+  });
+  document.addEventListener('focusout',e=>{
+    const item=slider(e.target);if(item?.key==='fxVolume'){keyboard.delete(item.el);sample(item.el);}
+  });
+  return Object.freeze({music});
+})();
 /* Core/HostSetupAndNavigator.js - consolidated host-only Setup, Settings, Travel & Cosmic Navigator module (exact original execution order preserved) */
 
 ;/* Atlas Cosmosis 3.9 shared settings, onboarding and patch presentation. */
@@ -229,6 +269,8 @@
    const portableURL=window.ATLAS_ZIP_URL||"";
    const showStep1=forceAccessStep||shouldShowAccessStep(review);
    const audioKeys=['volume','fxVolume','narrationVolume'];
+   const previousAudio=Object.fromEntries(audioKeys.map(key=>[key,state.prefs[key]]));
+   let audioCommitted=false,cleaned=false;
    const audioNames=['Music volume','Sound effect volume','Narration volume'];
    const levels=audioKeys.map((key,index)=>{
      const stored=state.prefs[key];
@@ -281,7 +323,15 @@
    (review?'<button class="setupCancel" data-cancel>Cancel</button>':'')+
    '<p class="muted setupFooterNote">You can change these preferences in Settings at any time.</p></div>';
    document.body.append(d);
-   const cleanup=()=>{d.remove();if(setupOpen===d)setupOpen=null};
+   const cleanup=()=>{
+     if(cleaned)return;cleaned=true;
+     if(!audioCommitted){
+       for(const key of audioKeys)state.prefs[key]=previousAudio[key];
+       audioVolumePreview.music(previousAudio.volume);
+       if(review)save('prefs');
+     }
+     d.remove();if(setupOpen===d)setupOpen=null
+   };
    const close=()=>{d.close();cleanup()};
    d.addEventListener('close',cleanup,{once:true});
    d.addEventListener('input',e=>{
@@ -301,6 +351,7 @@
        motionMode:custom&&!opt('motion')?'off':'full',gameTransitions:custom&&!opt('motion')?'off':'full',
        classicUi:false,boring:false,priorBoring:null,calm:false,sound:custom?opt('sound'):true,ambientPaused:custom?!opt('music'):false,
        immersiveView:immersive,tourSeen:true,setupUi:true});
+     audioCommitted=true;
      document.documentElement.dataset.motionMode=state.prefs.motionMode;save();applyPrefs();close();
      // Request fullscreen within the trusted click handler.
      const displayReady=immersive ? enterImmersiveExperience()
@@ -732,15 +783,25 @@ home=function(){
  }
  groups=groups.filter(([id,bs])=>(id+' '+bs[0].systemName).toLowerCase().includes(search.toLowerCase()));
  page=Math.min(page,Math.max(0,Math.ceil(groups.length/8)-1));
- return `<section class="libraryUi"><header class="expBooth"><div class="expBoothMain"><span class="expBoothKicker">ATLAS COSMOSIS · TICKET DESK</span><h1>Expeditions</h1><p>${focusSchool?'Select Cosmos Flight School to begin.':'Pick an expedition below to launch.'}</p></div><div class="expBoothStub"><span class="expBoothCount"><strong>${all}</strong> ${all===1?'EXPEDITION':'EXPEDITIONS'} READY</span><button type="button" class="expBoothBtn" data-visit="supply">More expeditions ›</button></div></header>
+ const et1Colors = {
+  ANAT101:['#1fb56f','#4ade98'], ASTR101:['#5358be','#8681d0'], DINO101:['#2a7448','#5bbf87'],
+  ECOL101:['#34d399','#6ee7b7'], ENVR111:['#a5e7c3','#c3f3d9'], GEO101:['#25a3b2','#67d4e0'],
+  HYDR311:['#72cddd','#9be3ef'], INFR237:['#d97136','#e3a36c'], MEDI101:['#7a2e6e','#d692af'],
+  PLAN121:['#f59e0b','#fbbf24'], ATLAS101:['#b54cff','#e2a6ff']
+ };
+ return `<section class="libraryUi shelfET1"><header class="expBooth et1Header"><div class="et1Brand"><img class="et1BrandIcon" src="Assets/Shared/Navigator/expeditions.webp" alt=""><div><span class="expBoothKicker et1Kicker">ATLAS COSMOSIS &middot; TICKET DESK</span><h1 class="et1Title">Expeditions</h1></div></div><div class="et1HdrActions"><span class="et1CountPill"><strong>${all}</strong> ready</span><button type="button" class="expBoothBtn et1MoreBtn" data-visit="supply">More expeditions &rsaquo;</button></div></header>
+ ${focusSchool?'<p class="et1Hint">Select Cosmos Flight School below to begin.</p>':''}
  ${AtlasRecoveryUi.render('home')}
- ${all>6?`<input type="search" aria-label="Search expeditions" placeholder="Find an expedition" id="findUi" value="${esc(search)}">`:''}
- <div class="shelfUi ${all===1?'singleUi':''}">${groups.slice(page*8,page*8+8).map(([id,bs])=>{
- const b=bs.find(x=>x.edition==='base')||bs[0],n=earned(b).length;
+ ${all>6?`<input type="search" aria-label="Search expeditions" placeholder="Find an expedition" id="findUi" class="et1Search" value="${esc(search)}">`:''}
+ <div class="shelfUi et1Grid ${all===1?'singleUi':''}">${groups.slice(page*8,page*8+8).map(([id,bs])=>{
+ const b=bs.find(x=>x.edition==='base')||bs[0],n=earned(b).length,pct=b.total?Math.min(100,Math.round(100*n/b.total)):0;
  const edLabel=bs.length>1?[...new Set(bs.map(x=>x.edition==='base'?'Explore':'Deep Dive'))].join(' & '):(b.edition==='base'?'Explore':'Deep Dive');
- return `<button data-complete="${bs.every(x=>earned(x).length>=+x.total)?'both':bs.some(x=>earned(x).length>=+x.total)?'one':'none'}" data-pick="${esc(id)}" class="${focusSchool&&id==='ATLAS101'?'beaconUi':''}" style="--edge:${safeColor(systemColor(b))};--ticket:${safeColor(systemColor(b))}"><span class="coverFade" aria-hidden="true"><img src="${coverURL(id)}" alt=""></span><span class="cardCopy"><small>${esc(id)} · ${edLabel}${bs.every(x=>earned(x).length>=+x.total)?" · ✦ Both complete":bs.some(x=>earned(x).length>=+x.total)?" · ★ One complete":""}</small><strong>${esc(b.systemName)}</strong><span>${b.planets.length} planets · ${n}/${b.total} fragments</span>${bar(n,b.total)}<b>${n===+b.total?'Revisit':id==='ATLAS101'?'Fly with Cosmos':'Set course'} →</b></span><span class="ticketStub" aria-hidden="true"><b>COSMOS</b><span>${esc(id)}</span></span></button>`
+ const key=String(id||'').toUpperCase().split(/[-_\s]/)[0];
+ const [c,e]=et1Colors[key]||[safeColor(systemColor(b)),safeColor(systemColor(b))];
+ const cta=n>=+b.total?'Revisit':(snap(b).seen?.length||n)?'Resume':(id==='ATLAS101'?'Fly with Cosmos':'Launch');
+ return `<button data-complete="${bs.every(x=>earned(x).length>=+x.total)?'both':bs.some(x=>earned(x).length>=+x.total)?'one':'none'}" data-pick="${esc(id)}" class="et1Ticket ${focusSchool&&id==='ATLAS101'?'beaconUi':''}" style="--edge:${e};--ticket:${c};--c:${c};--e:${e}"><span class="coverFade et1Fade" aria-hidden="true"><img src="${coverURL(id)}" alt=""></span><span class="cardCopy et1Body"><small class="et1KickerTxt">${esc(id)} &middot; ${edLabel}${bs.every(x=>earned(x).length>=+x.total)?' &middot; ✦ Complete':bs.some(x=>earned(x).length>=+x.total)?' &middot; ★ One complete':''}</small><strong class="et1Name">${esc(b.systemName)}</strong><span class="et1BarTrack"><span class="et1BarFill" style="width:${pct}%"></span></span><span class="et1Foot"><span class="et1Meta">${b.planets.length} planets &middot; ${n}/${b.total} fragments</span><b class="et1Cta">${cta} &rarr;</b></span></span><span class="ticketStub et1Stub" aria-hidden="true">COSMOS <span>${esc(id)}</span></span></button>`
  }).join('')||'<p>No expeditions to show. Check hidden expeditions in Settings or open the Supply Station.</p>'}</div>
- <div class="row">${page?'<button data-prev>Previous</button>':''}${(page+1)*8<groups.length?'<button data-next>Next</button>':''}<button data-visit="supply">Supply Station</button></div></section>`
+ ${page||(page+1)*8<groups.length?`<div class="row et1Pager">${page?'<button data-prev>Previous</button>':''}${(page+1)*8<groups.length?'<button data-next>Next</button>':''}</div>`:''}</section>`
 };
 document.addEventListener('input',e=>{if(e.target.id==='findUi'){search=e.target.value;page=0;render();$('findUi').focus()}});
 let removingInstalledExpedition=false;
