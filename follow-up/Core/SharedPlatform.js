@@ -327,8 +327,8 @@ function prepareCommunityDocument5(html,path){
      const bCss=((!out.includes('--ac-btn-bg')&&!out.includes('Buttons.css')&&communityRuntime['Core/Buttons.css'])?'<style data-atlas-buttons-css="9.1">'+communityRuntime['Core/Buttons.css']+'</style>':'')+fCss;
      const bJs=(!out.includes('Shared button presentation')&&!out.includes('Buttons.js')&&communityRuntime['Core/Buttons.js'])?'<script data-atlas-buttons-js="9.1">'+communityRuntime['Core/Buttons.js'].replace(/<\/script/gi,'<\\/script')+'<\/script>':'';
      if(bCss)out=out.replace(/<\/head>/i,()=>bCss+'</head>');
-     const hubSrc = new URL('Assets/Shared/ExpeditionHub.js',location.href).href;
-     out = out.replace(/<script defer src="\.\.\/\.\.\/Assets\/Shared\/ExpeditionHub\.js"><\/script>/i,'')
+     const hubSrc=new URL('Assets/Shared/ExpeditionHub.js',location.href).href;
+     out=out.replace(/<script[^>]*src=["'][^"']*Assets\/Shared\/ExpeditionHub\.js["'][^>]*><\/script>/gi,'')
        .replace(/<\/head>/i,()=>'<script defer src="'+esc(hubSrc)+'"></script></head>');
      if(bJs)out=out.replace(/<\/body>/i,()=>bJs+'</body>');
    }
@@ -445,9 +445,10 @@ function adapt(markup,path){
  const buttonJS=(!isGame&&!markup.includes('Shared button presentation')&&!markup.includes('Buttons.js')&&communityRuntime['Core/Buttons.js']?'<script data-atlas-buttons-js="9.1">'+communityRuntime['Core/Buttons.js'].replace(/<\/script/gi,'<\\/script')+'<\/script>':'');
  const iconScript=(!isGame?'<script>window.__atlasNavIcons='+JSON.stringify(navIcons())+';<\/script>':'');
  const polishScript=(!isGame&&!markup.includes('enhanceHome')&&communityRuntime['Core/ExpeditionPolish.js']?'<script>'+communityRuntime['Core/ExpeditionPolish.js'].replace(/<\/script/gi,'<\\/script')+'<\/script>':'');
+ const hubScript=(!isGame?'<script>'+communityRuntime['Assets/Shared/ExpeditionHub.js'].replace(/<\/script/gi,'<\\/script')+'<\/script>':'');
  const preAttrs=` data-classic="${state.prefs.classicUi?'yes':'no'}" data-boring="${state.prefs.boring?'yes':'no'}" data-dys="${state.prefs.dyslexicFont?'yes':'no'}" data-mono="${state.prefs.monoUi?'yes':'no'}" data-atlas-scheme="${document.documentElement.dataset.atlasScheme||'dark'}" data-atlas-contrast="${document.documentElement.dataset.atlasContrast||'normal'}" data-motion-mode="${document.documentElement.dataset.motionMode||'full'}" data-prefs-synced="yes"`;
  const stampedMarkup=markup.replace(/<html([^>]*)>/i,(m,a)=>a.includes('data-classic')?m:`<html${a}${preAttrs}>`);
- return stampedMarkup.replace(/<\/head>/i,()=>extraCSS+buttonCSS+'<style>'+css+readerCSS+'html[data-atlas-scheme=light] :is(.choice.ok,.choice.no,.fb.good,.fb.bad){color:#132b24;background:#fff}</style></head>').replace(/<\/body>/i,()=>iconScript+polishScript+runtime+buttonJS+'</body>');
+ return stampedMarkup.replace(/<\/head>/i,()=>extraCSS+buttonCSS+'<style>'+css+readerCSS+'html[data-atlas-scheme=light] :is(.choice.ok,.choice.no,.fb.good,.fb.bad){color:#132b24;background:#fff}</style></head>').replace(/<\/body>/i,()=>iconScript+polishScript+runtime+buttonJS+hubScript+'</body>');
 }
 function installLocalMedia(game,legacy,needsFont){
  const h=document.documentElement;

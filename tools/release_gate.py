@@ -141,8 +141,9 @@ def exercise_editions_and_games(page, manifest, expected_games):
         for edition in manifest["editions"]:
             page.evaluate("id=>launch(id)", edition["id"])
             frame = page.frame_locator("#expedition")
-            title = frame.locator("main h1").first
-            expect(title).to_be_visible()
+            # The shared home intentionally omits the expedition intro heading.
+            expect(frame.locator("main > .atlasSharedHome")).to_be_visible()
+            expect(frame.locator(".atlasSharedHome button[data-go=system]")).to_be_visible()
             no_horizontal_overflow(frame, edition["id"])
             page.locator("#returnFlight").evaluate("(el)=>el.click()")
             page.wait_for_function("()=>!active")
@@ -221,7 +222,8 @@ def save_offline_and_reopen(page, manifest):
         for edition in manifest["editions"]:
             page.evaluate("id=>launch(id)", edition["id"])
             frame = page.frame_locator("#expedition")
-            expect(frame.locator("main h1").first).to_be_visible()
+            expect(frame.locator("main > .atlasSharedHome")).to_be_visible()
+            expect(frame.locator(".atlasSharedHome button[data-go=system]")).to_be_visible()
             frame.locator("main button[data-lesson]:visible").first.click()
             lesson = frame.locator("main .lessonlayout").first
             expect(lesson).to_be_visible()
