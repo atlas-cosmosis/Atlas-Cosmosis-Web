@@ -24,7 +24,39 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
+  min-height: 48px;
+  padding: 7px 10px;
+  border: 1px solid var(--ac-game-header-border, var(--line, rgba(148, 163, 184, 0.3)));
+  border-radius: 14px;
+  background: var(--ac-game-header-bg, var(--panel, rgba(10, 23, 40, 0.92)));
+  color: var(--ac-game-header-ink, var(--ink, #f1f5f9));
+}
+
+.atlas-shell-topbar > :not(.atlas-shell-actions) {
+  min-width: 0;
+}
+
+.atlas-shell-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+html[data-atlas-game-kind="kids"] .atlas-shell-topbar {
+  min-height: 42px;
+  gap: 7px;
+  padding: 5px 8px;
+  border-radius: 12px;
+}
+
+.atlas-shell-fallback {
+  position: fixed;
+  z-index: 9990;
+  top: max(10px, env(safe-area-inset-top, 0px));
+  right: max(10px, env(safe-area-inset-right, 0px));
+  width: max-content;
+  max-width: calc(100vw - 20px);
 }
 
 .atlas-shell-actions {

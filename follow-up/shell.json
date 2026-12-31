@@ -1,6 +1,5 @@
 {
   "format": "atlas-shell-v1",
-  "build": "903196a8dbe163f3",
   "files": {
     "Assets/Arcade/ball.webp": [
       9148,
@@ -151,8 +150,8 @@
       "280ec9e7389b4f78c743ddfd34632299d8c7045ed281a761f1a14962459e5961"
     ],
     "Assets/Shared/ExclusiveGameShell.css": [
-      8182,
-      "ca9925c234ee09f0b16848a0742a3e996d96ae0431eacf376b38b05f918e676a"
+      8984,
+      "c04775c91ff953afee2bd296c9f2256c8616f7d9de7ebb80fec5421fe613ddac"
     ],
     "Assets/Shared/ExpeditionHub.js": [
       6145,
@@ -195,8 +194,8 @@
       "ff62e6c70f425dbaf518243d3af2c117ea398721a2c16bd228d1be22f67580b8"
     ],
     "Assets/Shared/GameBridge.js": [
-      26855,
-      "72b7752a4d85bdaae5ac6e19e55417621d8576f82c435398b0a2d3dc859a5479"
+      28315,
+      "7fb152871f4e6daf346ff511d57a16b418c732ebff44d9eceecd773ce6ed1891"
     ],
     "Assets/Shared/Library.js": [
       5518,
@@ -306,6 +305,10 @@
       514,
       "4b0b9ba52a23030bc655c99738c2a0ff33335676ade5434d77349011093404f3"
     ],
+    "Assets/Shared/world-map.webp": [
+      100544,
+      "a157b8efe6d78aa78b27d3a45515c3a3d80b58cc4779cc4ce13bc51995faa5d6"
+    ],
     "Assets/Sounds/courier-1.ogg": [
       1406,
       "be6506872716e11d764a88289908cfd5e97c07b7b2c408311984c4ddcdd96d50"
@@ -363,8 +366,8 @@
       "83bc3db713d43e983b6a6caffc1120995c130722b128438ac76582f48bdcf451"
     ],
     "Core/CommunityRuntime.js": [
-      443024,
-      "009e7a979665b77f78298f5291e5cb77821c68d7bc75b5c0cc844955ce7544b8"
+      445289,
+      "27cbb45411f58b0bcf501d52313f7f96b2ce01570c4303f078f01702e76ae625"
     ],
     "Core/CosmicRadio.js": [
       13744,
@@ -395,16 +398,16 @@
       "b00bacd216a2496c1ff4a4565d9888b4fc763c1678fc0cb05de0fff8ff7e39f7"
     ],
     "Core/ExpeditionRegistry.js": [
-      18600,
-      "9fb6d27c0661f4c5e6afb05651d91603f697f979af126c2074e5f5d91d242e99"
+      18786,
+      "65fdfa6f98098ee3099065ff6b3a5d6519ee754faedd30f2d418c1f555cca307"
     ],
     "Core/ExpeditionRenderers.js": [
       648328,
       "5079b17b19f9159bf3a82e7619a9f2d14d8d0649494edbc0cc5c816754219352"
     ],
     "Core/ExplorerExperience.js": [
-      26426,
-      "49ab41e28020585be5efd66e78683179885fb08cb7b24ad7fa9dd51f148e5fbf"
+      102472,
+      "f4a58dee3a595016ce2bfa051403285eb31fa6c8000aa4c41c4bcdb93615adaf"
     ],
     "Core/Flight.js": [
       14296,
@@ -435,12 +438,12 @@
       "abddac9d6e3c8f48e1bae8bd2e64c34a1256f31aa51f7170ae9bc0d39f2267c6"
     ],
     "Core/HostLayout.css": [
-      133522,
-      "65b733fc64969be3ed37e1f699ea8c6c301a63c39424b6ad0fc9c2dee4c8326a"
+      133732,
+      "5599305f739935b6418226f00e1822b9bf9bf037c476b2fdd666944ce09014fa"
     ],
     "Core/HostSetupAndNavigator.js": [
       88982,
-      "3856f20a14ddcf8b8a95c1ab3ab8553b43476dba95c5c3619a4a842ea306fe18"
+      "0b681db58b20681684041320f1721d3ae08601a41a655cc6d40ec02de5a6440e"
     ],
     "Core/HostSupplyAndSettings.js": [
       74270,
@@ -487,8 +490,8 @@
       "8423e13a41cd45f4d54befbf9abc736e40c629e94b76e72e12dc55021ec4f233"
     ],
     "Core/SharedPlatform.js": [
-      56150,
-      "0dcb22e76580691d0ad3450aaf07953bd92f183d10a99b89e59e7d59eb1d8e0d"
+      57130,
+      "c447da96bbd42a8e3a8e9103e66bd9de4eb89d2ae5eb9dff8e1752e343ce32e8"
     ],
     "Expeditions/ATLAS101 - Cosmos Flight School/Exclusive/flight-news.html": [
       230872,
@@ -527,8 +530,8 @@
       "518cdb3cb8a7b5a869ff763157c4c2e104817934cf54f3273d90a53480bc134b"
     ],
     "Release.json": [
-      468,
-      "e4bf8b34e6a4d519e12a46f16e55648245eae2d5e774f35d2db09414b93ca0c6"
+      454,
+      "3449fbd71b67e47d9cc1dcd97f56c89bfb973e57724e29758f372bba51440761"
     ],
     "icon-192-maskable.png": [
       26778,
@@ -559,5 +562,6 @@
       "64f9de536091fe43926f791680a10103550d8b93c22613679157c9a2f2dd6559"
     ]
   },
-  "bytes": 10299684
+  "bytes": 10644654,
+  "build": "4542153ed0d41640"
 }

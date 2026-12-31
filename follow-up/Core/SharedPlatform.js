@@ -348,19 +348,42 @@ function prepareCommunityDocument5(html,path){
 
 
 const lazyMediaCache=new Map();
+function resolvePackageMedia5(sourcePath,reference){
+ if(typeof sourcePath!=='string'||typeof reference!=='string'||reference.length>1999||/[\\:\u0000-\u001f]/.test(reference)||/^(?:[a-z][a-z0-9+.-]*:|\/)/i.test(reference))return null;
+ const source=sourcePath.split('/');
+ if(source[0]!=='Expeditions'||source.length<3)return null;
+ const root=source.slice(0,2),stack=source.slice(0,-1);
+ for(const part of reference.split('/')){
+  if(!part)return null;
+  if(part==='.')continue;
+  if(part==='..'){
+   if(stack.length<=root.length)return null;
+   stack.pop();
+  }else stack.push(part);
+ }
+ const full=stack.join('/'),rootPrefix=root.join('/')+'/';
+ return full.startsWith(rootPrefix)&&packagePath5(full)?full:null;
+}
+function packageMediaFile5(sourcePath,reference){
+ const full=resolvePackageMedia5(sourcePath,reference);
+ if(!full)return null;
+ if(sourcePath.split('/')[1]==='GEO101'&&full==='Expeditions/GEO101/Assets/Figures/world_map.webp')
+  return sharedFiles.get('Assets/Shared/world-map.webp')||sharedFiles.get(full)||null;
+ return sharedFiles.get(full)||null;
+}
 window.addEventListener('message',e=>{
  const req=e.data&&e.data.atlasMedia;
- if(typeof req!=='string'||!packagePath5(req))return;
+ if(typeof req!=='string')return;
  const custom=customSession&&e.source===customSession.f.contentWindow;
  const course=active&&e.source===$('expedition')?.contentWindow;
  if(!custom&&!course)return;
  const srcPath=custom?customSession.g.path:active.path;
- const base=srcPath.split('/').slice(0,-1).join('/');
- const full=base+'/'+req;
+ const full=resolvePackageMedia5(srcPath,req);
+ if(!full)return;
  const ext=req.split('.').at(-1).toLowerCase();
  const mime={png:'image/png',webp:'image/webp',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',svg:'image/svg+xml',ogg:'audio/ogg',mp3:'audio/mpeg',wav:'audio/wav'}[ext];
  if(!mime)return;
- const file=sharedFiles.get(full);
+ const file=packageMediaFile5(srcPath,req);
  if(!file)return;
  const cached=lazyMediaCache.get(full);
  if(cached?.file===file){e.source.postMessage({atlasMedia:req,dataUrl:cached.dataUrl},'*');return}
@@ -508,7 +531,6 @@ function installLocalMedia(game,legacy,needsFont){
 
 /* Offline media 395 */
 async function localMedia(html,path,bucket=figureURLs){
- const prefix=path.slice(0,path.lastIndexOf('/')+1);
  const dir=path.split('/')[1];
  if([...communityPackages5.values()].some(p=>p.directory===dir))return html;
  const official=Object.values(OFFICIAL_PACKAGES).some(p=>p.directory===dir)||[...trustedOfficialPackages5.values()].some(p=>p.directory===dir);
@@ -526,10 +548,10 @@ async function localMedia(html,path,bucket=figureURLs){
  const urls=new Map();
  for(const [,start,name] of html.matchAll(refs)){
   const drArt=official&&path==='Expeditions/ANAT101/Exclusive/dr-cosmos.html'&&name==='../Assets/Figures/dr-cosmos-ashamed.webp';
-  if(urls.has(name)||(!drArt&&!packagePath5(name)))continue;
+  if(urls.has(name))continue;
   const ext=name.split('.').pop().toLowerCase();
   if(!Object.hasOwn(media,ext))continue;
-  const file=sharedFiles.get(drArt?"Expeditions/ANAT101/Assets/Figures/dr-cosmos-ashamed.webp":prefix+name);if(!file)continue;
+  const file=drArt?sharedFiles.get("Expeditions/ANAT101/Assets/Figures/dr-cosmos-ashamed.webp"):packageMediaFile5(path,name);if(!file)continue;
   const url=URL.createObjectURL(file.slice(0,file.size,media[ext]));
   urls.set(name,url);bucket.push(url);
  }

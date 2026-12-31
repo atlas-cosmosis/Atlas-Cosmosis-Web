@@ -500,7 +500,7 @@ window.AtlasGameBridge = (function () {
     for (const sel of selectors) {
       const candidates = [...document.querySelectorAll(sel)];
       for (const el of candidates) {
-        if (el.id === 'atlasPauseExitBtn' || el.id === 'atlasRotateExitBtn') continue;
+        if (el.id === 'atlasPauseExitBtn' || el.id === 'atlasRotateExitBtn' || el.id === 'atlasFallbackExit') continue;
         if (el.closest('.atlas-pause-overlay, .atlas-rotate-guard, .modal, .overlay, #startScreen, #endScreen, #ov')) continue;
         return el;
       }
@@ -511,16 +511,38 @@ window.AtlasGameBridge = (function () {
   function normalizeGameShell() {
     ensureShellCss();
     if (document.documentElement.dataset.gameShell === 'custom') return;
+    const identity = `${document.title || ''} ${document.body?.dataset.game || ''} ${document.body?.dataset.gameId || ''}`;
+    const isKidsNews = /\b(?:CWN|Cosmos World News|News Desk|Planet Report)\b/i.test(identity);
+    document.documentElement.dataset.atlasGameKind = isKidsNews ? 'kids' : 'adult';
     let exitBtn = findPrimaryExitButton();
     if (!exitBtn && window.parent !== window) {
-      const header = document.querySelector('header, .topbar, .top-bar, .g-header, .hdr, .hud-bar');
+      const header = document.querySelector('header, .topbar, .top-bar, .g-topbar, .g-header, .hdr, .header, .hud-bar, .ad-topbar, .adk-topbar, .nr-topbar');
       if (header) {
         exitBtn = document.createElement('button');
         exitBtn.type = 'button';
         exitBtn.textContent = 'Exit';
         exitBtn.addEventListener('click', exit);
         header.appendChild(exitBtn);
+      } else {
+        let fallback = document.getElementById('atlasFallbackExit');
+        if (!fallback) {
+          const shell = document.createElement('div');
+          shell.id = 'atlasFallbackShell';
+          shell.className = 'atlas-shell-topbar atlas-shell-fallback';
+          fallback = document.createElement('button');
+          fallback.id = 'atlasFallbackExit';
+          fallback.type = 'button';
+          fallback.textContent = 'Exit';
+          fallback.addEventListener('click', exit);
+          shell.appendChild(fallback);
+          document.body.appendChild(shell);
+        }
+        exitBtn = fallback;
       }
+    }
+    const fallbackShell = document.getElementById('atlasFallbackShell');
+    if (fallbackShell && exitBtn && exitBtn !== fallbackShell.querySelector('#atlasFallbackExit')) {
+      fallbackShell.remove();
     }
     const pauseBtn = document.getElementById('atlasPauseBtn') || document.getElementById('pauseBtn');
     if (pauseBtn) pauseBtn.classList.add('atlas-shell-pause');
@@ -539,6 +561,8 @@ window.AtlasGameBridge = (function () {
     // Identify the outer top bar containing the exit button
     const topBar = exitBtn.closest('header, .topbar, .top-bar, .g-topbar, .g-header, .hdr, .header, .hud-bar, .bar, .ad-topbar, .adk-topbar, .nr-topbar') || parent;
     topBar.classList.add('atlas-shell-topbar');
+    const title = topBar.querySelector(':scope h1, :scope h2, :scope [data-game-title], :scope .game-title, :scope .aq-title, :scope .tw-title, :scope .cwn-brand-title');
+    if (title) title.classList.add('atlas-shell-title');
 
     // Pin Pause + Exit inside a dedicated non-wrapping .atlas-shell-actions cluster at top-right
     let actions = topBar.querySelector(':scope > .atlas-shell-actions');
