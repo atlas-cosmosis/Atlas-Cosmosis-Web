@@ -426,6 +426,10 @@ def main():
                 if prior_manifest["schemaVersion"] == 1:
                     print(f"{prior['id']}: schema 1 requires a fresh package install", flush=True)
                     continue
+                if prior_manifest["kind"] == "community" and "official" not in prior:
+                    # Preserve this archived listing's original install mode even
+                    # when the same ID now has an official approval.
+                    prior = {**prior, "official": False}
                 previous[item["id"]] = (prior, prior_archive, prior_manifest)
         print("Exact update cases: " + (", ".join(previous) or "none in the selected catalogues"), flush=True)
     else:
