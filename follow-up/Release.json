@@ -1,6 +1,6 @@
 {
   "format": "atlas-cosmosis-release-v1",
-  "version": "4.6.3",
+  "version": "4.6.4",
   "channel": "pre-release",
   "entry": "Atlas.html",
   "expeditions": 1,
@@ -8,9 +8,9 @@
   "lessons": 12,
   "musicTracks": 3,
   "publicReleaseTarget": "5.0.0",
-  "note": "4.6.3 candidate: retest fixes for immersive shelf spacing, square Cosmos art, readable Arcade setup controls, and contained archive navigation.",
-  "revision": 12,
+  "note": "Device testing pre-release with Earth Lab EL3, Dino Roam biome and enemy updates, GEO101 touch and map fixes, and shared CWN presenter sizing.",
+  "revision": 1,
   "packageSchema": 2,
-  "build": "4.6.3 (Pre-release)",
+  "build": "4.6.4 (Pre-release)",
   "date": "2027-01-01"
 }

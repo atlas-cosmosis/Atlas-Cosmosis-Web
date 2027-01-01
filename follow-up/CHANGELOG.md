@@ -1,3 +1,9 @@
+## 4.6.4 pre-release
+
+- Integrate Earth Lab EL3 and Dino Roam terrain, collision and enemy progression.
+- Correct GEO101 map coordinates, touch sorting and Trade Wind Runner gate completion.
+- Expand Cosmos to fit the shared CWN presenter space.
+
 ## 4.6.3 pre-release · revision 12 · 1 January 2027
 
 - Restored safe spacing below the immersive reminder on the Expeditions shelf so its heading and More expeditions action clear the fixed utility controls.

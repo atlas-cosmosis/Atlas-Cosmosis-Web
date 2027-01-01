@@ -331,3 +331,22 @@ body button.pause-btn:hover {
 html:is([data-atlas-reduced=yes],[data-motion-mode=off]) .atlas-context-action { animation:none!important; }
 
 
+
+/* Older CWN desks retain their own HUD while sizing the presenter to its slot. */
+body:has(#cosmosImg) .anchor-col,
+body:has(#deskImg) .cosmosCol {
+  align-self: stretch;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  container-type: size;
+}
+body:has(#cosmosImg) .cosmos-ring,
+body:has(#deskImg) .cosmosFrame {
+  width: min(84cqw, calc(100cqh - 32px));
+  height: auto;
+  aspect-ratio: 1;
+  min-height: 0;
+}

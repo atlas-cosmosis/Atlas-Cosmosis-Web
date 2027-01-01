@@ -892,3 +892,23 @@ body.calm .cwn-ticker-track {
     padding: 3px 7px !important;
   }
 }
+
+/* The presenter occupies the space left between the quote and desk. */
+@media (orientation: landscape) and (min-width: 821px) {
+  .cwn-anchor-meta { flex: 0 0 auto; }
+  .cwn-anchor-visual {
+    flex: 1 1 0;
+    min-height: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-items: center;
+    align-items: end;
+  }
+  .cwn-anchor-img {
+    width: 84%;
+    height: 100%;
+    min-height: 0;
+    object-position: center bottom;
+    margin: 0;
+  }
+}

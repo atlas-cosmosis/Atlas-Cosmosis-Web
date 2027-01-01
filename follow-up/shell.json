@@ -162,8 +162,8 @@
       "0d07d92f332af1a1b8453d50e81de92303eec0da1da418d99ef0a692bcea6baa"
     ],
     "Assets/Shared/ExclusiveGameShell.css": [
-      9330,
-      "4d175908d06f52744cf2876b2a5020f852c660d22980b4574f6eb8afaaa53ba3"
+      9819,
+      "5d3a53d5085d5679ac154007fac605cefb91a8544f4f88f21b27099b9abddb45"
     ],
     "Assets/Shared/ExpeditionHub.js": [
       9620,
@@ -258,8 +258,8 @@
       "1e5240fc527aa811ca2ad9a48e52bbe1acad737ef940f61c8b9057355fd2ac37"
     ],
     "Assets/Shared/NewsroomShell.css": [
-      17845,
-      "6dcc989347fc78718560623f997472c5e4d30ac6ca33c691a1d78d242026238f"
+      18320,
+      "f868dc539c428a99212fc9002e12f6ba0d45013cb58b5f4c97200fb5bc144806"
     ],
     "Assets/Shared/NodeWebKit.js": [
       3265,
@@ -346,8 +346,8 @@
       "4904e83af4b7070fcbf309e72bd2fd284681006d58829319da2a23a67f72d611"
     ],
     "CHANGELOG.md": [
-      9102,
-      "2c2cb2aef5f1f9d12e20c6b7de9c104bb8c1e0379516545ef79bdd5db5aeefec"
+      9349,
+      "250ce58d719b4afc368439fd417f502de9dffe483b937f2d6c7a6f7747fc2cc5"
     ],
     "Core/Artwork.js": [
       3490,
@@ -474,8 +474,8 @@
       "588ebcd585d83d1dbf7be9418406aefb313c4f45e551a6a8e16410565e23cc8f"
     ],
     "Core/OfficialPackages.js": [
-      24154,
-      "c1ab69f8e6c597b4304492bcf3abf324a1ad078a6b153fe67e80f8495b1c9dac"
+      39342,
+      "c8bdc6852d8f67dde27d38d2514bac9130a13fe2c97a51c9a5ab8e2600b3a70b"
     ],
     "Core/ReplayEngine.js": [
       3960,
@@ -554,8 +554,8 @@
       "ea42ae2f5b78156ee952bd52e8e332c30a943d1b02e4de12721dfa067276337c"
     ],
     "Release.json": [
-      482,
-      "5296ce75ce83298bed7e58d4bfe0d24cd356643c3cd5f436ad0674a05cea2de6"
+      480,
+      "c1c054c4a761b60af495f879b6a33bc06cd2db5a0b6de6219a2a12e9ce7fe966"
     ],
     "Templates/EXPEDITION_MODDING_GUIDE.md": [
       3765,
@@ -602,6 +602,6 @@
       "64f9de536091fe43926f791680a10103550d8b93c22613679157c9a2f2dd6559"
     ]
   },
-  "bytes": 11474176,
-  "build": "2ab06503b76352dd"
+  "bytes": 11490573,
+  "build": "bab3379d9e9b686d"
 }

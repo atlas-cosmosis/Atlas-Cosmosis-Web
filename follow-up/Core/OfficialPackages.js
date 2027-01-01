@@ -62,7 +62,7 @@ const OFFICIAL_PACKAGES = {
   "DINO101": {
     "id": "DINO101",
     "directory": "DINO101",
-    "version": "1.0.8",
+    "version": "1.0.9",
     "schemaVersion": 2,
     "kind": "official",
     "format": "atlas-expedition-2",
@@ -458,16 +458,16 @@ const OFFICIAL_PACKAGES = {
         "sha256": "45f1ecd93d968891a82f92f093a4c71d4b400c2a4d0a68d028d4bb2d2e51e16a"
       },
       "Exclusive/dino-roam.html": {
-        "size": 100027,
-        "sha256": "ae3f21fdc370f9b81ab21977ca9f090b6e142451ae7818b0fef45dc921053bb9"
+        "size": 109982,
+        "sha256": "e1216b012b5669d749f5d0c55b7001151a85c72b1d60089411ca52cebaaaa313"
       },
       "Exclusive/earth-lab.html": {
-        "size": 16829,
-        "sha256": "85a5884543b34c5ca39cdb3152673dfbf2cadf09faf1cde1a875e7c400f58f74"
+        "size": 74315,
+        "sha256": "ae6ea63e92e75fe4a4ac66dde972fdce250b5a1f87fcd74627bb79a5e918ac8d"
       },
       "Expedition.html": {
         "size": 276953,
-        "sha256": "43da535eea50d1677b42a0d949e7322546f2508d6a64cec2f43a80e17e9c85f4"
+        "sha256": "83e8b5c01e6249b9bf3da1ca839fd6c92591f9d2da89a488802fa5869f5ea1cd"
       },
       "ExpeditionConfig.js": {
         "size": 552,
@@ -475,15 +475,15 @@ const OFFICIAL_PACKAGES = {
       },
       "Hardmode.html": {
         "size": 352967,
-        "sha256": "dffeb015f0716e222bc4e8b832af2de8b0f517be65373c7ad728417e29b13ac8"
+        "sha256": "ba4140aa5b1e988dc408d831c8ddd0463d47bbed06ec72e06f6739b0432b3b07"
       },
       "Knowledge-base.js": {
         "size": 182053,
-        "sha256": "6ca07bb9afafcdb9479c866a694809ced8fc250df7555974a7775d9a49a6e762"
+        "sha256": "2b9e5b052601e8ba6ffff4d6e0cfa0fb0bc47bb97d4cb1cf4ab96794390708de"
       },
       "Knowledge-hardmode.js": {
         "size": 257427,
-        "sha256": "6677241da4e0d8e1d10be556af669728fcb8187f2377a5566ce368dbef1b2c8a"
+        "sha256": "0fbdc42a5dbbf584fc7e252854afd7ff6a1439d6b02141fae2dd2d0310832727"
       },
       "README.md": {
         "size": 1140,
@@ -495,7 +495,7 @@ const OFFICIAL_PACKAGES = {
       },
       "Package.json": {
         "size": 15965,
-        "sha256": "3d2842a5b06324b87d486d12b198102f762674ea07a56bbb3448678854d6a097"
+        "sha256": "ab0b1df88fdddd5cc76b5f2a1e82ba6f74df6c55bbc15fa79d4352e45feeaff0"
       }
     }
   },
@@ -590,6 +590,399 @@ const OFFICIAL_PACKAGES = {
         "sha256": "c5921c0f80274fe7f8dcef842ab2f83b200df7488a18f31da256c345658d4599"
       }
     }
+  },
+  "GEO101": {
+    "id": "GEO101",
+    "directory": "GEO101",
+    "version": "1.0.7",
+    "schemaVersion": 2,
+    "kind": "official",
+    "format": "atlas-expedition-2",
+    "ageRecommendation": "7+ (parent or caregiver discretion)",
+    "editions": [
+      {
+        "id": "GEO101:base:2027",
+        "entry": "Expedition.html",
+        "index": "Knowledge-base.js",
+        "lessons": 64
+      },
+      {
+        "id": "GEO101:hardmode:2027",
+        "entry": "Hardmode.html",
+        "index": "Knowledge-hardmode.js",
+        "lessons": 64
+      }
+    ],
+    "files": {
+      "Assets/Cover.webp": {
+        "size": 17966,
+        "sha256": "2c5c9f7766a914781d20b091ec0cd95389f69b5748aee946c284063cf5aa9782"
+      },
+      "Assets/Figures/compass-rose.svg": {
+        "size": 1504,
+        "sha256": "3ee45627dae22dde96bc3e107ecb0da1b56dca740e0c4167b3754aaacf59d6af"
+      },
+      "Assets/Figures/coordinates.svg": {
+        "size": 1535,
+        "sha256": "01fe738e88841d1eefe2f703fcc3efe21de28975a36a49c6843317b94063fc45"
+      },
+      "Assets/Figures/fig_01.webp": {
+        "size": 31458,
+        "sha256": "c1a75c04fb9241edfc08e1c3de070e20c84cbe2ea66440ed907074441bbaeed3"
+      },
+      "Assets/Figures/fig_02.webp": {
+        "size": 26800,
+        "sha256": "71cc76610dc5797e933ce3df2001b7794b8cbe7dcfced2e27515bffa52941324"
+      },
+      "Assets/Figures/fig_03.webp": {
+        "size": 42518,
+        "sha256": "6bbfe7b7bbd724d1be759fa9849217a71fb68e0a7b2b8aeb4f0152d4ece4e65b"
+      },
+      "Assets/Figures/fig_04.webp": {
+        "size": 45334,
+        "sha256": "2a22d6a0e116170120fdcad0ca59f4709b2681ce82f6ce51a4428203001a3f8d"
+      },
+      "Assets/Figures/geo-concept-07.svg": {
+        "size": 2473,
+        "sha256": "77b7e59c02aa2a5ced95f00406648e5250f4a72b4d2b74af06bd40e6c13aa1eb"
+      },
+      "Assets/Figures/geo-concept-08.svg": {
+        "size": 2301,
+        "sha256": "b5e3959063e37269c30a29c546a395e5edf2b67f9dc6efadd03dd247571e264e"
+      },
+      "Assets/Figures/geo-concept-09.svg": {
+        "size": 1785,
+        "sha256": "0bab178380d43762472f75d1e568d6dbe2920f5179a8e081ceadb6427d5d1403"
+      },
+      "Assets/Figures/geo-concept-10.svg": {
+        "size": 1765,
+        "sha256": "099481d2bc7678475aa5908e5cea66d412627485b017b7d2e6025fcb228a744c"
+      },
+      "Assets/Figures/geo-concept-12.svg": {
+        "size": 1655,
+        "sha256": "dc12d12b7d91417017f8c493241782907b634ecc7b0a82a08d09d736827e13e0"
+      },
+      "Assets/Figures/geo-concept-13.svg": {
+        "size": 1803,
+        "sha256": "f757c52a0f985ed3c8689bc00127c804c0fd3a90f03134df82d8bef2b831d01a"
+      },
+      "Assets/Figures/geo-concept-16.svg": {
+        "size": 1846,
+        "sha256": "6dcfc100023f551542cb353d340adc745aab6551121b408761c9a0735fabaa65"
+      },
+      "Assets/Figures/geo-concept-17.svg": {
+        "size": 1637,
+        "sha256": "ebd2ec0afabd41534a2bd55565bac6be6ce7eabae4b7a4f25aaa0fd6fcb9986a"
+      },
+      "Assets/Figures/geo-concept-18.svg": {
+        "size": 1461,
+        "sha256": "ebd29451a869b6b41a7189c20c8780fdb28b4d3a319bc326554d675e2f63dc1f"
+      },
+      "Assets/Figures/geo-concept-19.svg": {
+        "size": 1932,
+        "sha256": "c2d7ce3ddb3083cc7d1851565b235b256acd4214e908fa318d87a677c31512db"
+      },
+      "Assets/Figures/geo-concept-20.svg": {
+        "size": 1743,
+        "sha256": "b97cb226661cdae2cc7ba4e7e13fbe995af944fe10900f3da71f5b61589be0d7"
+      },
+      "Assets/Figures/geo-concept-21.svg": {
+        "size": 2526,
+        "sha256": "f0ae2b3f001dc981ba767bae17770e7612ed456c59250ff1c114ddda7ffe35b2"
+      },
+      "Assets/Figures/geo-concept-22.svg": {
+        "size": 2112,
+        "sha256": "e9e4ea25b8a63f9139c0495cb70fb91777f864190bff139b257dbbf4e336b5ee"
+      },
+      "Assets/Figures/geo-concept-23.svg": {
+        "size": 1800,
+        "sha256": "59c43cb87aa0bcaf0a7ea56d89f4c11847d1c18b30e35e59471a0ee4e638f190"
+      },
+      "Assets/Figures/geo-concept-24.svg": {
+        "size": 1921,
+        "sha256": "f75283d5c20bfc1239964772c131614d3b9970963efe32f12106535ccdf14494"
+      },
+      "Assets/Figures/geo-concept-25.svg": {
+        "size": 1866,
+        "sha256": "0c882f3cad3bbfef68fdda5bef9643f4f85218cf5cac39d7aa0cdf49d1c3a321"
+      },
+      "Assets/Figures/geo-concept-26.svg": {
+        "size": 2216,
+        "sha256": "60ce1af232824ab378ac842800059071815f7784f65e677138329c1a7912e813"
+      },
+      "Assets/Figures/geo-concept-27.svg": {
+        "size": 1795,
+        "sha256": "71406237d6804de30139c646d47810e92dabeb078e3242c84c05096a5785c9a7"
+      },
+      "Assets/Figures/geo-concept-28.svg": {
+        "size": 2271,
+        "sha256": "15029e6b88c7b329aa75dc43831ead61969b660fc809ac408fb9c1d3ad907de3"
+      },
+      "Assets/Figures/geo-concept-29.svg": {
+        "size": 1943,
+        "sha256": "41d698dcac35f5fbb26557dd1ceb7d6d1a524ff35e8e068d0bba005ea9e2c47d"
+      },
+      "Assets/Figures/geo-concept-30.svg": {
+        "size": 1794,
+        "sha256": "297d7572d28473344594f716b97b86b474182fbd824fe6a6350dd66ced6b3693"
+      },
+      "Assets/Figures/geo-concept-31.svg": {
+        "size": 2082,
+        "sha256": "56a288b90b33ce9b5264993fd696b08ec2ef1b1427759f0485b32025104d035e"
+      },
+      "Assets/Figures/geo-concept-32.svg": {
+        "size": 2114,
+        "sha256": "826a915f10f7fece43938fcf3702cfc9645a963cde344df3541229c238b5474b"
+      },
+      "Assets/Figures/geo-concept-34.svg": {
+        "size": 1922,
+        "sha256": "1ffe4a897e1b0c122acdfb792ba71605cf47efd341733897679c1ab541b00f12"
+      },
+      "Assets/Figures/geo-concept-35.svg": {
+        "size": 2232,
+        "sha256": "32d2d33df6f393fb968fac10bf78a495556f91bd77f7e0f96dc2efbfd9e723e9"
+      },
+      "Assets/Figures/geo-concept-36.svg": {
+        "size": 1856,
+        "sha256": "f868367d1bc11940cb174bcc4c5987eaa4bfc04021c3d02e602fcd4d5ce237c9"
+      },
+      "Assets/Figures/geo-concept-37.svg": {
+        "size": 2091,
+        "sha256": "74ef01e795ff1324ebfbb0c27a6ef951a1325957d16da1af6c47813ecedc235e"
+      },
+      "Assets/Figures/geo-concept-38.svg": {
+        "size": 1921,
+        "sha256": "fb8d6495df62162815662a541610cd4e64bea976bfb532ef080db275e014b8a6"
+      },
+      "Assets/Figures/geo-concept-39.svg": {
+        "size": 2188,
+        "sha256": "18ebcfe562da2df158330ba780a319695c9fffc301a6700669a08b47abffb5d3"
+      },
+      "Assets/Figures/geo-concept-40.svg": {
+        "size": 1970,
+        "sha256": "dc78af67a8e56ec0374c719d5f50b3a9b021bfb099055afa743e943db78cb63b"
+      },
+      "Assets/Figures/geo-concept-41.svg": {
+        "size": 2140,
+        "sha256": "8788de4ca6fc0f83e392771155a38060fc87ee0ea2bb31965e73f4ceb310f0b4"
+      },
+      "Assets/Figures/geo-concept-42.svg": {
+        "size": 2430,
+        "sha256": "a1a8b69dd4d7a0b9e94f0a2d742be91610c5d0680449567064ff0d12f3b7b0f6"
+      },
+      "Assets/Figures/geo-concept-43.svg": {
+        "size": 2244,
+        "sha256": "732182a5b4994cc31418b5b5d0c81e5d6d52ae72accc69b50c19739d82712b57"
+      },
+      "Assets/Figures/geo-concept-44.svg": {
+        "size": 1891,
+        "sha256": "e4b70bb416fedcc50de0806f09eb14ca7c8d7f57ce8daf885e2f162fb753408a"
+      },
+      "Assets/Figures/geo-concept-45.svg": {
+        "size": 2211,
+        "sha256": "f23080060bdf442c604ec6b6cad71950633e2d533dba27b58cf993f10ab857e6"
+      },
+      "Assets/Figures/geo-concept-46.svg": {
+        "size": 2066,
+        "sha256": "07b4ac05d754ae3243f9b0b2f39b409337b745e7f83b630e14eada86eb55f0ab"
+      },
+      "Assets/Figures/geo-concept-47.svg": {
+        "size": 2807,
+        "sha256": "623831342e217c31a727077643ec962238daa95efe3187918c6ebc9ea7b0e3e2"
+      },
+      "Assets/Figures/geo-concept-48.svg": {
+        "size": 1831,
+        "sha256": "b59a087aec3bca24c9ca6584530ce31cdde1977921e885d42dbf92ac8bf2a49f"
+      },
+      "Assets/Figures/geo-concept-49.svg": {
+        "size": 1858,
+        "sha256": "e72d6680521642e654c832228f3d70b10f0f9aacf09eb33bcd768ec48a81fac9"
+      },
+      "Assets/Figures/geo-concept-51.svg": {
+        "size": 1629,
+        "sha256": "c2b381438472a057564962ad9debef3906e5a9eb45ebc0198fe58a562ac200ae"
+      },
+      "Assets/Figures/geo-concept-52.svg": {
+        "size": 2453,
+        "sha256": "91a1bc03355fd4eb1ef102313ba451fd65461a30d54865eb351b69050254c883"
+      },
+      "Assets/Figures/geo-concept-53.svg": {
+        "size": 1974,
+        "sha256": "738be0e6563ee35af6ae6cfcc1c49db6a64582b7a8f499d81c69b96eb7dbe962"
+      },
+      "Assets/Figures/geo-concept-54.svg": {
+        "size": 1938,
+        "sha256": "40d0a9abdb1722d6d417a6cf3e2f4c6ca0f5dbdfed847ae6055e8ce319974f34"
+      },
+      "Assets/Figures/geo-concept-55.svg": {
+        "size": 2234,
+        "sha256": "433065e3d2d6cc72cfd279a08a42988bb7a0f36ac18e8904eafa476f07f7232a"
+      },
+      "Assets/Figures/geo-concept-56.svg": {
+        "size": 2107,
+        "sha256": "0f6170a2ce2311ba46e804517543df33d06fe9f5b44a967667159f66aac49ad3"
+      },
+      "Assets/Figures/geo-concept-57.svg": {
+        "size": 1806,
+        "sha256": "3e9ea1093f5d12967837119e20ac5c48ddad5201706d23cead38f6b7482bb7da"
+      },
+      "Assets/Figures/geo-concept-58.svg": {
+        "size": 1735,
+        "sha256": "ee03e98c7d7b713a2a79fce2bc4da72eafb632086b4164459010e5b625f8fa00"
+      },
+      "Assets/Figures/geo-concept-59.svg": {
+        "size": 2038,
+        "sha256": "abb9ffc085791709f9921fc25b9a17fd6192391ff587fe73cb5af78600e10421"
+      },
+      "Assets/Figures/geo-concept-60.svg": {
+        "size": 1992,
+        "sha256": "f1d214fe46c43bddd87f651d54a0dfc12f678f8f355ebae69a4179c223be1429"
+      },
+      "Assets/Figures/geo-concept-61.svg": {
+        "size": 1663,
+        "sha256": "b37a94ace597f962e36d52e18f3f18fff33d203feb0f175952ef1ccc4bdf418f"
+      },
+      "Assets/Figures/geo-concept-62.svg": {
+        "size": 1871,
+        "sha256": "45eaf3dd9a2f1ddb23450de93dcb2339bdffaf7947735bc4d5a4ff7a7bcce22f"
+      },
+      "Assets/Figures/geo-concept-63.svg": {
+        "size": 1911,
+        "sha256": "d7c4b0dccf1e65cc2849363f486f472d83094e4c76ee49fbb93c032fe56496a9"
+      },
+      "Assets/Figures/geo-concept-64.svg": {
+        "size": 2193,
+        "sha256": "abfa59a378e6e80605b4b2b8ee92356fcacc97e44d3921291504d12f0fccc51f"
+      },
+      "Assets/Figures/hemispheres.svg": {
+        "size": 1298,
+        "sha256": "5fa27a0cb2c31ddf7c798930dfeeb9a0f3abc5cae0108fc8314b301feea7a396"
+      },
+      "Assets/Figures/latitude.svg": {
+        "size": 1187,
+        "sha256": "ba4858e19f1f6f862b8502fa70021aea1da2b52e7143fc65c6b45b7b1a0951da"
+      },
+      "Assets/Figures/longitude.svg": {
+        "size": 1323,
+        "sha256": "19075af3f179a036a852578ff82402c7e4717c5ba0aff1358502747720002a40"
+      },
+      "Assets/Figures/map-key.svg": {
+        "size": 1395,
+        "sha256": "f2e0b99ca9939ed2ef9b717f704d7af3e62d3cdf83d0fe4ff4a3e26b01772f92"
+      },
+      "Assets/Figures/maritime-spice-routes.svg": {
+        "size": 1785,
+        "sha256": "28bb74c989eee6d331d3479c592a834d41f7360995fba69fe7511efc476127ce"
+      },
+      "Assets/Figures/natural-harbour.svg": {
+        "size": 1280,
+        "sha256": "9af45a577a505abe586fd9318b78d6dbc17b7e0ada6f1af341b4f58e809c3fa6"
+      },
+      "Assets/Figures/peninsula-isthmus.svg": {
+        "size": 1061,
+        "sha256": "a5c88695d9dc75295a5a046ba02f00d27796216c90cba7ba7e93aedcbe04bb63"
+      },
+      "Assets/Figures/scale-bar.svg": {
+        "size": 1679,
+        "sha256": "58b8b2ad518a757bbe524f51be88c6eaea1aaf9d7978e718457964011dbcf8ec"
+      },
+      "Assets/Figures/strait.svg": {
+        "size": 1110,
+        "sha256": "76f912f4ab7ee82d3f5048f10f51f3250f9c545dec6cce017fc009ac9dabfc0d"
+      },
+      "Assets/Figures/world_map.webp": {
+        "size": 100544,
+        "sha256": "a157b8efe6d78aa78b27d3a45515c3a3d80b58cc4779cc4ce13bc51995faa5d6"
+      },
+      "Assets/Previews/atlas-quest.png": {
+        "size": 265389,
+        "sha256": "b11bbc900b79f66df6dbcddeb11b4c79c883e83802c4f809aa4c9662fd3eb568"
+      },
+      "Assets/Previews/cwn-world-desk.png": {
+        "size": 191963,
+        "sha256": "a72b6c7e258cac939be4470f072402f86d015fc1d7e23280a9a8c3297da34036"
+      },
+      "Assets/Previews/passport-sort.png": {
+        "size": 126724,
+        "sha256": "406d39b552f953c9c594f9167e7c72a9433353dc958da9a23d6a8b946f8d52b1"
+      },
+      "Assets/Previews/trade-wind-runner.png": {
+        "size": 117572,
+        "sha256": "79bd9bd308ecba9fc8a732a36efec04cc217d617700dd58bfcfda364f88f5919"
+      },
+      "Exclusive/Assets/atlas-quest-world.webp": {
+        "size": 245982,
+        "sha256": "73dba29b69eb474005a6f56ec38ba83fd32271125485fbbf3464009ddd37b046"
+      },
+      "Exclusive/Assets/fig_01.webp": {
+        "size": 31458,
+        "sha256": "c1a75c04fb9241edfc08e1c3de070e20c84cbe2ea66440ed907074441bbaeed3"
+      },
+      "Exclusive/Assets/fig_02.webp": {
+        "size": 26800,
+        "sha256": "71cc76610dc5797e933ce3df2001b7794b8cbe7dcfced2e27515bffa52941324"
+      },
+      "Exclusive/Assets/fig_03.webp": {
+        "size": 42518,
+        "sha256": "6bbfe7b7bbd724d1be759fa9849217a71fb68e0a7b2b8aeb4f0152d4ece4e65b"
+      },
+      "Exclusive/Assets/fig_04.webp": {
+        "size": 45334,
+        "sha256": "2a22d6a0e116170120fdcad0ca59f4709b2681ce82f6ce51a4428203001a3f8d"
+      },
+      "Exclusive/Assets/world_map.webp": {
+        "size": 100544,
+        "sha256": "a157b8efe6d78aa78b27d3a45515c3a3d80b58cc4779cc4ce13bc51995faa5d6"
+      },
+      "Exclusive/atlas-quest.html": {
+        "size": 43728,
+        "sha256": "46d5554b3150897453cda24668b7ce35866a12fea8dd0140c1e274d82aeedd2f"
+      },
+      "Exclusive/cwn-world-desk.html": {
+        "size": 22989,
+        "sha256": "ba3b5fc9e34fdf306f4950e940d916a4cb80008a77d16ad961938ad551f45e55"
+      },
+      "Exclusive/passport-sort.html": {
+        "size": 32782,
+        "sha256": "03516fd54b523986c06d5c0c489aa52820972e63de7b48d8b0b7b18605986987"
+      },
+      "Exclusive/trade-wind-runner.html": {
+        "size": 41193,
+        "sha256": "392d5255a5e1ee54dbfa81baab75e9a2b7aee4985864f852b9c15508c7891e71"
+      },
+      "Expedition.html": {
+        "size": 221209,
+        "sha256": "2e175225fd26ed9c3972473c2c89db731d3d6a7c87886a1263d3e121233da037"
+      },
+      "ExpeditionConfig.js": {
+        "size": 611,
+        "sha256": "01b1d3d540927a75e494632c2381af939deb60c363d0078d45a4b711a710da49"
+      },
+      "Hardmode.html": {
+        "size": 231754,
+        "sha256": "f0d1331f44c55058db4ef55729b079abc0e1957848a6c3f4c7a24b800a052e88"
+      },
+      "Knowledge-base.js": {
+        "size": 126833,
+        "sha256": "cd0f32b7fe508b7ba59dc6e6b9f49163ea3b4cf668dee7eabaaab296246b5c93"
+      },
+      "Knowledge-hardmode.js": {
+        "size": 136737,
+        "sha256": "ef21b8b16122d922fcee252c7b3f71bb6731d6ffaabf733562152548a8fc0b39"
+      },
+      "README.md": {
+        "size": 778,
+        "sha256": "2f4a71265fa634dea53696b222d79c95e8406f275345845f7d523b5c2288e090"
+      },
+      "SOURCES_AND_LICENSES.txt": {
+        "size": 4359,
+        "sha256": "de7cfa5ae62bfabe9cb6b2e770afb09ec176db62207833d744992f1ab0572265"
+      },
+      "Package.json": {
+        "size": 14258,
+        "sha256": "d1eb076e9ea1a94e52205d765144a0ffdda193de5559e9a360dbc47dfde00797"
+      }
+    }
   }
 };
 
@@ -606,9 +999,9 @@ const APPROVED_OFFICIAL_ZIPS = Object.freeze({
     "size": 1760370
   },
   "DINO101": {
-    "manifest": "3d2842a5b06324b87d486d12b198102f762674ea07a56bbb3448678854d6a097",
-    "sha256": "d7c6635437b542703ae409fd573a549be6ad351c63cf1809ceef639ea5324ff2",
-    "size": 3468086
+    "manifest": "ab0b1df88fdddd5cc76b5f2a1e82ba6f74df6c55bbc15fa79d4352e45feeaff0",
+    "sha256": "a125c13b927cc195cb2a537f63535344cd5b48c1a849105a3d48d81207d11743",
+    "size": 3486945
   },
   "ECOL101": {
     "manifest": "8001fcef0702abc82d4a53f899b03925e37f32fec1191e012815905ca9441b17",
@@ -621,9 +1014,9 @@ const APPROVED_OFFICIAL_ZIPS = Object.freeze({
     "size": 960830
   },
   "GEO101": {
-    "manifest": "c165eba1d943ae406fbc77ccbfbceb45dd5dd9ff2948ba9a98e359a5ad8a99c0",
-    "sha256": "6966363793d2b0d744819d09f3ee90bcaef45af88d6a58a91279e8fe4366e24b",
-    "size": 1518468
+    "manifest": "d1eb076e9ea1a94e52205d765144a0ffdda193de5559e9a360dbc47dfde00797",
+    "sha256": "c12f3fab687ad74a871e664ed1ab78dba15c20bf7128e305fbf29f16e7435d5e",
+    "size": 1768054
   },
   "HYDR311": {
     "manifest": "c5921c0f80274fe7f8dcef842ab2f83b200df7488a18f31da256c345658d4599",
