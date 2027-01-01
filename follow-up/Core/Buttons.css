@@ -1,0 +1,541 @@
+/* ==========================================================================
+   Atlas Cosmosis - Reusable Button System: AC-B14A ("Split Orbit")
+   Owner-selected direction for standalone prototyping & app integration.
+   - Pure low-overhead CSS (zero backdrop-filter, zero external dependencies)
+   - Generous >= 44px touch targets (40px minimum on compact header controls)
+   - Communicates state through shape, border, icon, and weight - never colour alone
+   ========================================================================== */
+
+/* Resolve tokens on each control so expedition and downloaded themes can override them. */
+.ac-btn,.atlasConfirm{
+  --ac-btn-bg: var(--surface-raised, var(--ac-raised, #1c2d45));
+  --ac-btn-panel: var(--panel, var(--ac-panel, #142137));
+  --ac-btn-ink: var(--ink, var(--ac-text, #edf6fc));
+  --ac-btn-muted: var(--muted, var(--ac-muted, #b7cadb));
+  --ac-btn-line: var(--line, var(--ac-line, #435b73));
+  --ac-btn-accent: var(--a, var(--accent, var(--ac-accent, #99e2df)));
+  --ac-btn-accent-ink: var(--button-ink, #081822);
+  --ac-btn-accent-lip: color-mix(in srgb, var(--ac-btn-accent) 65%, black);
+  --ac-btn-accent-soft: color-mix(in srgb, var(--ac-btn-accent) 16%, transparent);
+  --ac-btn-expedition: var(--expedition-accent, var(--edition-accent, var(--ac-btn-accent)));
+  --ac-btn-expedition-ink: var(--expedition-accent-ink, #081822);
+  --ac-btn-focus: var(--ac-focus, #ffe08a);
+  --ac-btn-nebula: color-mix(in srgb, var(--ac-btn-focus) 12%, transparent);
+  --ac-btn-danger: #ff8997;
+  --ac-btn-danger-bg: rgba(255,107,122,.14);
+  --ac-btn-danger-solid: #b4232c;
+  --ac-btn-danger-solid-ink: #fff;
+  --ac-btn-danger-lip: #75131a;
+}
+
+/* Solar Parchment / light theme overrides */
+html[data-atlas-scheme="light"] .ac-btn,html[data-sky="chart"] .ac-btn,[data-ac-theme="light"] .ac-btn{
+  --ac-btn-accent-ink: var(--button-ink, #ffffff);
+  --ac-btn-accent-lip: #7c3502;
+  --ac-btn-danger: #b4232c;
+  --ac-btn-danger-bg: rgba(180, 35, 44, 0.10);
+  --ac-btn-danger-solid: #b4232c;
+  --ac-btn-danger-solid-ink: #ffffff;
+  --ac-btn-danger-lip: #75131a;
+  --ac-btn-nebula: rgba(181, 79, 6, 0.12);
+}
+
+/* Event Horizon OLED black overrides */
+html[data-sky="black"] .ac-btn,[data-ac-theme="oled"]{
+  --ac-btn-danger: #ff7a88;
+  --ac-btn-danger-bg: rgba(255, 107, 122, 0.18);
+  --ac-btn-danger-solid: #b4232c;
+  --ac-btn-danger-solid-ink: #ffffff;
+  --ac-btn-danger-lip: #8a1625;
+}
+
+/* High contrast overrides */
+html[data-atlas-contrast="high"] .ac-btn,[data-ac-theme="hc"]{
+  --ac-btn-bg: #000000;
+  --ac-btn-panel: #000000;
+  --ac-btn-ink: #ffffff;
+  --ac-btn-line: #ffffff;
+  --ac-btn-accent: #00ffff;
+  --ac-btn-accent-ink: #000000;
+  --ac-btn-accent-lip: #00a3a3;
+  --ac-btn-accent-soft: #003b3b;
+  --ac-btn-focus: #ffff00;
+  --ac-btn-danger: #ff6666;
+  --ac-btn-danger-bg: #330000;
+  --ac-btn-danger-solid: #ff4444;
+  --ac-btn-danger-solid-ink: #000000;
+  --ac-btn-danger-lip: #990000;
+  --ac-btn-nebula: transparent;
+}
+
+/* ==========================================================================
+   Core Button Primitive (.ac-btn) - Default / Secondary ("Split Orbit")
+   ========================================================================== */
+.ac-btn{
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 8px 22px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.94rem;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--ac-btn-ink);
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  max-width: 100%;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid color-mix(in srgb, var(--ac-btn-accent) 36%, var(--ac-btn-line));
+  background:
+    radial-gradient(ellipse 70% 100% at 50% 50%, var(--ac-btn-nebula), transparent 78%),
+    var(--ac-btn-bg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  transition:
+    transform 0.14s ease,
+    background-color 0.14s ease,
+    border-color 0.14s ease,
+    box-shadow 0.14s ease;
+}
+
+/* End-node dots removed per design direction; Split Orbit crescents and styling preserved. */
+.ac-btn::before,.ac-btn::after{
+  content: none;
+  display: none;
+}
+
+.ac-btn svg{
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* Hover & Active states */
+.ac-btn:hover:not(:disabled),.ac-btn.is-hover{
+  background-color: color-mix(in srgb, var(--ac-btn-accent) 12%, var(--ac-btn-bg));
+  border-color: color-mix(in srgb, var(--ac-btn-accent) 85%, transparent);
+  box-shadow:
+    -3px 0 0 -1px color-mix(in srgb, var(--ac-btn-accent) 75%, transparent),
+     3px 0 0 -1px color-mix(in srgb, var(--ac-btn-accent) 75%, transparent);
+  transform: translateY(-1px);
+}
+
+.ac-btn:active:not(:disabled),.ac-btn.is-pressed{
+  transform: translateY(1px);
+}
+
+/* Keyboard focus - high-contrast outer ring */
+.ac-btn:focus-visible,.ac-btn.is-focus{
+  outline: 3px solid var(--ac-btn-focus);
+  outline-offset: 4px;
+}
+
+/* Disabled state - dashed boundary + reduced opacity */
+.ac-btn:disabled,.ac-btn.is-disabled{
+  opacity: 0.48;
+  cursor: not-allowed;
+  pointer-events: none;
+  border-style: dashed;
+  box-shadow: none;
+}
+
+/* Working / in-progress state */
+.ac-btn[aria-busy="true"],.ac-btn.is-working{
+  cursor: progress;
+}
+.ac-btn__spinner{
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  display: inline-block;
+  animation: acBtnSpin 0.85s linear infinite;
+}
+@keyframes acBtnSpin { to { transform: rotate(360deg); } }
+
+/* ==========================================================================
+   Action Hierarchy Modifiers
+   ========================================================================== */
+
+/* Primary CTA (Apply,Download,Get themes,Continue expedition) */
+.ac-btn--primary{
+  background: var(--ac-btn-accent);
+  color: var(--ac-btn-accent-ink);
+  border: 1.5px solid var(--ac-btn-accent);
+  font-weight: 750;
+  box-shadow:
+    -2.5px 0 0 -1px color-mix(in srgb, var(--ac-btn-accent) 60%, black),
+     2.5px 0 0 -1px color-mix(in srgb, var(--ac-btn-accent) 60%, black);
+}
+.ac-btn--primary::before,.ac-btn--primary::after{
+  background: var(--ac-btn-accent);
+  border-color: var(--ac-btn-panel);
+}
+.ac-btn--primary:hover:not(:disabled){
+  background: var(--ac-btn-accent);
+  filter: brightness(1.06);
+}
+
+/* Expedition subject-coloured hero CTA (Begin expedition / Begin tutorial) */
+.ac-btn--expedition{
+  background: var(--ac-btn-expedition);
+  color: var(--ac-btn-expedition-ink);
+  border-color: var(--ac-btn-expedition);
+  font-weight: 750;
+  box-shadow:
+    -4px 0 0 -1px var(--ac-btn-expedition),
+     4px 0 0 -1px var(--ac-btn-expedition);
+}
+.ac-btn--expedition::before,.ac-btn--expedition::after{
+  background: var(--ac-btn-expedition);
+  border-color: var(--ac-btn-panel);
+}
+
+/* Selected / Applied / Active category */
+.ac-btn--selected,.ac-btn[aria-pressed="true"]{
+  background: var(--ac-btn-accent-soft);
+  border: 1.5px solid var(--ac-btn-accent);
+  box-shadow:
+    -3px 0 0 -1px color-mix(in srgb, var(--ac-btn-accent) 80%, transparent),
+     3px 0 0 -1px color-mix(in srgb, var(--ac-btn-accent) 80%, transparent);
+}
+
+/* Quiet / Low-emphasis link-style action (About) */
+.ac-btn--quiet{
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid var(--ac-btn-accent);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 8px 8px;
+  color: var(--ac-btn-accent);
+}
+.ac-btn--quiet::before,.ac-btn--quiet::after{
+  display: none;
+}
+.ac-btn--quiet:hover:not(:disabled){
+  background: var(--ac-btn-accent-soft);
+  box-shadow: none;
+  transform: none;
+}
+
+/* Destructive Tier 1 - Reversible / Scoped (Delete ANAT101,Restore defaults,Reset progression) */
+.ac-btn--danger{
+  background: var(--ac-btn-danger-bg);
+  color: var(--ac-btn-danger);
+  border-top: 1px solid color-mix(in srgb, var(--ac-btn-danger) 35%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ac-btn-danger) 35%, transparent);
+  border-left: 2px solid color-mix(in srgb, var(--ac-btn-danger) 80%, transparent);
+  border-right: 2px solid color-mix(in srgb, var(--ac-btn-danger) 80%, transparent);
+  box-shadow:
+    -2px 0 0 -0.5px color-mix(in srgb, var(--ac-btn-danger) 45%, transparent),
+     2px 0 0 -0.5px color-mix(in srgb, var(--ac-btn-danger) 45%, transparent);
+}
+.ac-btn--danger::before,.ac-btn--danger::after{
+  border-color: var(--ac-btn-danger);
+}
+
+/* Destructive Tier 2 - Irreversible / Confirmation (Factory reset,Erase everything) */
+.ac-btn--danger-solid{
+  background: var(--ac-btn-danger-solid);
+  color: var(--ac-btn-danger-solid-ink);
+  border-color: var(--ac-btn-danger-solid);
+  font-weight: 750;
+  box-shadow:
+    -4px 0 0 -1px var(--ac-btn-danger-lip),
+     4px 0 0 -1px var(--ac-btn-danger-lip);
+}
+.ac-btn--danger-solid::before,.ac-btn--danger-solid::after{
+  background: var(--ac-btn-danger-solid);
+  border-color: var(--ac-btn-panel);
+}
+
+/* ==========================================================================
+   Density & Icon Modifiers
+   ========================================================================== */
+.ac-btn--compact{
+  min-height: 44px;
+  padding: 6px 15px;
+  font-size: 0.86rem;
+}
+
+.ac-btn--icon{
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+.ac-btn--icon::before,.ac-btn--icon::after{
+  width: 5px;
+  height: 5px;
+}
+
+/* High contrast border reinforcement */
+html[data-atlas-contrast="high"] .ac-btn,[data-ac-theme="hc"] .ac-btn{
+  border-top: 2px solid var(--ac-btn-line);
+  border-bottom: 2px solid var(--ac-btn-line);
+}
+
+/* Reduced motion & no-motion parity */
+@media (prefers-reduced-motion: reduce){
+  html:not([data-motion-mode="full"]):not([data-atlas-reduced="no"]) .ac-btn,html:not([data-motion-mode="full"]):not([data-atlas-reduced="no"]) .ac-btn__spinner{
+    transition: none;
+    animation: none;
+  }
+}
+html:is([data-motion-mode="off"],[data-motion-mode="reduced"],[data-atlas-reduced="yes"],[data-readerPanel-calm="yes"]) :is(.ac-btn,.ac-btn__spinner),body.no-motion :is(.ac-btn,.ac-btn__spinner){
+  transition: none;
+  animation: none;
+  transform: none;
+}
+
+/* Keep the silhouette restrained in dense panels and toolbars. */
+.ac-btn--compact::before,.ac-btn--compact::after,.ac-btn--icon::before,.ac-btn--icon::after{ width: 4px; height: 4px; border-width: 1px; }
+.ac-btn--compact{ padding-inline: 15px; }
+.ac-btn--icon{ flex: 0 0 44px; }
+.ac-btn--quiet::before,.ac-btn--quiet::after{ display: none; }
+.ac-btn--expedition:hover:not(:disabled){
+  background: var(--ac-btn-expedition);
+  border-color: var(--ac-btn-expedition);
+}
+.ac-btn--danger:hover:not(:disabled){
+  background: var(--ac-btn-danger-bg);
+  border-color: var(--ac-btn-danger);
+}
+.ac-btn--danger-solid:hover:not(:disabled){
+  background: var(--ac-btn-danger-solid);
+  border-color: var(--ac-btn-danger-solid);
+}
+/* C10: Duplicate spinner/keyframes removed; unified under @keyframes acBtnSpin above. */
+
+/* Apply after legacy sheets,with explicit scope to the new shared controls. */
+html body button.ac-btn{
+  min-height: 44px;
+  border-radius: 999px;
+  padding: 8px 20px;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  box-sizing: border-box;
+  background: var(--ac-btn-bg);
+  color: var(--ac-btn-ink);
+  border-top: 1px solid color-mix(in srgb, var(--ac-btn-line) 75%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ac-btn-line) 75%, transparent);
+  border-left: 1.5px solid color-mix(in srgb, var(--ac-btn-accent) 55%, var(--ac-btn-line));
+  border-right: 1.5px solid color-mix(in srgb, var(--ac-btn-accent) 55%, var(--ac-btn-line));
+  box-shadow: -1.5px 0 0 -0.5px color-mix(in srgb, var(--ac-btn-accent) 26%, transparent), 1.5px 0 0 -0.5px color-mix(in srgb, var(--ac-btn-accent) 26%, transparent);
+}
+html body button.ac-btn--compact{ padding: 6px 15px; font-size: .9em; }
+html body button.ac-btn--icon{ padding: 0; width: 44px; height: 44px; }
+html body button.ac-btn.ac-btn--quiet{ border-radius: 0; padding: 8px; }
+html body button.ac-btn:is(.ac-btn--primary,.ac-btn--expedition,.ac-btn--danger-solid){ font-weight: 750; }
+html body button.ac-btn:focus-visible{ outline: 3px solid var(--ac-btn-focus); outline-offset: 4px; }
+.ac-btn-row,.settingsActions,.actionsPanel,.resetActions,.settingsActions,.actionsPanel,.resetActions{ flex-wrap: wrap; }
+#supplyButton img{ width: 26px; height: 26px; object-fit: contain; }
+.arcadeMarquee{ position: relative; }
+.atlasConfirm{
+  background: var(--ac-btn-panel); color: var(--ac-btn-ink);
+  border: 1px solid var(--ac-btn-line); border-radius: 18px;
+  width: min(90vw, 480px); padding: 24px;
+}
+.atlasConfirm::backdrop{ background: #050916a8; }
+.atlasConfirm p{ white-space: pre-line; overflow-wrap: anywhere; }
+.atlasConfirm .ac-btn-row{ display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+/* Floating artwork stays inside stable navigation targets. */
+@keyframes atlasNavFloat{ 0%,100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -3.5px, 0); } }
+@keyframes atlasBoopBlink { 0%,100% { scale: 1 1; } 42%,57% { scale: 1 .94; } }
+.home-orbit > img,.home-orbit button img.navArtE{ aspect-ratio: 1 / 1; }
+html:not([data-atlas-reduced="yes"]):not([data-readerPanel-calm="yes"]):not([data-motion-mode="off"]):not([data-motion-mode="reduced"]) body:not(.no-motion):not(.playingUi):not(.calm) .home-orbit button img.navArtE,html:not([data-atlas-reduced="yes"]):not([data-readerPanel-calm="yes"]):not([data-motion-mode="off"]):not([data-motion-mode="reduced"]) body:not(.no-motion):not(.playingUi):not(.calm) .home-orbit > img,html:not([data-atlas-reduced="yes"]):not([data-readerPanel-calm="yes"]):not([data-motion-mode="off"]):not([data-motion-mode="reduced"]) body:not(.no-motion):not(.playingUi):not(.calm) .navigatorUi .orbitsUi button img{
+  animation: atlasNavFloat 6.2s ease-in-out infinite;
+  will-change: transform;
+}
+.home-orbit > img,.navigatorUi .orbitsUi button[data-cat-ui] img{ animation-duration: 6.9s; animation-delay: -2.1s; }
+.home-orbit button:nth-of-type(1) img.navArtE,.navigatorUi .orbitsUi button:nth-of-type(2) img{ animation-duration: 5.5s; animation-delay: -0.8s; }
+.home-orbit button:nth-of-type(2) img.navArtE,.navigatorUi .orbitsUi button:nth-of-type(3) img{ animation-duration: 6.7s; animation-delay: -2.4s; }
+.home-orbit button:nth-of-type(3) img.navArtE,.navigatorUi .orbitsUi button:nth-of-type(4) img{ animation-duration: 5.9s; animation-delay: -4.1s; }
+.home-orbit button:nth-of-type(4) img.navArtE,.navigatorUi .orbitsUi button:nth-of-type(5) img{ animation-duration: 7.1s; animation-delay: -1.6s; }
+.home-orbit button:nth-of-type(5) img.navArtE,.navigatorUi .orbitsUi button:nth-of-type(6) img{ animation-duration: 6.3s; animation-delay: -3.3s; }
+.home-orbit button:nth-of-type(6) img.navArtE,.navigatorUi .orbitsUi button:nth-of-type(7) img{ animation-duration: 7.3s; animation-delay: -5.0s; }
+.home-orbit > img[data-boop-ready]{ cursor: pointer; }
+.home-orbit > img.cosmosBoop{ animation: atlasBoopBlink .36s ease-in-out; }
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion-mode="full"]):not([data-atlas-reduced="no"]) .home-orbit button img.navArtE,html:not([data-motion-mode="full"]):not([data-atlas-reduced="no"]) .home-orbit > img,html:not([data-motion-mode="full"]):not([data-atlas-reduced="no"]) .navigatorUi .orbitsUi button img{ animation: none; }
+}
+.popUi .row{ display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+.popUi .row > button.popCancelFull{ flex: 1 0 100%; width: 100%; justify-content: center; }
+/* C10: Merged surface rules into single html body button.ac-btn declaration above. */
+html body button.ac-btn.ac-btn--primary{
+  background: var(--ac-btn-accent);
+  color: var(--ac-btn-accent-ink);
+  border: 1.5px solid var(--ac-btn-accent);
+  box-shadow: -2.5px 0 0 -1px color-mix(in srgb, var(--ac-btn-accent) 60%, black), 2.5px 0 0 -1px color-mix(in srgb, var(--ac-btn-accent) 60%, black);
+}
+html body button.ac-btn.ac-btn--expedition{
+  background: var(--ac-btn-expedition);
+  color: var(--ac-btn-expedition-ink);
+  border: 1.5px solid var(--ac-btn-expedition);
+  box-shadow: -2.5px 0 0 -1px color-mix(in srgb, var(--ac-btn-expedition) 60%, black), 2.5px 0 0 -1px color-mix(in srgb, var(--ac-btn-expedition) 60%, black);
+}
+html body button.ac-btn.ac-btn--danger{
+  background: var(--ac-btn-danger-bg);
+  color: var(--ac-btn-danger);
+  border-top: 1px solid color-mix(in srgb, var(--ac-btn-danger) 35%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--ac-btn-danger) 35%, transparent);
+  border-left: 2px solid color-mix(in srgb, var(--ac-btn-danger) 80%, transparent);
+  border-right: 2px solid color-mix(in srgb, var(--ac-btn-danger) 80%, transparent);
+  box-shadow: -2px 0 0 -0.5px color-mix(in srgb, var(--ac-btn-danger) 45%, transparent), 2px 0 0 -0.5px color-mix(in srgb, var(--ac-btn-danger) 45%, transparent);
+}
+html body button.ac-btn.ac-btn--danger:hover:not(:disabled){
+  border-color: var(--ac-btn-danger);
+  box-shadow: -3px 0 0 -1px color-mix(in srgb, var(--ac-btn-danger) 75%, transparent), 3px 0 0 -1px color-mix(in srgb, var(--ac-btn-danger) 75%, transparent);
+}
+html body button.ac-btn.ac-btn--danger-solid{
+  background: var(--ac-btn-danger-solid);
+  color: var(--ac-btn-danger-solid-ink);
+  border: 1.5px solid var(--ac-btn-danger-solid);
+  box-shadow: -2.5px 0 0 -1px var(--ac-btn-danger-lip), 2.5px 0 0 -1px var(--ac-btn-danger-lip);
+}
+html body button.ac-btn.ac-btn--quiet{ background: transparent; color: var(--ac-btn-accent); border: 0; border-bottom: 1px solid currentColor; box-shadow: none; }
+html body button.ac-btn:hover:not(:disabled):not(.ac-btn--danger):not(.ac-btn--danger-solid):not(.ac-btn--quiet){
+  border-color: color-mix(in srgb, var(--ac-btn-accent) 85%, transparent);
+  box-shadow: -3px 0 0 -1px color-mix(in srgb, var(--ac-btn-accent) 75%, transparent), 3px 0 0 -1px color-mix(in srgb, var(--ac-btn-accent) 75%, transparent);
+}
+html body button.ac-btn:hover:not(:disabled){ filter: brightness(1.05); }
+html body button.ac-btn:disabled{ opacity: .48; cursor: not-allowed; box-shadow: none; }
+
+html body button.ac-btn[aria-pressed="true"],html body button.ac-btn--selected{
+  background: var(--ac-btn-accent-soft);
+  border: 1.5px solid var(--ac-btn-accent);
+  box-shadow: -3px 0 0 -1px color-mix(in srgb, var(--ac-btn-accent) 80%, transparent), 3px 0 0 -1px color-mix(in srgb, var(--ac-btn-accent) 80%, transparent);
+}
+.homeGuidance{ display: block; color: var(--muted, var(--ac-muted)); text-align: center; }
+.homeFoot .homeGuidance{ margin-bottom: 6px; }
+/* navArtWrap sizing is defined in shared theme styles for consistent responsive icon sizing. */
+/* Older light and Flight School palettes use important button colours. */
+html[data-atlas-scheme][data-atlas-theme] body button.ac-btn{
+  background: var(--ac-btn-bg);
+  color: var(--ac-btn-ink);
+}
+html[data-atlas-scheme][data-atlas-theme] body button.ac-btn.ac-btn--primary{
+  background: var(--ac-btn-accent);
+  color: var(--ac-btn-accent-ink);
+}
+html[data-atlas-scheme][data-atlas-theme] body button.ac-btn.ac-btn--expedition{
+  background: var(--ac-btn-expedition);
+  color: var(--ac-btn-expedition-ink);
+}
+html[data-atlas-scheme][data-atlas-theme] body button.ac-btn.ac-btn--quiet{
+  background: transparent;
+  color: var(--ac-btn-accent);
+}
+html[data-atlas-scheme][data-atlas-theme] body button.ac-btn.ac-btn--danger{
+  background: var(--ac-btn-danger-bg);
+  color: var(--ac-btn-danger);
+}
+html[data-atlas-scheme][data-atlas-theme] body button.ac-btn.ac-btn--danger-solid{
+  background: var(--ac-btn-danger-solid);
+  color: var(--ac-btn-danger-solid-ink);
+}
+html[data-atlas-scheme][data-atlas-theme] body button.ac-btn[aria-pressed="true"]{
+  background: var(--ac-btn-accent-soft);
+}
+html[data-atlas-contrast="high"] .ac-btn{
+  --ac-btn-accent-ink: #000;
+  --ac-btn-expedition-ink: #000;
+  --ac-btn-expedition: #ffff00;
+}
+.themeActions .ac-btn::before,.themeActions .ac-btn::after,.prefsPanel .ac-btn::before,.prefsPanel .ac-btn::after{
+  width: 4px;
+  height: 4px;
+  border-width: 1px;
+}
+.cosmosBlink{ position: absolute; pointer-events: none; z-index: 2; animation: atlasEyeBlink .36s ease-in-out both; }
+.cosmosBlink svg{ width: 100%; height: 100%; }
+@keyframes atlasEyeBlink { 0%,100% { opacity: 0; } 30%,65% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html:not([data-motion-mode="full"]):not([data-atlas-reduced="no"]) .cosmosBlink{ display: none; } }
+
+html[data-atlas-reduced="yes"] .home-orbit > img,html[data-atlas-reduced="yes"] .home-orbit button[data-go] i,html[data-atlas-reduced="yes"] .home-orbit button img.navArtE,html[data-atlas-reduced="yes"] .navigatorUi .orbitsUi button img,html[data-readerPanel-calm="yes"] .home-orbit > img,html[data-readerPanel-calm="yes"] .home-orbit button[data-go] i,html[data-readerPanel-calm="yes"] .home-orbit button img.navArtE,body.no-motion .home-orbit > img,body.no-motion .home-orbit button[data-go] i,body.no-motion .home-orbit button img.navArtE{
+  animation: none;
+  transition: none;
+}
+
+/* C9.1: Independent High Contrast on Light scheme */
+html[data-atlas-scheme="light"][data-atlas-contrast="high"] .ac-btn{
+  --ac-btn-bg: #ffffff;
+  --ac-btn-panel: #ffffff;
+  --ac-btn-ink: #000000;
+  --ac-btn-line: #000000;
+  --ac-btn-accent: #004d52;
+  --ac-btn-accent-ink: #ffffff;
+  --ac-btn-accent-lip: #002e32;
+  --ac-btn-accent-soft: #dff5f6;
+  --ac-btn-focus: #853900;
+  --ac-btn-danger: #8b0000;
+  --ac-btn-danger-bg: #ffecec;
+  --ac-btn-danger-solid: #8b0000;
+  --ac-btn-danger-solid-ink: #ffffff;
+  --ac-btn-danger-lip: #550000;
+  --ac-btn-expedition: #004d52;
+  --ac-btn-expedition-ink: #ffffff;
+  --ac-btn-nebula: transparent;
+}
+
+/* C9.1: Prevent background warp streaks from drawing above open modals or dialogs */
+body:is(:has(#modal:not([hidden])),:has(dialog[open])) :is(.warp,.warpUi){
+  display: none;
+  pointer-events: none;
+}
+
+/* C9.1: Theme action buttons size by available card space and wrap cleanly */
+.themeActions{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 4px;
+}
+.themeActions .ac-btn{
+  flex: 1 1 auto;
+  min-width: max-content;
+  min-height: 40px;
+  padding: 6px 14px;
+}
+
+/* C9.1: Export backup first text-action wrapping and light-mode contrast */
+.textAction{
+  white-space: normal;
+  text-align: left;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  line-height: 1.35;
+  min-height: 40px;
+  padding: 6px 4px;
+  text-decoration: underline;
+}
+html[data-atlas-scheme="light"] .textAction{
+  color: var(--ac-accent, #005b60);
+}
+html[data-atlas-contrast="high"] .textAction{
+  color: var(--ac-text, #ffffff);
+  font-weight: 700;
+}
+html[data-atlas-scheme="light"][data-atlas-contrast="high"] .textAction{
+  color: #000000;
+}
+
+/* C9.1: Supply control icon sizing */
+[data-visit="supply"].ac-btn img,#supplyButton img{
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex: none;
+}

@@ -1,0 +1,203 @@
+/* Shared surfaces and interaction states. Art retains its authored colours. */ :root{--ac-bg:#0b1424;--ac-panel:#142137;--ac-raised:#1c2d45;--ac-text:#edf6fc;--ac-muted:#b7cadb;--ac-line:#435b73;--ac-accent:#99e2df;--ac-focus:#ffe08a;--ac-scale:1}html[data-atlas-scheme=light] body{background-color:var(--ac-bg)!important;color:var(--ac-text);background-image:none!important}html[data-atlas-scheme=light] :is(.panel,.dialog,.obsPanel,.experienceDialog,.setupDialog,.settingsPanelUi,.settingsSectionUi,.collectionUi,.flightInvite,.core,.fragment,.sys,.lessonhead,.visualColumn,.cosmosLearned,.playPanel,.resultView,.arcadeDebrief,.settingsrow,.briefing,.briefingPanel,.modal-content){background-color:var(--ac-panel)!important;color:var(--ac-text)!important;border-color:var(--ac-line)!important}html[data-atlas-scheme=light] :is(h1,h2,h3,h4,p,label,small,.muted,.kicker,.caption,.tag,.setupKicker,.experienceHead){color:var(--ac-text)}html[data-atlas-scheme=light] :is(button,select,input:not([type=checkbox]),textarea){background-color:var(--ac-raised)!important;color:var(--ac-text)!important;border-color:var(--ac-line)!important}html[data-atlas-scheme=light] :is(button.primary,.primary,.primaryUi){background-color:var(--ac-accent)!important;color:var(--button-ink,#ffffff)!important}html[data-atlas-scheme=light] :is(.visual,.screen,.routeMap,.nodeView,.arcade-card .screen){background-color:#101c2b!important}html[data-atlas-scheme=light] :is(.nodeView){color:#eef6fc!important}html[data-atlas-contrast=high]{--ac-line:currentColor!important;--ac-muted:var(--ac-text)!important}html[data-atlas-contrast=high] :is(button,select,input,textarea,.panel,.settingsSectionUi){border:2px solid var(--ac-line)!important}:focus-visible{outline:3px solid var(--ac-focus)!important;outline-offset:3px!important}html[data-atlas-reduced=yes] :is(.saveNotice,.flightInvite,.guideUi,.patchArtUi){animation:none!important;transition:none!important}@media(prefers-reduced-motion:reduce){html:not([data-motion-mode="full"]):not([data-atlas-reduced="no"]) .saveNotice,html:not([data-motion-mode="full"]):not([data-atlas-reduced="no"]) .flightInvite,html:not([data-motion-mode="full"]):not([data-atlas-reduced="no"]) .guideUi,html:not([data-motion-mode="full"]):not([data-atlas-reduced="no"]) .patchArtUi{animation:none!important;transition:none!important}}.settingsPanelUi,.collectionUi{color:var(--ac-text)}.settingsPanelUi{display:grid;gap:16px;max-width:1000px;margin:auto}.settingsIntroUi{display:flex;align-items:center;gap:14px}.settingsIntroUi h2,.settingsIntroUi p,.settingsSectionUi h3,.settingsSectionUi p{margin:0}.settingsSectionUi{background:var(--ac-panel);border:1px solid var(--ac-line);border-radius:18px;padding:18px;display:grid;gap:12px}.settingsGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}.settingUi{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;background:var(--ac-raised);border-radius:12px;border:1px solid var(--ac-line)}.settingUi span{display:grid;gap:3px}.settingUi small,.settingsSectionUi>p{color:var(--ac-muted)}.settingUi :is(select,input[type=range]){max-width:45%;min-width:68px}.settingUi input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac-accent)}.settingsActions{display:flex;gap:9px;flex-wrap:wrap}.settingsActions button{min-height:42px}.saveNotice{position:fixed;z-index:2147483000;right:174px;top:14px;display:inline-flex;align-items:center;justify-content:center;gap:3px;width:38px;height:38px;padding:0;background:var(--ac-panel);border:1px solid var(--ac-line);color:var(--ac-accent);border-radius:50%;box-shadow:0 4px 16px #0005;pointer-events:none;opacity:0;transform:translateX(6px);transition:opacity .18s,transform .18s}.saveNotice.visible{opacity:1;transform:none}.saveNotice b{color:var(--ac-accent)}.guideUi,.flightInvite{border:1px solid var(--ac-line);background:var(--ac-panel);color:var(--ac-text);border-radius:18px;padding:18px}.guideUi{margin:12px 0;display:grid;gap:8px}.guideHighlight{outline:3px solid var(--ac-accent)!important;outline-offset:4px}.flightInvite{max-width:700px;margin:clamp(12px,4vh,40px) auto;text-align:left;display:grid;gap:12px}.flightInvite h1,.flightInvite p{margin:0}.flightInvite .row{display:flex;gap:10px;flex-wrap:wrap}.patchGridUi{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;margin-top:16px}.patchCard{display:grid;justify-items:center;text-align:center;gap:7px;padding:14px;border:1px solid var(--ac-line);border-radius:15px;background:var(--ac-panel)}.patchCard h3,.patchCard p{margin:0}.patchArtUi{width:78px;height:78px;filter:drop-shadow(0 3px 5px #0005)}.patchCard.locked .patchArtUi{filter:grayscale(1);opacity:.55}.collectionFiltersUi{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;width:100%;box-sizing:border-box}.collectionFiltersUi label{display:grid;gap:5px;flex:1 1 170px;min-width:0;max-width:100%}.collectionFiltersUi input,.collectionFiltersUi select{padding:8px 10px;border-radius:9px;width:100%;min-width:0;max-width:100%;box-sizing:border-box}@media(max-width:600px){.settingsSectionUi{padding:12px}.settingUi{flex-wrap:wrap}.settingUi :is(select,input[type=range]){max-width:100%}}html{font-size:calc(100% * var(--ac-scale))}.saveCue{display:none!important} /* Map the existing interface tokens to the shared light palette. */ html[data-atlas-scheme=light]{--bg:var(--ac-bg);--panel:var(--ac-panel);--line:var(--ac-line);--ink:var(--ac-text);--muted:var(--ac-muted);--a:var(--ac-accent);--space:var(--ac-bg);--surface:var(--ac-panel);--surface-raised:var(--ac-raised);--focus:var(--ac-focus);--subtle-line:var(--ac-line);}html[data-atlas-scheme=light] :is(.hero,.top,.nav,.obsHero,.obsMetrics>div,.arcade-card,.cabinet,.settingsPanel,.settingGroup,.settingsSection,.immersiveSettings,.setupHero,.setupBody,.setupFoot,.home-orbit,.cwnQuestion,.evidenceDesk){background:var(--ac-panel)!important;color:var(--ac-text)!important;border-color:var(--ac-line)!important }html[data-atlas-scheme=light] :is(.stars,.starfield){opacity:.12}html[data-atlas-scheme=light] :is(.cwnMast,.cwnLower,.cwnBulletin,.cwnName,.cwnScreen,.routeMap) :is(p,span,b,small,strong){color:inherit}html[data-atlas-scheme=light] :is(.cwnMast,.cwnLower,.cwnBulletin,.cwnName){background:var(--ac-raised)!important;color:var(--ac-text)!important}
+
+body:has(#immersiveReminder:not([hidden])) #saveNoticePanel{top:calc(var(--immersive-bar-height,54px) + 14px)}
+
+.saveNotice .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.saveNotice svg{width:18px;height:18px;display:block}
+
+/* Visibly distinct, readable Midnight theme on host shell */
+html[data-atlas-theme="midnight"]{
+ --bg:#050811;--panel:#0e1728;--line:#324863;--ink:#f5f8ff;--muted:#b8cadf;--a:#a9e5ff;
+ --ac-bg:#050811;--ac-panel:#0e1728;--ac-raised:#16233a;--ac-text:#f5f8ff;
+}
+html[data-atlas-theme="midnight"]:not([data-custom-sky]) body{
+ background-color:#050811;
+ background-image:radial-gradient(ellipse at 78% 8%,rgba(34,48,88,.34) 0,transparent 46%),radial-gradient(ellipse at 12% 52%,rgba(14,42,64,.30) 0,transparent 50%);
+ color:#f5f8ff;
+}
+
+/* Consolidated shared accessibility and expedition presentation rules. */
+/* Shared interface refinements. Artwork and playfields retain their own palettes. */ html{-webkit-text-size-adjust:100%;text-size-adjust:100% }body{font-size:calc(16px * var(--ac-scale,1))}html[data-atlas-effects=off] :is(.spaceDrifter,.spaceDrifter i,#spaceDrifter,.stars,.starfield){display:none}html[data-atlas-reduced=yes] :is(.cosmos,.stars,.starfield,.spaceDrifter i){animation:none}html[data-atlas-scheme=light]{--ink:var(--ac-text);--muted:var(--ac-muted);--bg:var(--ac-bg);--panel:var(--ac-panel);--line:var(--ac-line);--surface:var(--ac-panel);--surface-raised:var(--ac-raised);--space:var(--ac-bg);--a:var(--ac-accent);--accent:var(--ac-accent);--focus:var(--ac-focus);--on-accent:#fff;}html[data-atlas-scheme=light] :is(.top,.nav,.header,.courseHeader,.course-header,.lessonhead,.section-title,.missionProgress,.missionLogUi,.settingsPanelUi,.settingsSectionUi,.settingsCategory,.cosmosLearned,.inside,.section,.section summary,.section[open],.visualColumn,.visual-caption,.settingsrow,.settingsPanel,.settingGroup,.settingsSection,.obsHero,.obsMetrics>div,.arcade-card,.cabinet,.cwnQuestion,.evidenceDesk,.missionProgress,.journeyUi,.flightInvite,.guideUi,.briefingPanel,.playPanel,.resultView,.arcadeDebrief,.dialog,.experienceDialog,.setupDialog,.setupHero,.setupBody,.setupFoot,.panel,.hero,.sys,.core,.fragment,.settingsSectionUi,.visualColumn,.lessonhead,.cosmosLearned,.graphTitle,.toolbar,.navPath,.overlaybar,.foot){background-color:var(--ac-panel);background-image:none;color:var(--ac-text);border-color:var(--ac-line);}html[data-atlas-scheme=light] :is(.top,.nav,.header,.courseHeader,.course-header,.lessonhead,.section-title,.missionProgress,.missionLogUi,.settingsPanelUi,.settingsSectionUi,.settingsCategory,.cosmosLearned,.inside,.section,.section summary,.section[open],.visualColumn,.visual-caption,.obsHero,.obsMetrics>div,.arcade-card,.cabinet,.cwnQuestion,.evidenceDesk,.journeyUi,.flightInvite,.guideUi,.briefingPanel,.playPanel,.resultView,.arcadeDebrief,.dialog,.experienceDialog,.setupDialog,.panel,.hero,.sys,.core,.fragment) :is(h1,h2,h3,h4,p,small,label,summary,.kicker,.caption,.muted,.tag){color:var(--ac-text)}html[data-atlas-scheme=light] :is(.section summary,.settingsCategory>summary,.settingUi,.settingsActions,.planetpill,.visual-controls){color:var(--ac-text);background-color:var(--ac-raised) }html[data-atlas-scheme=light] :is(button,select,textarea,input:not([type=checkbox]):not([type=range])){color:var(--ac-text);background-color:var(--ac-raised);border-color:var(--ac-line) }html[data-atlas-scheme=light] :is(button.primary,.primary,.primaryUi){background-color:var(--ac-accent);color:#fff;border-color:var(--ac-accent) }html[data-atlas-scheme=light] :is(.platformIcon,button svg){stroke:currentColor}html[data-atlas-scheme=light] :is(.bar,.progress){background-color:var(--ac-raised)}html[data-atlas-scheme=light] .warp,html[data-atlas-scheme=light] #warp,html[data-atlas-scheme=light] :is(.flightTransition,.gameTransitionUi){background:#17263b;color:#f6f7ff }html[data-atlas-scheme=light] :is(.warp,#warp,.flightTransition,.gameTransitionUi) :is(h1,h2,p,small,span,strong){color:#f6f7ff } /* Flight School uses its own colours in both editions,with readable light surfaces. */ html[data-system=ATLAS101]:not([data-edition=hardmode]){--expedition-accent:#d4afff;--expedition-secondary:#e2a6ff;--expedition-bg:#1b102a;--expedition-panel:#302044;}html[data-system=ATLAS101]:not([data-edition=hardmode])[data-atlas-scheme=dark]{--bg:#1b102a;--panel:#302044;--line:#74518e;--ink:#f8f0ff;--muted:#ddc9ec;--a:#e2a6ff;--space:#1b102a;--surface:#302044;--surface-raised:#402858;--accent:#d4afff;--edition-accent:#d4afff;--on-accent:#190d26;}html[data-system=ATLAS101]:not([data-edition=hardmode])[data-atlas-scheme=dark] body{background:radial-gradient(ellipse at 18% 10%,#43215f 0,transparent 50%),#1b102a;color:#f8f0ff }html[data-system=ATLAS101]:not([data-edition=hardmode])[data-atlas-scheme=dark] :is(.panel,.core,.section,.lessonhead,.cosmosLearned,.journeyUi){background-color:#302044;border-color:#74518e;color:#f8f0ff }html[data-system=ATLAS101]:not([data-edition=hardmode])[data-atlas-scheme=dark] :is(button.primary,.primary){background:#d4afff;color:#190d26;border-color:#e2a6ff }html[data-system=ATLAS101]:not([data-edition=hardmode])[data-atlas-scheme=light]{--bg:#f5edff;--panel:#fffaff;--line:#a68bb8;--ink:#251333;--muted:#593b6c;--a:#7035a0;--accent:#7035a0;--edition-accent:#7035a0;--ac-bg:#f5edff;--ac-panel:#fffaff;--ac-raised:#eee0f8;--ac-text:#251333;--ac-muted:#593b6c;--ac-line:#a68bb8;--ac-accent:#7035a0;--ac-focus:#653094;} /* Settings cards remain closed until requested. */ .settingsCategory{border:1px solid var(--ac-line);border-radius:16px;background:var(--ac-panel);overflow:hidden}.settingsCategory>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:14px 17px;cursor:pointer}.settingsCategory>summary::-webkit-details-marker{display:none}.settingsCategory>summary::after{content:"+";margin-inline-start:auto;font-size:1.4rem;color:var(--ac-accent)}.settingsCategory[open]>summary::after{content:"−"}.settingsCategory>summary .categoryIcon{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--ac-line);border-radius:11px;color:var(--ac-accent);flex:none}.settingsCategory>summary span:nth-child(2){display:grid;gap:2px}.settingsCategory>summary small{color:var(--ac-muted)}.settingsCategory>.categoryBody{padding:0 14px 14px;display:grid;gap:12px}.settingsCategory .settingsSectionUi{border-radius:12px;padding:12px}.guideDock{position:fixed;z-index:2147482000;inset:auto 16px 16px auto;width:min(390px,calc(100vw - 32px));max-height:65svh;overflow:auto;background:var(--ac-panel);border:1px solid var(--ac-line);border-radius:18px;padding:16px;box-shadow:0 8px 32px #0005;color:var(--ac-text)}.guideDock h2,.guideDock p{margin:0 0 8px}.guideDock .settingsActions{margin-top:12px}.tourTarget{outline:3px solid var(--ac-accent);outline-offset:4px;scroll-margin:20px}@media(max-width:650px){.guideDock{inset:auto 8px 8px;width:calc(100vw - 16px);max-height:48svh}}.missionComplete{display:grid;gap:16px;max-width:1100px;margin:auto}.missionHero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:clamp(16px,3vw,30px);border:1px solid var(--line,#567088);border-radius:22px;background:var(--panel,#17233c)}.missionHero .missionArt{width:clamp(72px,13vw,142px);flex:none}.missionHero .missionArt img,.missionHero .missionArt svg{width:100%;height:auto}.missionHero .missionCopy{flex:1;min-width:min(220px,100%)}.missionHero h1,.missionHero h2,.missionHero p{margin:0 0 6px}.missionCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}.missionCards .panel{min-width:0}.missionActions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.evidenceUi{display:block;width:100%;max-height:clamp(130px,27svh,300px);object-fit:contain;border-radius:10px;background:#101d30}.evidenceButton{display:block;width:100%;margin-top:8px}.evidenceDialog{width:min(96vw,1150px);max-width:96vw;max-height:94svh;overflow:auto;border:1px solid #58738b;border-radius:16px;background:#15263a;color:#f5f8ff;padding:14px}.evidenceDialog .evidenceUi{max-height:75svh}.evidenceDialog::backdrop{background:#060b16cb}.puzzleUi{display:grid;gap:12px}.puzzleNodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;position:relative;padding:12px;border-radius:15px;background:#141e37}.puzzleNodes button{min-height:55px;background:#263758;color:#f5f2ff;border:1px solid #657bb1}.puzzleNodes button[aria-pressed=true]{border-color:#e6a6ff;background:#63378b;box-shadow:0 0 0 2px #d4afff}.puzzleLink{min-height:38px;display:grid;place-items:center;border:1px dashed #7894bd;border-radius:10px;padding:8px}.puzzleSteps{display:grid;gap:7px}.puzzleSteps button{text-align:left}@media(max-width:480px){.puzzleNodes{grid-template-columns:1fr}}.puzzleNodes button{position:relative;padding:12px 12px 12px 34px}.puzzleNodes button::before{content:"✦";position:absolute;inset-inline-start:12px;color:#e2a6ff}.puzzleFeedback{padding:12px;border:1px solid #7894bd;border-radius:12px;background:#1b2d47;color:#f2f6ff}.puzzleFeedback p{margin:5px 0 10px}html[data-atlas-scheme=light] .puzzleFeedback{background:var(--ac-panel);color:var(--ac-text)}html[data-system=ATLAS101]:not([data-edition=hardmode])[data-atlas-scheme=dark]{--nebula:#43215f;--expedition-accent:#d4afff;--edition-accent:#d4afff;}html[data-system=ATLAS101]:not([data-edition=hardmode])[data-atlas-scheme=dark] .systemmap{background:radial-gradient(ellipse at 30% 45%,#43215f,transparent 65%), radial-gradient(circle,#c7a2e477 .55px,transparent 1px) 0 0/41px 39px,#1b102a;}.missionComplete{gap:clamp(16px,2.5vw,28px)}.missionHero{background:linear-gradient(125deg,var(--panel,#17233c),var(--surface-raised,#27354c));border-color:var(--line,#567088)}.missionCopy .bar,.missionCopy .progress{margin:10px 0 0}.missionSection{margin:0 0 12px}.missionSection h2,.missionSection p,.missionReview h2,.missionReview p{margin:0 0 4px}.missionCards{grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}.missionPlanet,.missionReview{padding:clamp(16px,2.5vw,24px);background:var(--panel,#17233c);border:1px solid var(--line,#567088);border-radius:18px}.missionPlanet{display:grid;gap:12px}.missionPlanetHead{display:flex;align-items:center;gap:14px}.missionPlanetHead .planetDisc{width:clamp(52px,8vw,80px);height:clamp(52px,8vw,80px)}.missionPlanetHead h3,.missionPlanetHead p,.missionPlanet>p{margin:0}.missionPlanetProgress{display:grid;gap:5px}.missionReview{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px} /* Keep the Arcade's neon artwork legible on light surfaces. */ html[data-atlas-scheme=light] .arcadeZone{background:radial-gradient(ellipse at 10% 0,#f1dfff,transparent 62%),#f8f4ff;border-color:#a18ab5;box-shadow:none;color:#251638 }html[data-atlas-scheme=light] .arcadeMarquee{background:radial-gradient(ellipse at 50% 100%,#e5c9ff,transparent 80%),#f8edff;border-color:#ad88c8;box-shadow:inset 0 0 16px #a64bed22 }html[data-atlas-scheme=light] .arcadeMarquee :is(h1,p,.kicker){color:#512477;text-shadow:none }html[data-atlas-scheme=light] .arcadeKnowledge{background:#f3eafa;border-color:#b19ac7;color:#332044 }html[data-atlas-scheme=light] .arcadeKnowledge :is(.knowledgeHeading,.knowledgeField,.knowledgeHint,.knowledgeField>span:first-child,.knowledgeSelect){color:#332044 }html[data-atlas-scheme=light] .knowledgeField{background:#fffaff;border-color:#b19ac7}html[data-atlas-scheme=light] :is(.starPanel,.starInspector) :is(h2,h3,h4,p,small,strong){color:#edf6fc }html[data-atlas-scheme=light] .arcadeSign span{color:#512477}
+
+/* Candidate 8: in-expedition 5-destination & 6-destination (Lab) home navigator */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+body.home-view{height:100svh;min-height:100svh;overflow-x:hidden}
+body.home-view>main{padding:clamp(4px,1svh,12px) clamp(8px,2vw,20px) clamp(6px,1.4svh,14px);max-width:1120px;margin:0 auto;box-sizing:border-box;min-height:0}
+body.home-view>main>.home.homeOrb{display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:center;justify-items:center;gap:clamp(6px,1.5svh,14px);width:100%;height:100%;min-height:0;padding:0;box-sizing:border-box}
+.home.homeOrb .home-orbit{width:min(94vw,760px,142svh);height:min(100%,450px);min-height:270px;aspect-ratio:auto;position:relative;display:grid;place-items:center;margin:0 auto}
+.home.homeOrb .home-orbit:before{inset:13% 11%;border-radius:50%;transform:none;border-width:1px;opacity:.75}
+.home.homeOrb .home-orbit>img{width:clamp(80px,min(18vw,25svh),152px);height:auto;max-height:42%;object-fit:contain;z-index:1}
+.home.homeOrb .home-orbit button[data-go]{position:absolute;transform:translate(-50%,-50%);width:max-content;max-width:none;min-width:68px;min-height:44px;padding:2px 4px;margin:0;border:0;background:transparent;box-shadow:none;display:grid;justify-items:center;align-items:center;gap:4px;z-index:2;white-space:nowrap;overflow-wrap:normal;word-break:normal;hyphens:none;cursor:pointer}
+.home.homeOrb .home-orbit button[data-go]:focus-visible{outline:3px solid var(--focus,var(--expedition-accent,#72cddd));outline-offset:4px;border-radius:14px}
+.home.homeOrb .home-orbit button[data-go] i{display:grid;place-items:center;width:clamp(46px,min(10vw,13.2svh),76px);height:clamp(46px,min(10vw,13.2svh),76px);aspect-ratio:1;border-radius:50%;transition:transform .2s ease}
+.home.homeOrb .home-orbit button[data-go] i.navArtWrap{background:transparent;border:0;box-shadow:none;border-radius:0}
+.home.homeOrb .home-orbit button[data-go] img.navArtE{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 12px color-mix(in srgb,var(--expedition-accent,#72cddd) 26%,#0006))}
+.home.homeOrb .home-orbit button[data-go]:is(:hover,:focus-visible) i{transform:scale(1.08)}
+.home.homeOrb .home-orbit button[data-go] small{display:inline-block;font-size:clamp(.76rem,1.45vw,.94rem);font-weight:650;line-height:1.15;white-space:nowrap;padding:.18em .62em;border-radius:999px;background:color-mix(in srgb,var(--panel,#112737) 88%,transparent);border:1px solid color-mix(in srgb,var(--line,#375d82) 82%,transparent);color:var(--ink,#eef5ff);box-shadow:0 2px 10px #0004}
+html[data-atlas-scheme=light] .home.homeOrb .home-orbit button[data-go] small{background:var(--ac-panel,#fff);border-color:var(--ac-line,#9ab);color:var(--ac-text,#142137);box-shadow:0 2px 8px #0001}
+html[data-atlas-contrast=high] .home.homeOrb .home-orbit button[data-go] small{border-width:2px}
+/* 5-destination orbit geometry */
+.home.homeOrb .home-orbit[data-dest-count="5"] button[data-go="system"]{left:50%;top:14%}
+.home.homeOrb .home-orbit[data-dest-count="5"] button[data-go="expedition"]{left:83%;top:38%}
+.home.homeOrb .home-orbit[data-dest-count="5"] button[data-go="arcade"]{left:72%;top:84%}
+.home.homeOrb .home-orbit[data-dest-count="5"] button[data-go="knowledge"]{left:28%;top:84%}
+.home.homeOrb .home-orbit[data-dest-count="5"] button[data-go="graph"]{left:17%;top:38%}
+/* 6-destination (Lab) orbit geometry */
+.home.homeOrb .home-orbit[data-dest-count="6"] button[data-go="system"]{left:50%;top:14%}
+.home.homeOrb .home-orbit[data-dest-count="6"] button[data-go="expedition"]{left:83%;top:30%}
+.home.homeOrb .home-orbit[data-dest-count="6"] button[data-go="arcade"]{left:83%;top:72%}
+.home.homeOrb .home-orbit[data-dest-count="6"] button[data-go="knowledge"]{left:50%;top:86%}
+.home.homeOrb .home-orbit[data-dest-count="6"] button:is([data-go="lab"],[data-orbit-slot="lab"]){left:17%;top:72%}
+.home.homeOrb .home-orbit[data-dest-count="6"] button[data-go="graph"]{left:17%;top:30%}
+/* Compact action dock below orbit */
+.home.homeOrb .homeFoot{display:flex;flex-direction:column;align-items:center;gap:6px;width:min(100%,560px);z-index:3}
+.home.homeOrb .homeFoot button.primary{min-width:min(280px,78vw);min-height:44px;padding:.55rem 1.2rem;font-size:clamp(.92rem,1.6vw,1.02rem)}
+.home.homeOrb .homeMeta{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;width:100%;font-size:.84rem;color:var(--muted,#adc4d6)}
+.home.homeOrb .homeMeter{width:clamp(80px,18vw,130px);height:6px;margin:0;flex:none}
+.home.homeOrb .homeCount{font-size:.84rem;color:var(--muted,#adc4d6);white-space:nowrap}
+.home.homeOrb .homeAbout{font-size:.82rem;text-align:left;max-width:min(92vw,520px)}
+.home.homeOrb .homeAbout summary{cursor:pointer;color:var(--expedition-accent,#72cddd);font-weight:650;list-style:none;padding:2px 6px;border-radius:6px}
+.home.homeOrb .homeAbout summary::-webkit-details-marker{display:none}
+.home.homeOrb .homeAbout[open] p{margin:6px 0 0;padding:8px 10px;border-radius:10px;background:var(--panel,#112737);border:1px solid var(--line,#375d82);color:var(--ink,#eef5ff);line-height:1.45}
+/* Short landscape (e.g. 740x360) */
+@media(orientation:landscape) and (max-height:460px){
+ body.home-view>header{padding-block:3px;min-height:0}
+ body.home-view>main{padding:2px 8px 4px}
+ body.home-view>main>.home.homeOrb{gap:4px}
+ .home.homeOrb .home-orbit{width:min(96vw,700px);height:100%;min-height:215px;max-height:256px}
+ .home.homeOrb .home-orbit:before{inset:14% 12%}
+ .home.homeOrb .home-orbit>img{width:clamp(48px,16svh,70px);max-height:34%}
+ .home.homeOrb .home-orbit button[data-go]{min-height:36px;gap:2px}
+ .home.homeOrb .home-orbit button[data-go] i{width:clamp(34px,11svh,46px);height:clamp(34px,11svh,46px)}
+ .home.homeOrb .home-orbit button[data-go] small{font-size:clamp(.7rem,2.1svh,.82rem);padding:.12em .48em}
+ .home.homeOrb .home-orbit[data-dest-count="5"] button[data-go="system"]{top:13%}
+ .home.homeOrb .home-orbit[data-dest-count="5"] button[data-go="expedition"]{left:83%;top:37%}
+ .home.homeOrb .home-orbit[data-dest-count="5"] button[data-go="graph"]{left:17%;top:37%}
+ .home.homeOrb .home-orbit[data-dest-count="5"] button[data-go="arcade"]{left:74%;top:83%}
+ .home.homeOrb .home-orbit[data-dest-count="5"] button[data-go="knowledge"]{left:26%;top:83%}
+ .home.homeOrb .home-orbit[data-dest-count="6"] button[data-go="system"]{top:13%}
+ .home.homeOrb .home-orbit[data-dest-count="6"] button[data-go="knowledge"]{top:85%}
+ .home.homeOrb .home-orbit[data-dest-count="6"] button[data-go="expedition"]{left:83%;top:27%}
+ .home.homeOrb .home-orbit[data-dest-count="6"] button[data-go="graph"]{left:17%;top:27%}
+ .home.homeOrb .home-orbit[data-dest-count="6"] button[data-go="arcade"]{left:83%;top:74%}
+ .home.homeOrb .home-orbit[data-dest-count="6"] button:is([data-go="lab"],[data-orbit-slot="lab"]){left:17%;top:74%}
+ .home.homeOrb .homeFoot{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:6px 12px;width:100%}
+ .home.homeOrb .homeFoot button.primary{min-width:190px;min-height:36px;padding:.35rem .95rem;font-size:.86rem}
+ .home.homeOrb .homeMeta{width:auto;gap:6px 8px;font-size:.76rem}
+ .home.homeOrb .homeMeter{width:72px}
+ .home.homeOrb .homeCount{font-size:.76rem}
+}
+/* Portrait (e.g. 390x844) */
+@media(orientation:portrait){
+ .home.homeOrb .home-orbit{width:min(96vw,440px);height:min(58svh,430px);min-height:300px}
+ .home.homeOrb .home-orbit>img{width:clamp(62px,19vw,98px)}
+ .home.homeOrb .home-orbit button[data-go] i{width:clamp(42px,13vw,60px);height:clamp(42px,13vw,60px)}
+ .home.homeOrb .home-orbit button[data-go] small{font-size:clamp(.72rem,3.1vw,.86rem);padding:.16em .52em}
+ .home.homeOrb .home-orbit[data-dest-count="5"] button[data-go="system"]{left:50%;top:12%}
+ .home.homeOrb .home-orbit[data-dest-count="5"] button[data-go="expedition"]{left:84%;top:39%}
+ .home.homeOrb .home-orbit[data-dest-count="5"] button[data-go="graph"]{left:16%;top:39%}
+ .home.homeOrb .home-orbit[data-dest-count="5"] button[data-go="arcade"]{left:74%;top:83%}
+ .home.homeOrb .home-orbit[data-dest-count="5"] button[data-go="knowledge"]{left:26%;top:83%}
+ .home.homeOrb .home-orbit[data-dest-count="6"] button[data-go="system"]{left:50%;top:11%}
+ .home.homeOrb .home-orbit[data-dest-count="6"] button[data-go="knowledge"]{left:50%;top:89%}
+ .home.homeOrb .home-orbit[data-dest-count="6"] button[data-go="expedition"]{left:84%;top:30%}
+ .home.homeOrb .home-orbit[data-dest-count="6"] button[data-go="graph"]{left:16%;top:30%}
+ .home.homeOrb .home-orbit[data-dest-count="6"] button[data-go="arcade"]{left:83%;top:70%}
+ .home.homeOrb .home-orbit[data-dest-count="6"] button:is([data-go="lab"],[data-orbit-slot="lab"]){left:17%;top:70%}
+}
+/* Compact grid fallback for enlarged text or very small viewports */
+.home.homeOrb .home-orbit.compactView{height:auto;max-height:none;min-height:0;width:min(100%,680px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(138px,44%),1fr));gap:10px;padding:6px 0;align-items:stretch}
+.home.homeOrb .home-orbit.compactView:before{display:none}
+.home.homeOrb .home-orbit.compactView>img{grid-column:1/-1;justify-self:center;width:clamp(62px,14vw,96px);max-height:none;margin-bottom:2px}
+.home.homeOrb .home-orbit.compactView button[data-go]{position:static;transform:none;left:auto;top:auto;width:100%;min-height:48px;padding:8px 6px;border-radius:14px;background:color-mix(in srgb,var(--panel,#112737) 90%,transparent);border:1px solid var(--line,#375d82);white-space:normal}
+.home.homeOrb .home-orbit.compactView button[data-go] small{background:transparent;border:0;box-shadow:none;padding:0;white-space:nowrap}
+body.home-view:has(.home-orbit.compactView){height:auto;min-height:100svh;overflow-y:auto}
+@media(prefers-reduced-motion:reduce){html:not([data-motion-mode=full]):not([data-atlas-reduced=no]) .home.homeOrb .home-orbit>img,html:not([data-motion-mode=full]):not([data-atlas-reduced=no]) .home.homeOrb .home-orbit button[data-go] i{animation:none!important;transition:none!important}}
+#homeArt26 .atlasHomeMark{width:28px;height:28px;display:block;color:var(--ac-accent,var(--accent,#99e2df))}
+.home.homeOrb .home-orbit button[data-go] i{aspect-ratio:1/1;flex:none}
+html[data-atlas-reduced=yes] .home.homeOrb .home-orbit>img,html[data-atlas-reduced=yes] .home.homeOrb .home-orbit button[data-go] i,html[data-readerPanel-calm=yes] .home.homeOrb .home-orbit>img,html[data-readerPanel-calm=yes] .home.homeOrb .home-orbit button[data-go] i,body.calm .home.homeOrb .home-orbit>img,body.calm .home.homeOrb .home-orbit button[data-go] i{animation:none!important;transition:none!important}
+/* C10.1: Classic navigation expedition home - no orbital ring or centre Cosmos */
+.home.homeOrb .home-orbit.classicView>img{display:none}
+.home.homeOrb .home-orbit.classicView{width:min(100%,820px);grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));padding:12px 0;gap:12px}
+.home.homeOrb .home-orbit.classicView button[data-go]{width:100%;max-width:100%;box-sizing:border-box;flex-direction:row;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:12px 16px;text-align:left}
+.home.homeOrb .home-orbit.classicView button[data-go] i{width:34px;height:34px;flex:none}
+html[data-classic=yes] #nav{display:flex}
+html[data-classic=yes] #nav button{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 10px;line-height:1.2}
+
+/* Authoritative shared expedition top-bar,viewport-fit Star Chart & modal scroll lock (all 4 entry paths) */
+body:not(.hubUi):not(.traditionalUi) header{
+ padding-left:14px;padding-right:14px;box-sizing:border-box;
+}
+body:not(.hubUi):not(.traditionalUi) header .headLeft{
+ display:inline-flex;align-items:center;gap:8px;
+}
+body:not(.hubUi):not(.traditionalUi) header .headLeft > button,body:not(.hubUi):not(.traditionalUi) header > button#settings,body:not(.hubUi):not(.traditionalUi) header .quickRadioTrigger,body:not(.hubUi):not(.traditionalUi) header .headRight > button{
+ width:38px;min-width:38px;height:38px;min-height:38px;
+ padding:0;margin:0;
+ display:inline-flex;align-items:center;justify-content:center;
+ box-sizing:border-box;flex:none;
+}
+body:not(.hubUi):not(.traditionalUi) header .headLeft > button svg,body:not(.hubUi):not(.traditionalUi) header > button#settings svg,body:not(.hubUi):not(.traditionalUi) header .quickRadioTrigger svg{
+ width:22px;height:22px;display:block;
+}
+body:not(.hubUi):not(.traditionalUi) header #courseHome{position:relative;overflow:visible}
+body:not(.hubUi):not(.traditionalUi) header #courseHome #homeArt26{
+ width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;
+}
+body:not(.hubUi):not(.traditionalUi) header #courseHome #homeArt26 svg,body:not(.hubUi):not(.traditionalUi) header #courseHome #homeArt26 img{width:24px;height:24px;display:block}
+.systemmap{
+ height:clamp(240px,calc(100svh - 195px),590px);
+ max-height:calc(100svh - 195px);
+}
+.systemmap svg{
+ width:100%;height:100%;max-height:100%;
+}
+html:has(dialog[open],.modal:not([hidden]),.overlay:not([hidden])),body:has(dialog[open],.modal:not([hidden]),.overlay:not([hidden])){
+ overflow:hidden;overscroll-behavior:none;
+}
+dialog[open],.modal:not([hidden]){overscroll-behavior:contain}
+
+/* Atlas Cosmosis expedition home layout and contrast polish */
+.home.homeOrb .home-orbit button[data-go] i {
+  width: clamp(58px, min(12vw, 13.5svh), 84px);
+  height: clamp(58px, min(12vw, 13.5svh), 84px);
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  .home.homeOrb .home-orbit button[data-go] i {
+    width: clamp(50px, 14vw, 68px);
+    height: clamp(50px, 14vw, 68px);
+  }
+}
+
+.home.homeOrb {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  min-height: calc(100svh - 76px);
+  gap: 16px;
+  padding-bottom: 18px;
+}
+.home.homeOrb .homeFoot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+  padding-bottom: 10px;
+}
+
+.home.homeOrb .homeFoot button.primary,
+button.primary {
+  color: #071426;
+  font-weight: 800;
+}
+
+/* UAT Polish: Match Host Hub orbit icon scale and guarantee high-contrast Continue expedition button */
+.home.homeOrb .home-orbit button[data-go] i{width:clamp(74px,min(14.5vw,16.5svh),104px);height:clamp(74px,min(14.5vw,16.5svh),104px)}
+@media(orientation:portrait){.home.homeOrb .home-orbit button[data-go] i{width:clamp(64px,16.5vw,88px);height:clamp(64px,16.5vw,88px)}}
+@media(orientation:landscape) and (max-height:540px){.home.homeOrb .home-orbit button[data-go] i{width:clamp(52px,14svh,68px);height:clamp(52px,14svh,68px)}}
+.home.homeOrb .homeFoot button.primary,.home.homeOrb .homeFoot button.ac-btn--primary{color:#081422;font-weight:800;text-shadow:none}
+
+/* Keep moving lesson content from showing through the fixed reader controls. */
+body.lesson-view > #foot { background:var(--bg,#071521); }

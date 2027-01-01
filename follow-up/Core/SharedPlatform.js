@@ -301,7 +301,6 @@ window.AtlasCosmosis=Object.freeze({version:PLATFORM,games:()=>games.map(([id,ti
 if($('brandLogo'))$('brandLogo').src=art.normal;render();warpUi(()=>{},true);
 
 const LEGACY_RUNTIME_ALIASES={
-  'Assets/Shared/PolishUi.css':'Assets/Shared/Polish.css',
   'Assets/Shared/ShipUi.js':'Assets/Shared/Ship.js',
   'Assets/Shared/ThemeUi.css':'Assets/Shared/Theme.css',
   'Assets/Shared/ThemeUi.js':'Assets/Shared/Theme.js',
@@ -314,7 +313,13 @@ const LEGACY_RUNTIME_ALIASES={
   'Core/NewsroomUi.js':'Core/Newsroom.js'
 };
 function rewriteLegacyRuntimePaths(html){
-  return html.replace(/((?:\.\.\/){2,3})(Assets\/Shared\/(?:PolishUi\.css|ShipUi\.js|ThemeUi\.(?:css|js))|Core\/(?:BreakClientUi|ExclusiveHomeUi|ExpeditionPolishUi|FlightUi|FlightSchoolUi|NewsContentUi|NewsroomUi)\.js)/g,(_,pfx,name)=>pfx+(LEGACY_RUNTIME_ALIASES[name]||name));
+  // Earlier official packages can still be installed when the host updates.
+  // The canonical theme includes the styles from the retired stylesheet.
+  const oldThemeLink = /<link\b[^>]*\bhref=(["'])(?:\.\.\/){2,3}Assets\/Shared\/Polish(?:Ui)?\.css\1[^>]*>/gi;
+  const sharedThemeLink = /<link\b[^>]*\bhref=(["'])(?:\.\.\/){2,3}Assets\/Shared\/Theme(?:Ui)?\.css\1/i;
+  html = html.replace(oldThemeLink, sharedThemeLink.test(html) ? '' : tag =>
+    tag.replace(/Polish(?:Ui)?\.css/i, 'Theme.css'));
+  return html.replace(/((?:\.\.\/){2,3})(Assets\/Shared\/(?:ShipUi\.js|ThemeUi\.(?:css|js))|Core\/(?:BreakClientUi|ExclusiveHomeUi|ExpeditionPolishUi|FlightUi|FlightSchoolUi|NewsContentUi|NewsroomUi)\.js)/g,(_,pfx,name)=>pfx+(LEGACY_RUNTIME_ALIASES[name]||name));
 }
 function prepareCommunityDocument5(html,path){
   html=rewriteLegacyRuntimePaths(html);
@@ -447,7 +452,6 @@ function adapt(markup,path){
  html[data-readerPanel-calm=yes] *,html[data-readerPanel-calm=yes] *::before,html[data-readerPanel-calm=yes] *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
  `;
  const runtime='<'+'script>('+installLocalMedia.toString()+')('+isGame+','+legacy+','+needsFont+')</'+'script>';
- const extraCSS=(!isGame&&!markup.includes('.homeOrb')&&communityRuntime['Assets/Shared/Polish.css']?'<style>'+communityRuntime['Assets/Shared/Polish.css']+'</style>':'');
  const buttonCSS=(!isGame&&!markup.includes('--ac-btn-bg')&&!markup.includes('Buttons.css')&&communityRuntime['Core/Buttons.css']?'<style data-atlas-buttons-css="9.1">'+communityRuntime['Core/Buttons.css']+'</style>':'');
  const buttonJS=(!isGame&&!markup.includes('Shared button presentation')&&!markup.includes('Buttons.js')&&communityRuntime['Core/Buttons.js']?'<script data-atlas-buttons-js="9.1">'+communityRuntime['Core/Buttons.js'].replace(/<\/script/gi,'<\\/script')+'<\/script>':'');
  const iconScript=(!isGame?'<script>window.__atlasNavIcons='+JSON.stringify(navIcons())+';<\/script>':'');
@@ -455,7 +459,7 @@ function adapt(markup,path){
  const hubScript=(!isGame?'<script>'+communityRuntime['Assets/Shared/ExpeditionHub.js'].replace(/<\/script/gi,'<\\/script')+'<\/script>':'');
  const preAttrs=` data-classic="${state.prefs.classicUi?'yes':'no'}" data-boring="${state.prefs.boring?'yes':'no'}" data-dys="${state.prefs.dyslexicFont?'yes':'no'}" data-mono="${state.prefs.monoUi?'yes':'no'}" data-atlas-scheme="${document.documentElement.dataset.atlasScheme||'dark'}" data-atlas-contrast="${document.documentElement.dataset.atlasContrast||'normal'}" data-motion-mode="${document.documentElement.dataset.motionMode||'full'}" data-prefs-synced="yes"`;
  const stampedMarkup=markup.replace(/<html([^>]*)>/i,(m,a)=>a.includes('data-classic')?m:`<html${a}${preAttrs}>`);
- return stampedMarkup.replace(/<\/head>/i,()=>extraCSS+buttonCSS+'<style>'+css+readerCSS+'html[data-atlas-scheme=light] :is(.choice.ok,.choice.no,.fb.good,.fb.bad){color:#132b24;background:#fff}</style></head>').replace(/<\/body>/i,()=>iconScript+polishScript+runtime+buttonJS+hubScript+'</body>');
+ return stampedMarkup.replace(/<\/head>/i,()=>buttonCSS+'<style>'+css+readerCSS+'html[data-atlas-scheme=light] :is(.choice.ok,.choice.no,.fb.good,.fb.bad){color:#132b24;background:#fff}</style></head>').replace(/<\/body>/i,()=>iconScript+polishScript+runtime+buttonJS+hubScript+'</body>');
 }
 function installLocalMedia(game,legacy,needsFont){
  const h=document.documentElement;

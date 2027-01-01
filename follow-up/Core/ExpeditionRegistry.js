@@ -26,20 +26,35 @@ const fragmentsUi=allFragments;allFragments=function(only=true){let f=fragmentsU
 const graphPageUi=graphPage;graphPage=function(){let h=graphPageUi();if(sharedScope?.kind==='graph'){h=h.replace('Collected universe','Collected knowledge').replace('Undiscovered universe','Preview all');h=h.replace('<option value="systems"','<option hidden value="systems"').replace('<option value="inter"','<option hidden value="inter"')}return h};
 const capabilities={
  ball:[300,430],nova:[300,430],lost:[300,420],error:[300,420],recall:[300,380],defence:[330,450],speed:[300,420],courier:[360,520],memory:[300,420],connect:[360,520],challenge:[300,420],
- 'skeleton-assembly':[500,560],'microcosmos':[340,520],'neural-override':[360,540],'dr-cosmos':[360,520],
+ 'skeleton-assembly':[500,560],'microcosmos':[340,520],'neural-override':[360,540],'dr-cosmos':[520,360],
+ 'body-in-crisis':[300,420],'pollinator-rush':[360,420],'cosmos-ecology-news':[300,420],'dino-roam':[500,560],
+ 'cwn-space-desk':[360,420],'space-run':[360,420],'orbit-builder':[360,420],'moon-lab':[360,420],
  'catchment-commander':[500,560],'coastal-commander':[500,560],'echoes-of-earth':[360,540],'water-odyssey':[360,520],
  'gaia-protocol':[500,560],'atmospheric-control':[420,540],'harvest-2100':[500,560],'last-habitat':[420,540]
 };
+const gameOrientations={'dr-cosmos':'landscape','dino-roam':'landscape','pollinator-rush':'landscape','body-in-crisis':'portrait','cosmos-ecology-news':'portrait'};
 function canPlay(id){
- // Dino Roam supplies its own rotation guard and supports short phone landscapes.
- if(id==='DINO101:dino-roam'&&innerWidth>=640&&innerHeight>=360&&innerWidth>innerHeight)return true;
- let key=String(id).split(':').pop(),[w,h]=capabilities[key]||[300,420];let vw=innerWidth,vh=innerHeight;if(vw>vh&&vh<Math.min(h,420))return false;return (vw>=w&&vh>=h)||(vw>=Math.max(600,h)&&vh>=Math.min(w,420))}
-function gameLimitMessage(id){let key=String(id).split(':').pop(),[w,h]=capabilities[key]||[300,420];return innerWidth>innerHeight&&innerHeight<500&&innerHeight>=w&&innerWidth>=h?'Rotate to portrait for a better playing area.':'Requires a larger playing area · play on a tablet or computer';}
+ let key=String(id).split(':').pop(),[w,h]=capabilities[key]||[300,420],vw=innerWidth,vh=innerHeight,orientation=gameOrientations[key];
+ if(orientation&&vw<=1024&&((orientation==='landscape'&&vh>vw)||(orientation==='portrait'&&vw>vh)))return false;
+ if(vw>vh&&vh<Math.min(h,420))return false;
+ return (vw>=w&&vh>=h)||(vw>=Math.max(600,h)&&vh>=Math.min(w,420));
+}
+function gameLimitMessage(id){
+ let key=String(id).split(':').pop(),orientation=gameOrientations[key],vw=innerWidth,vh=innerHeight;
+ if(orientation&&vw<=1024&&orientation==='landscape'&&vh>vw)return 'Rotate to landscape for a better playing area.';
+ if(orientation&&vw<=1024&&orientation==='portrait'&&vw>vh)return 'Rotate to portrait for a better playing area.';
+ return 'Requires a larger playing area · play on a tablet or computer';
+}
 function decorateCabinets(){
  if(view!=='arcade')return;
  let list=document.querySelectorAll('#content .cabinet');
  for(let b of list){let id=b.dataset.game||b.dataset.custom;if(!id)continue;let ok=canPlay(id);b.disabled=!ok;b.classList.toggle('deviceLimited',!ok);b.querySelector('.deviceNote')?.remove();if(!ok){let p=document.createElement('span');p.className='deviceNote';p.textContent=gameLimitMessage(id);b.append(p);b.title=p.textContent}else b.removeAttribute('title')}
 }
+let cabinetResizeTimer=0;
+window.addEventListener('resize',()=>{
+ if(cabinetResizeTimer)clearTimeout(cabinetResizeTimer);
+ cabinetResizeTimer=setTimeout(()=>{cabinetResizeTimer=0;if(view==='arcade')decorateCabinets()},120);
+},{passive:true});
 
 const renderUi=render;render=function(){
  renderUi();document.body.classList.toggle('sharedCourse',!!sharedScope);if($('floatCosmos'))$('floatCosmos').hidden=!!sharedScope||(view==='hub');

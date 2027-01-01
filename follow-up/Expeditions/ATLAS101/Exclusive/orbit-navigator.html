@@ -3,7 +3,7 @@ const link=e.target.closest('a[href]');if(!link||!/^https?:/.test(link.protocol)
 e.preventDefault();e.stopImmediatePropagation();
 if(e.isTrusted&&link.protocol==='https:')parent.postMessage({referencePanel:link.getAttribute('href')},'*')
 },true)</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Constellation Builder</title><style>:root{color-scheme:dark;font-family:system-ui,sans-serif;--c:#8aabff;color:#e9f3fa;background:#0b1629}
-*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 15% 0%,#294b64,#111c33 54%,#0a1223)}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 15% 0%,#294b64,#111c33 54%,#0a1223)}
 header{display:flex;align-items:center;gap:10px;padding:10px 15px;background:#101d30;border-bottom:1px solid #405879}
 header img{width:38px;height:38px}header h1{font-size:calc(clamp(17px,3vmin,25px) * var(--ac-scale,1));margin:0}header small,.tag{font:700 calc(11px * var(--ac-scale,1)) ui-monospace,monospace;letter-spacing:.11em;color:var(--c)}
 header #exit{margin-left:auto}button{font:inherit;color:inherit;background:#20364e;border:1px solid #507493;border-radius:10px;min-height:42px;padding:7px 13px;cursor:pointer}
@@ -41,7 +41,7 @@ h2,p{margin:0}p,small{color:#bad0e1;line-height:1.4}.row{display:flex;align-item
 .cbPip.current{border-color:#bb9dff;color:#edf6fc;box-shadow:0 0 9px #bb9dff66}
 .cbSoundBtn{padding:5px 12px;min-height:34px;border-radius:999px;font-size:.82rem;border:1px solid #435b73;background:#142137;color:#edf6fc;cursor:pointer}
 .cbSoundBtn:hover{border-color:#99e2df}
-.starMap.cbSky{position:relative;overflow:hidden;border-radius:18px;border:1px solid #435b73;background:radial-gradient(ellipse at 50% 45%,#152847 0%,#081022 72%);min-height:clamp(215px,36dvh,310px)}
+.starMap.cbSky{position:relative;overflow:hidden;border-radius:18px;border:1px solid #435b73;background:radial-gradient(ellipse at 50% 45%,#152847 0%,#081022 72%);min-height:clamp(215px,36svh,310px)}
 .cbActions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:4px}
 .cbInlineFeedback{flex:1;min-width:200px;font-size:.9rem;color:#dbeafe;margin:0}
 @media(orientation:landscape) and (max-height:900px){
@@ -50,7 +50,7 @@ h2,p{margin:0}p,small{color:#bad0e1;line-height:1.4}.row{display:flex;align-item
   .playPanel{padding:12px 16px;gap:8px}
   .cbHudBar{margin-bottom:2px}
   .playPanel h2{font-size:clamp(16px,2.2vw,20px)}
-  .starMap.cbSky{min-height:clamp(195px,34dvh,275px)}
+  .starMap.cbSky{min-height:clamp(195px,34svh,275px)}
   .cbActions button{min-height:38px;padding:6px 14px}
 }
 .starMap.cbSky canvas.cbSkyCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
@@ -281,11 +281,11 @@ html[data-system=ATLAS101]:not([data-edition=hardmode])[data-atlas-scheme=light]
 .settingsCategory>summary small{color:var(--ac-muted)}
 .settingsCategory>.categoryBody{padding:0 14px 14px;display:grid;gap:12px}
 .settingsCategory .settingsSectionUi{border-radius:12px;padding:12px}
-.guideDock{position:fixed;z-index:2147482000;inset:auto 16px 16px auto;width:min(390px,calc(100vw - 32px));max-height:65dvh;overflow:auto;background:var(--ac-panel);border:1px solid var(--ac-line);border-radius:18px;padding:16px;box-shadow:0 8px 32px #0005;color:var(--ac-text)}
+.guideDock{position:fixed;z-index:2147482000;inset:auto 16px 16px auto;width:min(390px,calc(100vw - 32px));max-height:65svh;overflow:auto;background:var(--ac-panel);border:1px solid var(--ac-line);border-radius:18px;padding:16px;box-shadow:0 8px 32px #0005;color:var(--ac-text)}
 .guideDock h2,.guideDock p{margin:0 0 8px}
 .guideDock .settingsActions{margin-top:12px}
 .tourTarget{outline:3px solid var(--ac-accent);outline-offset:4px;scroll-margin:20px}
-@media(max-width:650px){.guideDock{inset:auto 8px 8px;width:calc(100vw - 16px);max-height:48dvh}}
+@media(max-width:650px){.guideDock{inset:auto 8px 8px;width:calc(100vw - 16px);max-height:48svh}}
 .missionComplete{display:grid;gap:16px;max-width:1100px;margin:auto}
 .missionHero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:clamp(16px,3vw,30px);border:1px solid var(--line,#567088);border-radius:22px;background:var(--panel,#17233c)}
 .missionHero .missionArt{width:clamp(72px,13vw,142px);flex:none}
@@ -295,10 +295,10 @@ html[data-system=ATLAS101]:not([data-edition=hardmode])[data-atlas-scheme=light]
 .missionCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
 .missionCards .panel{min-width:0}
 .missionActions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.evidenceUi{display:block;width:100%;max-height:clamp(130px,27dvh,300px);object-fit:contain;border-radius:10px;background:#101d30}
+.evidenceUi{display:block;width:100%;max-height:clamp(130px,27svh,300px);object-fit:contain;border-radius:10px;background:#101d30}
 .evidenceButton{display:block;width:100%;margin-top:8px}
-.evidenceDialog{width:min(96vw,1150px);max-width:96vw;max-height:94dvh;overflow:auto;border:1px solid #58738b;border-radius:16px;background:#15263a;color:#f5f8ff;padding:14px}
-.evidenceDialog .evidenceUi{max-height:75dvh}
+.evidenceDialog{width:min(96vw,1150px);max-width:96vw;max-height:94svh;overflow:auto;border:1px solid #58738b;border-radius:16px;background:#15263a;color:#f5f8ff;padding:14px}
+.evidenceDialog .evidenceUi{max-height:75svh}
 .evidenceDialog::backdrop{background:#060b16cb}
 .puzzleUi{display:grid;gap:12px}
 .puzzleNodes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;position:relative;padding:12px;border-radius:15px;background:#141e37}
@@ -390,90 +390,19 @@ html[data-system=ATLAS101][data-edition=hardmode][data-atlas-scheme=light] body[
 html[data-system=ATLAS101][data-atlas-scheme=light] body[data-game=cosmos-world-news] .cwnBulletin{
  color:var(--cwn-light)
 }
-</style><style>.lanesUi{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.lanesUi button{padding:8px;min-height:48px;font-size:clamp(13px,2vw,18px)}.lanesUi button[aria-pressed=true]{color:#091d30;background:#82efe4;outline:2px solid white}.runHud{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.flightRunUi h2{font-size:clamp(17px,2.5vw,24px)}#runCanvas{height:clamp(160px,38dvh,430px)}#cue394{min-height:2em}</style><script src="../../../Assets/Shared/GameBridge.js"></script>
+</style><style>.lanesUi{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.lanesUi button{padding:8px;min-height:48px;font-size:clamp(13px,2vw,18px)}.lanesUi button[aria-pressed=true]{color:#091d30;background:#82efe4;outline:2px solid white}.runHud{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.flightRunUi h2{font-size:clamp(17px,2.5vw,24px)}#runCanvas{height:clamp(160px,38svh,430px)}#cue394{min-height:2em}</style><script src="../../../Assets/Shared/GameBridge.js"></script>
   <link rel="stylesheet" href="../../../Assets/Shared/ExclusiveGameShell.css">
-</head><body><header><img src="data:image/webp;base64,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" alt="Cosmos"><div><small>COSMOS FLIGHT SCHOOL</small><h1>Constellation Builder</h1></div><button id="exit">Exit game</button></header><main id="game"></main><script>window.MISSION_BRIEF=["Connect related knowledge stars.","Select two stars on the map, then confirm their link. Clear to start again.","Build five links. Three correct links pass the mission."];</script><script>/* Exclusive briefings pause their game until the host requests a launch. */
-(()=>{
-  let paused=false,open=false,launch=null,modal,button,serial=0,pending=null,holdingToken=null;
-  const raf=window.requestAnimationFrame.bind(window),caf=window.cancelAnimationFrame.bind(window);
-  const si=window.setInterval.bind(window),st=window.setTimeout.bind(window);
-  const ct=window.clearTimeout.bind(window),ci=window.clearInterval.bind(window);
-  const frames=new Map(),timers=new Map();
-  window.requestAnimationFrame=fn=>{
-    const id=++serial;
-    const run=t=>{
-      if(!frames.has(id))return;
-      if(paused||document.hidden){frames.set(id,{handle:st(()=>run(performance.now()),100),timeout:true});return}
-      frames.delete(id);fn(t);
-    };
-    frames.set(id,{handle:raf(run),timeout:false});return id;
-  };
-  window.cancelAnimationFrame=id=>{if(frames.has(id)){const f=frames.get(id);(f.timeout?ct:caf)(f.handle);frames.delete(id)}};
-  window.setInterval=(fn,ms,...args)=>{
-    const id=++serial;timers.set(id,{id:si(()=>{if(!paused&&!document.hidden)fn(...args)},ms),interval:true});return id;
-  };
-  window.setTimeout=(fn,ms,...args)=>{
-    const id=++serial;
-    const run=()=>{if(!timers.has(id))return;if(paused||document.hidden){timers.get(id).id=st(run,100);return}
-      timers.delete(id);fn(...args)};
-    timers.set(id,{id:st(run,ms),interval:false});return id;
-  };
-  function clear(id){const t=timers.get(id);if(t){(t.interval?ci:ct)(t.id);timers.delete(id)}}
-  window.clearTimeout=window.clearInterval=clear;
-  function send(type,token,message){if(parent!==window)parent.postMessage({atlasMsg:type,token,message},'*')}
-  function create(){
-    if(modal)return;
-    modal=document.createElement('div');modal.id='missionBrief';modal.hidden=true;
-    modal.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="missionBriefTitle" class="missionBriefPanel"><p class="missionBriefKicker">ATLAS COSMOSIS · EXPEDITION EXCLUSIVE</p><h1 id="missionBriefTitle"></h1><div class="missionBriefGrid"><article><h2>Mission</h2><p></p></article><article><h2>Controls & gameplay</h2><p></p></article><article><h2>Success & scoring</h2><p></p></article></div><div class="missionBriefActions"><button id="missionBriefBack">Close briefing</button><button class="primary" id="missionBriefStart">Start mission →</button></div></section>';
-    document.body.append(modal);modal.querySelector('h1').textContent=document.title;
-    const cat=document.querySelector('header img');
-    if(cat?.src){const im=document.createElement('img');im.className='missionBriefCosmos';im.src=cat.src;im.alt='Cosmos';modal.querySelector('.missionBriefKicker').prepend(im)}
-    modal.querySelectorAll('article p').forEach((el,i)=>el.textContent=window.MISSION_BRIEF[i]);
-    modal.querySelector('#missionBriefBack').onclick=()=>{
-      if(open){hide();return}
-      if(window.AtlasGameBridge){window.AtlasGameBridge.exit();return;}
-    };
-    modal.querySelector('#missionBriefStart').onclick=()=>{
-      const fn=launch;if(!fn){hide();return}
-      launch=null;window.dispatchEvent(new Event('atlas-replay-start'));hide();
-      Promise.resolve().then(()=>fn()).catch(err=>{console.error(err);});
-    };
-    button=document.createElement('button');button.id='missionHelpBtn';button.textContent='?';
-    button.title='Mission instructions';button.setAttribute('aria-label','Mission instructions');
-    button.onclick=()=>show(null);
-    const head=document.querySelector('body>header');
-    if(head)head.insertBefore(button,head.lastElementChild);else document.body.append(button);
-    button.hidden=true;
-  }
-  function hide(){
-    pending=null;if(modal)modal.querySelector('#missionBriefStart').disabled=false;
-    modal.hidden=true;paused=false;open=false;document.body.classList.remove('missionBriefPaused');
-    button.hidden=false;document.querySelector('main')?.removeAttribute('inert');button.focus();
-  }
-  function show(fn){
-    create();launch=fn;open=!fn;paused=true;modal.hidden=false;
-    document.body.classList.add('missionBriefPaused');document.querySelector('main')?.setAttribute('inert','');button.hidden=true;
-    modal.querySelector('#missionBriefBack').textContent=open?'Resume game':'Close briefing';
-    modal.querySelector('#missionBriefStart').textContent=open?'Resume mission →':'Start mission →';
-    modal.querySelector('#missionBriefStart').focus();
-  }
-  window.addEventListener('message',e=>{
-    if(e.source!==parent)return;
-    if(e.data?.atlasMsg==='missionActivate'&&e.data.token===holdingToken){holdingToken=null;paused=false;return}
-    if(!pending||e.data?.token!==pending.token)return;
-    if(e.data.atlasMsg==='missionContinue'){const go=pending.go;pending=null;go()}
-    if(e.data.atlasMsg==='missionCancel'){pending=null;modal.querySelector('#missionBriefStart').disabled=false}
-  });
-  window.showMissionBrief=show;
-  window.addEventListener('keydown',e=>{
-    if(modal&&!modal.hidden){e.stopImmediatePropagation();if(e.key==='Escape'&&open)hide()}
-  },true);
-  window.addEventListener('pagehide',()=>{
-    for(const f of frames.values())(f.timeout?ct:caf)(f.handle);frames.clear();
-    for(const id of [...timers.keys()])clear(id);
-  });
-})();
-</script><script>/* Focused Flight School missions, embedded in their offline game documents. */
+<style>
+@media (orientation: portrait) and (max-width: 500px) {
+  body:has(#cbSky) { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100svh; }
+  #game:has(#cbSky) { height: 100%; margin-block: 0; padding: 6px; }
+  #game .puzzleUi { height: 100%; padding: 8px; gap: 6px; grid-template-rows: auto auto minmax(0, 1fr) auto auto; }
+  #game .puzzleUi h2 { font-size: clamp(16px, 4.5vw, 21px); }
+  #game .cbHudBar { margin-bottom: 0; gap: 4px; }
+  #game .starMap.cbSky { aspect-ratio: auto; min-height: 0; }
+}
+</style>
+</head><body><header><img src="data:image/webp;base64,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" alt="Cosmos"><div><small>COSMOS FLIGHT SCHOOL</small><h1>Constellation Builder</h1></div><button id="exit">Exit game</button></header><main id="game"></main><script>window.MISSION_BRIEF=["Connect related knowledge stars.","Select two stars on the map, then confirm their link. Clear to start again.","Build five links. Three correct links pass the mission."];</script><script src="../../../Core/MissionBriefing.js"></script><script>/* Focused Flight School missions, embedded in their offline game documents. */
 const DATA={"id":"orbit-navigator"};
 const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -494,7 +423,7 @@ window.addEventListener('message',e=>{
 });
 function openSoundSettings(){settingsPaused=true;send('openSettings',{section:'sound'})}
 function finish(total,won=score>=Math.ceil(total*.6)){
- cleanup();cancelAnimationFrame(frame);
+ cleanup();AtlasGameBridge.cancelAnimationFrame(frame);
  $('game').innerHTML='<section class="resultView"><p class="tag">MISSION DEBRIEF</p><h2>'+(won?'Mission passed':'Mission ended')+'</h2><strong class="resultScore">'+score+' / '+total+'</strong><p>'+(won?'Your mission is complete.':'Review the guidance and try again when ready.')+'</p><button id="again" class="primary">Play again</button></section>';
  $('again').onclick=()=>showMissionBrief(start);send('report',{correct:score,total,won});
 }
@@ -559,7 +488,7 @@ function linkRound(){
    ctx.globalAlpha=s.life;ctx.fillStyle=s.col;ctx.beginPath();ctx.arc(s.x,s.y,2.4*s.life,0,Math.PI*2);ctx.fill();
   }
   ctx.globalAlpha=1;
-  frame=requestAnimationFrame(paint);
+  frame=AtlasGameBridge.requestAnimationFrame(paint);
  }
  sky.onpointermove=e=>{const r=sky.getBoundingClientRect();pointer={x:e.clientX-r.left,y:e.clientY-r.top}};
  sky.onpointerleave=()=>{pointer=null};
@@ -590,8 +519,8 @@ function linkRound(){
   acts.querySelector('[data-next-round]').onclick=()=>{round++;chosen=[];answered=false;if(round===links.length)finish(links.length);else linkRound()};
  };
  update();
- cleanup=()=>{skyActive=false;cancelAnimationFrame(frame)};
- frame=requestAnimationFrame(paint);
+ cleanup=()=>{skyActive=false;AtlasGameBridge.cancelAnimationFrame(frame)};
+ frame=AtlasGameBridge.requestAnimationFrame(paint);
 }
 function start(){cleanup();round=score=0;chosen=[];answered=false;linkRound()}
 window.addEventListener('message',e=>{if(e.source===parent&&e.data?.atlasMsg==='breakComplete')$('again')?.remove()});

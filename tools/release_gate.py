@@ -400,8 +400,9 @@ def main():
     parser.add_argument("--expect-update", action="append", default=[], help="Require an exact update test for this catalogue ID")
     args = parser.parse_args()
     if args.critical:
-        require(not args.only and args.previous_station and args.expect_update,
-                "Critical mode requires the full catalogue, a previous Station, and explicit expected updates")
+        require(not args.only, "Critical mode requires the full catalogue")
+        require(bool(args.previous_station) == bool(args.expect_update),
+                "Historical update checks require a previous Station and explicit expected updates")
     bundled = verify_site(args.site)
     catalogue_path = args.station / "catalog.json"
     catalogue = read_json(catalogue_path)

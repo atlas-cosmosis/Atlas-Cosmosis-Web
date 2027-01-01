@@ -408,7 +408,7 @@ function dialog(){
  <div class="supplyHeaderTools">
   <nav class="supplyKindNav" aria-label="Supply type">${[['','All'],['expedition','Expeditions'],['music','Cosmic Radio'],['theme','Themes']].map(([k,v])=>'<button type="button" data-kind="'+k+'"><span>'+v+'</span></button>').join('')}</nav>
   <div class="supplyToolsRight">
-   <nav class="supplyModeNav" aria-label="Availability">${['Latest','Available','Updates','Installed'].map(x=>'<button type="button" data-mode="'+x+'">'+x+'</button>').join('')}</nav>
+   <nav class="supplyModeNav" aria-label="Availability">${['Latest','Available','Updates','Installed'].map(x=>'<button type="button" data-mode="'+x+'">'+x+(x==='Updates'?'<span class="supplyModeBadge" hidden></span>':'')+'</button>').join('')}</nav>
    <button type="button" class="supplyZipBtn" data-add>Install .zip</button>
   </div>
  </div>
@@ -417,7 +417,7 @@ function dialog(){
   <div class="supplySubjectRow" role="group" aria-label="Filter by subject"></div>
  </div>
  <div class="supplyInstallProgress" hidden><strong role="status"></strong><progress aria-label="Download progress"></progress><small></small></div>
- <p role="status">Loading catalogue…</p><div class="packsPanel supplyTicketGrid"></div>`;
+ <p role="status">Loading catalogue…</p><div class="supplyUpdateNotice" role="status" aria-live="polite" hidden></div><div class="packsPanel supplyTicketGrid"></div>`;
  const zipAction=d.querySelector('.supplyZipBtn');
  if(zipAction)d.querySelector('.supplyCatHeader')?.append(zipAction);
  const list=d.lastElementChild,status=d.querySelector(':scope > p[role="status"]');
@@ -586,6 +586,7 @@ async function browse(category=""){
   const byLatest=[...indexed].sort((a,b)=>(b.stamp-a.stamp)||a.i.title.localeCompare(b.i.title,'en')||a.i.id.localeCompare(b.i.id));
   const kindButtons=[...d.querySelectorAll('[data-kind]')],modeButtons=[...d.querySelectorAll('[data-mode]')],searchInput=d.querySelector('input');
   const filterDeck=d.querySelector('.supplyFilterDeck'),ageStrip=d.querySelector('.supplyAgeStrip'),subjectRow=d.querySelector('.supplySubjectRow');
+  const updateNotice=d.querySelector('.supplyUpdateNotice'),updateTab=d.querySelector('[data-mode="Updates"]'),updateBadge=updateTab?.querySelector('.supplyModeBadge');
   await radioReadyPanel;
   let kind=category,mode=category?'Available':'Latest',activeLevel='',activeSubject='';
   function matches(i){
@@ -593,6 +594,12 @@ async function browse(category=""){
    if(i.type==='music')return radioPacks.some(p=>p.id===i.id||p.name===i.title);
    const code=localStorage.getItem('atlasPanelAlt.code.'+i.id)||i.id.replaceAll('-','').toUpperCase();
    return catalog.some(b=>b.systemId===code||b.systemName===i.title||i.id==='beacon-drift'&&b.systemId==='BEACON')
+  }
+  const updatesAvailable=indexed.reduce((total,{i})=>total+(matches(i)&&packStatus(i,true).update?1:0),0);
+  if(updateBadge){updateBadge.textContent=String(updatesAvailable);updateBadge.hidden=updatesAvailable===0;updateTab.setAttribute('aria-label',updatesAvailable?`Updates, ${updatesAvailable} available`:'Updates')}
+  if(updateNotice&&updatesAvailable){
+   updateNotice.hidden=false;
+   updateNotice.innerHTML=`<strong>${updatesAvailable} update${updatesAvailable===1?'':'s'} available</strong><span>New versions are ready for installed supplies.</span><button type="button" data-review-updates>Review updates</button>`;
   }
   function renderFilters(){
    const showExpedFilters=!kind||kind==='expedition';
@@ -728,6 +735,7 @@ async function browse(category=""){
    const btn=e.target.closest('button');if(!btn||busy)return;
    const x=btn.dataset;
    if('kind'in x){kind=x.kind;if(kind&&kind!=='expedition'){activeLevel='';activeSubject=''}d.querySelector('input').value='';list.scrollTop=0;draw()}
+   else if('reviewUpdates'in x){kind='';mode='Updates';activeLevel='';activeSubject='';d.querySelector('input').value='';list.scrollTop=0;draw()}
    else if('mode'in x){mode=x.mode;list.scrollTop=0;draw()}
    else if('level'in x){activeLevel=activeLevel===x.level?'':x.level;list.scrollTop=0;draw()}
    else if('subject'in x){activeSubject=activeSubject===x.subject?'':x.subject;list.scrollTop=0;draw()}

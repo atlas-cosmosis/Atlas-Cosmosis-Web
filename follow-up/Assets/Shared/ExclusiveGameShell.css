@@ -20,6 +20,10 @@
 .atlas-shell-topbar {
   width: 100%;
   box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  isolation: isolate;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -31,6 +35,12 @@
   border-radius: 14px;
   background: var(--ac-game-header-bg, var(--panel, rgba(10, 23, 40, 0.92)));
   color: var(--ac-game-header-ink, var(--ink, #f1f5f9));
+}
+
+/* Keep overscroll gestures inside the game frame; the host document must not
+   move when a player reaches the edge of a game panel. */
+html, body {
+  overscroll-behavior-y: contain;
 }
 
 .atlas-shell-topbar > :not(.atlas-shell-actions) {

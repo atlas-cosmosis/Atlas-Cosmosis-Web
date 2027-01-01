@@ -22,23 +22,23 @@ const OFFICIAL_PACKAGES = {
     "files": {
       "Exclusive/flight-news.html": {
         "size": 230870,
-        "sha256": "546597503b8d8ea6b00f804b350fca593f9d2be48a90ab2bddea71f9e6b42391"
+        "sha256": "715f287ac814f8026fcf7bc50647152feee0c858cbaaeca1d57fb481942b0824"
       },
       "Exclusive/fragment-run.html": {
-        "size": 64428,
-        "sha256": "43f3ce8f1abf65b19256713b4b8433a6414489be06e8d2a4de76273d5e21f262"
+        "size": 60042,
+        "sha256": "997438d056134593e2d202b43483892f0386950bfc9859cbaac1f4eb2c4d361d"
       },
       "Exclusive/orbit-navigator.html": {
-        "size": 59487,
-        "sha256": "ffee46e419c764c34adc204d1f0cda3b6b84a06becbf49605231a2f244151b10"
+        "size": 54931,
+        "sha256": "7b8c5d2a1e2b94f0e56f1bbf40d1c32ad557e165869848f62255fce6f9c48168"
       },
       "Expedition.html": {
-        "size": 145664,
-        "sha256": "13083fb7dc8774776e83933124e8a81d24576c7edeee8e9890da08cf001428c7"
+        "size": 145718,
+        "sha256": "8c68122247f10b1b06f6192723740298d984c0fe3704440fb5462377619cdfa2"
       },
       "Hardmode.html": {
-        "size": 146619,
-        "sha256": "fb5aee9215b3ae2031cc74ce12d466331dd97a3b6412550ee2222515a5ddc22a"
+        "size": 146673,
+        "sha256": "529f9b7b4d8ba1ba88c060fe5088ab2ea590a99128f4fc431009990d71d54b35"
       },
       "Knowledge-base.js": {
         "size": 52580,
@@ -54,7 +54,7 @@ const OFFICIAL_PACKAGES = {
       },
       "Package.json": {
         "size": 1592,
-        "sha256": "df326fac9105ca462f3db5bd53b6439d8be5fbd94846b2901bab36bf635a4d93"
+        "sha256": "75c9c4bed2d98550f18aa6022fcca1698a6cc6ea20f42901ce0b3388fafab7f5"
       }
     },
     "format": "atlas-expedition-2"
@@ -64,53 +64,53 @@ const OFFICIAL_PACKAGES = {
 // Verified official downloads from the candidate Station catalogue.
 const APPROVED_OFFICIAL_ZIPS = Object.freeze({
   "ANAT101": {
-    "manifest": "7a2010fc2e906ba77c52db99557f39c537621ab103bb7cb8645afab67282a5fa",
-    "sha256": "fba130f048652d848bc88f49281d616001fe820eb765d3a9a12ab93aba7f9954",
-    "size": 47087294
+    "manifest": "f6b93daae16b260f918768ef6f6c1386bf03e0481172cc44ef147f4f17427d29",
+    "sha256": "51283968a0a574ba95e7829a368ae75f6bee180dd1c077f87281e7b57945a23c",
+    "size": 47084920
   },
   "ASTR101": {
-    "manifest": "463afcc05cadecdd4c7204a0e9979f0b213d4911a324d0cf069ea510e448a4fd",
-    "sha256": "6c0aa79ad79a577434ee25c7b8573f56c856faa9c72d3a37b66b8032cd48501f",
-    "size": 1760145
+    "manifest": "1b3b47a7572e198f1cea22e552890ab4c7e6980e933f9458a278737bf979e96d",
+    "sha256": "a8e2a9da5045863e5931d6312e0cd874b4e0de1f135939a1359c0b383a667c34",
+    "size": 1760370
   },
   "DINO101": {
-    "manifest": "a629589292ffec8a0f0c55a2462564bd83e179edc70c2ddc650ba7201592c508",
-    "sha256": "bba7b4469cb8e74418abd996002d828c435e6c4c0e7b28da11ad8f27fcf6b162",
-    "size": 3465268
+    "manifest": "ed9f17de4ef84e4c5395248d98fce09f450883ec826e62fe888369ed4ff8ebe1",
+    "sha256": "41bacba246c1a0212f755c42479fdd0eb4cd50e993bb84087cf0d4958087b1e4",
+    "size": 3466673
   },
   "ECOL101": {
-    "manifest": "f189c3659a8b768cac227a58a23f3b9a0ab636b02c32045b53904b7d79c740a9",
-    "sha256": "830ecb76d127bbec19cdb64034f48bcfc686024bfe1eae70e355d05416307b5b",
-    "size": 473063
+    "manifest": "8001fcef0702abc82d4a53f899b03925e37f32fec1191e012815905ca9441b17",
+    "sha256": "972db2e3f9ed2590b49ec6681ad99f52245418646da8fea630197c82031b0b4c",
+    "size": 473242
   },
   "ENVR111": {
-    "manifest": "806356778d9153c073a238d469168b0c3ab52c2c5dd516ec98d3b7611961e66e",
-    "sha256": "9f812e183a038a9844d2cce1aa4e0bf4ab4ff006f23fa24713f68e8c91c59991",
-    "size": 960658
+    "manifest": "7056f4e6f0dd01c8456b87d1d32332b018098b2ec78e86a4e1bedcc7c5d58d93",
+    "sha256": "4b86c9457eaedd5bfeca18ac8f6bcc1ecf681660249c82d7fedcdade29adbe8c",
+    "size": 960830
   },
   "GEO101": {
-    "manifest": "92882370549790cd3b97523911c29a2671d3a041ea351420b1d3dcb033eaa763",
-    "sha256": "accb846c9d6d79fc02764829bf17a3f55f941b10cf9f63ef11bf878614e8260f",
-    "size": 1513721
+    "manifest": "c165eba1d943ae406fbc77ccbfbceb45dd5dd9ff2948ba9a98e359a5ad8a99c0",
+    "sha256": "6966363793d2b0d744819d09f3ee90bcaef45af88d6a58a91279e8fe4366e24b",
+    "size": 1518468
   },
   "HYDR311": {
-    "manifest": "8eb481138b5213b70b1982d4a292148fadd5ba2d847dd0d85973cc0a2c7b2c65",
-    "sha256": "0a2508b979e0749dfcb0c2a6e1d9f62c9b166f12f3ad375f381496edde4450c6",
-    "size": 597990
+    "manifest": "999c04ebed432fdc508cd76a95df9c752f70fc862b006bb8b232e6fe0ed8c772",
+    "sha256": "cf07a74e303a050e03be6bda8d01b033119b6998af358881c3adf1088eeb57c8",
+    "size": 597203
   },
   "INFR237": {
-    "manifest": "98132508e98de42c2eec2ca39c972c855c466fb29963f7bd9dc1b98f5c71f1c0",
-    "sha256": "33ab02e1419e7768f360e07ef2aa2a2e437676be2ff8f90a661b281a6383a46f",
-    "size": 2626948
+    "manifest": "6d8e050a2a5509f63b799f4308ff9c65f6c49cf7ac1d794d6552e9226ba1eb5e",
+    "sha256": "8cfd5e5ef16efc69409f2433921ebd1214b20a35b71d9cf8230534dd51adfe6d",
+    "size": 2629392
   },
   "MEDI101": {
-    "manifest": "7158d08489cc1ded17a12e8db30578713ff2d25eb840a4bde8c7d803ca8ed8a4",
-    "sha256": "e89324f503e2bcd90eafefe32bb2f72bbd1803aa166749e1fe8e8d9f2563d27b",
-    "size": 3852648
+    "manifest": "e7f603793372f6c0cadf73d11a472bc69137f9f278e6fe809787587b4ef55787",
+    "sha256": "5d73c8f483252b17a4e217a199793e7f3fe31a9abf2c601c94b5802a235280f5",
+    "size": 3853072
   },
   "PLAN121": {
-    "manifest": "50f07f8c787dfa90007fdaee01a5c0b7cb1d1159c90844e35a7242986ccd3dc6",
-    "sha256": "996844d781cb5bce0176b4b9c37c0ad0cdac38226b7d126cd84474eef8717bbd",
-    "size": 404407
+    "manifest": "fb88aaca327b20b91c14bb2d9af1bccde2d788d1df91349e1305f66a66b91a99",
+    "sha256": "2910409854a936280fa7c2c977b0113c82a44b1e0fdd7c5c10cfb7438cfc3b46",
+    "size": 404640
   }
 });

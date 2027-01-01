@@ -1125,20 +1125,3 @@ if(typeof applyPrefs==='function'){
  };
 }
 })();
-
-/* Lifecycle hook bridge for future Atlas Cosmosis modules */
-(function(){
-  if (!window.AtlasHooks) return;
-  if (typeof render === 'function') {
-    const _r = render;
-    render = function(...a){ const res = _r.apply(this, a); window.AtlasHooks.emit('render', { view: typeof view !== 'undefined' ? view : null }); return res; };
-  }
-  if (typeof applyPrefs === 'function') {
-    const _p = applyPrefs;
-    applyPrefs = function(...a){ const res = _p.apply(this, a); window.AtlasHooks.emit('applyPrefs', typeof state !== 'undefined' ? state.prefs : null); return res; };
-  }
-  if (typeof closeModal === 'function') {
-    const _m = closeModal;
-    closeModal = function(...a){ const res = _m.apply(this, a); window.AtlasHooks.emit('closeModal'); return res; };
-  }
-})();

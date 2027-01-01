@@ -168,6 +168,15 @@ window.AtlasGameBridge = (function () {
   const pauseListeners = new Set();
   let pauseOverlayEl = null;
   let pauseBtnEl = null;
+  const nativeRAF = window.requestAnimationFrame.bind(window);
+  const nativeCAF = window.cancelAnimationFrame.bind(window);
+  const nativeTimeout = window.setTimeout.bind(window);
+  const nativeClearTimeout = window.clearTimeout.bind(window);
+  let taskSequence = 0;
+  let virtualFrameTime = performance.now();
+  let lastFrameTime = 0;
+  const frameTasks = new Map();
+  const timerTasks = new Map();
 
   function getTimerPace() {
     try {
@@ -215,6 +224,60 @@ window.AtlasGameBridge = (function () {
   function onPause(cb) {
     if (typeof cb === 'function') pauseListeners.add(cb);
     return () => pauseListeners.delete(cb);
+  }
+
+  // Explicit game clock API: game code opts in instead of replacing browser globals.
+  function requestGameFrame(callback) {
+    if (typeof callback !== 'function') throw new TypeError('Frame callback must be a function');
+    const id = ++taskSequence;
+    const task = { handle: 0, timeout: false, callback };
+    frameTasks.set(id, task);
+    const tick = now => {
+      if (!frameTasks.has(id)) return;
+      if (paused || document.hidden) {
+        task.timeout = true;
+        task.handle = nativeTimeout(() => { task.timeout = false; task.handle = nativeRAF(tick); }, 80);
+        return;
+      }
+      frameTasks.delete(id);
+      const delta = lastFrameTime ? Math.max(0, Math.min(100, now - lastFrameTime)) : 0;
+      lastFrameTime = now;
+      virtualFrameTime += delta * (getTimerPace() === 1.5 ? 1 / 1.5 : 1);
+      callback(virtualFrameTime);
+    };
+    task.handle = nativeRAF(tick);
+    return id;
+  }
+
+  function cancelGameFrame(id) {
+    const task = frameTasks.get(id);
+    if (!task) return;
+    (task.timeout ? nativeClearTimeout : nativeCAF)(task.handle);
+    frameTasks.delete(id);
+  }
+
+  function scheduleGameTimeout(callback, delay, repeat, args) {
+    if (typeof callback !== 'function') throw new TypeError('Timer callback must be a function');
+    const id = ++taskSequence;
+    const wait = Math.max(0, Number(delay) || 0);
+    const task = { handle: 0, repeat, callback, args, wait };
+    timerTasks.set(id, task);
+    const run = () => {
+      if (!timerTasks.has(id)) return;
+      if (paused || document.hidden) { task.handle = nativeTimeout(run, 80); return; }
+      if (!repeat) timerTasks.delete(id);
+      callback.apply(window, args);
+      if (repeat && timerTasks.has(id)) task.handle = nativeTimeout(run, wait);
+    };
+    task.handle = nativeTimeout(run, wait);
+    return id;
+  }
+
+  function clearGameTimer(id) {
+    const task = timerTasks.get(id);
+    if (!task) return;
+    nativeClearTimeout(task.handle);
+    timerTasks.delete(id);
   }
 
   function injectSharedStyles() {
@@ -344,7 +407,6 @@ window.AtlasGameBridge = (function () {
     }
     if (wrong && !orientationPaused) {
       orientationPaused = true;
-      wrapTimersForPause();
       paused = true;
       pauseListeners.forEach(fn => { try { fn(true); } catch (_) {} });
     } else if (!wrong && orientationPaused) {
@@ -409,42 +471,8 @@ window.AtlasGameBridge = (function () {
   }
 
   // Virtual-clock wrapper for universal pause & timer pacing in timed games
-  let timeWrapped = false;
-  function wrapTimersForPause() {
-    if (timeWrapped) return;
-    timeWrapped = true;
-    const origRAF = window.requestAnimationFrame.bind(window);
-    let lastReal = performance.now();
-    let virtualNow = lastReal;
-    window.requestAnimationFrame = function (cb) {
-      return origRAF(function (realNow) {
-        const rawDt = Math.max(0, Math.min(100, realNow - lastReal));
-        lastReal = realNow;
-        if (paused) {
-          // Keep loop alive without advancing game clock or calling frame tick
-          window.requestAnimationFrame(cb);
-          return;
-        }
-        const pace = getTimerPace();
-        const scale = pace === 1.5 ? (1 / 1.5) : 1;
-        virtualNow += rawDt * scale;
-        cb(virtualNow);
-      });
-    };
-    const origSetInterval = window.setInterval.bind(window);
-    window.setInterval = function (fn, delay) {
-      const args = Array.prototype.slice.call(arguments, 2);
-      const wrapped = function () {
-        if (paused) return;
-        if (typeof fn === 'function') fn.apply(this, args);
-      };
-      return origSetInterval(wrapped, delay);
-    };
-  }
-
   function enableUniversalPause(opts) {
     const cfg = Object.assign({ timed: true }, opts || {});
-    wrapTimersForPause();
     const mountAuto = () => {
       const candidates = ['.h-actions', '.header-actions', '.hdr-actions', '.hdr-right', '.topbar-right', '.hud-right', '.actions', '.g-hud', '.hud-pills', '.controls', '.runHud', 'header .right', 'header'];
       let chosen = cfg.container || null;
@@ -644,6 +672,12 @@ window.AtlasGameBridge = (function () {
     setPaused,
     togglePause,
     onPause,
+    requestAnimationFrame: requestGameFrame,
+    cancelAnimationFrame: cancelGameFrame,
+    setTimeout: (callback, delay, ...args) => scheduleGameTimeout(callback, delay, false, args),
+    setInterval: (callback, delay, ...args) => scheduleGameTimeout(callback, delay, true, args),
+    clearTimeout: clearGameTimer,
+    clearInterval: clearGameTimer,
     getTimerPace,
     setTimerPace,
     triggerPatch(patchId) { if (typeof patchId === 'string' && patchId) post('patchEvent', { patchId }); },

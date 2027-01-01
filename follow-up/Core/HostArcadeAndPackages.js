@@ -2080,7 +2080,7 @@ const AtlasGameFlow=(()=>{
     const el=document.createElement('dialog');c.el=el;
     el.className='arcadeFlow arcadeFlow arcadeFlow-'+variants[kind]+' arcadeFlow-'+stage;
     el.setAttribute('aria-label',label+' transition');
-    el.style.cssText='position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:16px;box-sizing:border-box;border:0;overflow:hidden;display:grid;place-items:center;color:#f4faff;background:radial-gradient(ellipse at center,'+p.mid+' 0%,'+p.dark+' 62%,#08121f 100%);z-index:2147483647;font-family:system-ui,sans-serif;isolation:isolate;';
+    el.style.cssText='position:fixed;inset:0;width:100vw;height:100svh;max-width:none;max-height:none;margin:0;padding:16px;box-sizing:border-box;border:0;overflow:hidden;display:grid;place-items:center;color:#f4faff;background:radial-gradient(ellipse at center,'+p.mid+' 0%,'+p.dark+' 62%,#08121f 100%);z-index:2147483647;font-family:system-ui,sans-serif;isolation:isolate;';
     el.style.setProperty('--transition-primary',p.primary);
     el.style.setProperty('--transition-accent',p.light);
     el.innerHTML='<svg aria-hidden="true" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" fill="none" stroke="'+p.light+'" stroke-width="2.5" style="position:absolute;inset:0;width:100%;height:100%;opacity:.65;pointer-events:none;transform-origin:center">'+AtlasResources8.transition('transition.arcade.'+variants[kind])+'</svg>'+

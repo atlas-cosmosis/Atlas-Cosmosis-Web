@@ -7,15 +7,15 @@
   const style = document.createElement('style');
   style.dataset.atlasExpeditionHub = '';
   style.textContent = `
-    html:has(body.home-view .atlasSharedHome), body.home-view:has(.atlasSharedHome) { height:100dvh; min-height:0; overflow:hidden; }
+    html:has(body.home-view .atlasSharedHome), body.home-view:has(.atlasSharedHome) { height:100svh; min-height:0; overflow:hidden; }
     body.home-view:has(.atlasSharedHome) { display:flex; flex-direction:column; }
     body.home-view:has(.atlasSharedHome)>header,body.home-view:has(.atlasSharedHome)>nav { flex:none; }
-    html body.home-view:has(.atlasSharedHome)>main { flex:1 1 0; width:100%; min-height:0; overflow:hidden; padding:clamp(4px,1dvh,12px) clamp(8px,2vw,20px); display:flex; }
-    html body.home-view>main>.home.atlasSharedHome { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; width:100%; height:100%; min-height:0; padding:0; gap:clamp(6px,1.5dvh,14px); align-items:center; justify-items:center; }
+    html body.home-view:has(.atlasSharedHome)>main { flex:1 1 0; width:100%; min-height:0; overflow:hidden; padding:clamp(4px,1svh,12px) clamp(8px,2vw,20px); display:flex; }
+    html body.home-view>main>.home.atlasSharedHome { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; width:100%; height:100%; min-height:0; padding:0; gap:clamp(6px,1.5svh,14px); align-items:center; justify-items:center; }
     html body .atlasSharedHome>.atlas-expedition-intro { display:none; }
-    html body .atlasSharedHome .home-orbit { --hub-icon:clamp(46px,min(10vw,13.2dvh),76px); position:relative!important; display:grid; place-items:center; width:min(94vw,760px); height:100%; max-height:450px; min-height:clamp(180px,56dvh,430px)!important; aspect-ratio:auto; margin:0 auto; padding:0; overflow:visible; }
+    html body .atlasSharedHome .home-orbit { --hub-icon:clamp(46px,min(10vw,13.2svh),76px); position:relative!important; display:grid; place-items:center; width:min(94vw,760px); height:100%; max-height:450px; min-height:clamp(180px,56svh,430px)!important; aspect-ratio:auto; margin:0 auto; padding:0; overflow:visible; }
     html body .atlasSharedHome .home-orbit:before { content:''; position:absolute; inset:13% 11%; border:1px dashed var(--line,#557587); border-radius:50%; transform:none; opacity:.75; pointer-events:none; }
-    html body .atlasSharedHome .home-orbit>img { width:clamp(75px,min(17vw,23.5dvh),143px)!important; max-width:143px!important; height:auto; max-height:39%; object-fit:contain; z-index:1; }
+    html body .atlasSharedHome .home-orbit>img { width:clamp(75px,min(17vw,23.5svh),143px)!important; max-width:143px!important; height:auto; max-height:39%; object-fit:contain; z-index:1; }
     html body .atlasSharedHome .home-orbit button[data-go] { position:absolute!important; transform:translate(-50%,-50%)!important; width:max-content!important; max-width:none; min-width:0; min-height:44px; display:grid; justify-items:center; align-items:center; gap:4px; padding:2px 4px; margin:0; border:0!important; background:transparent!important; box-shadow:none!important; z-index:2; white-space:nowrap; }
     html body .atlasSharedHome .home-orbit button[data-go]::before,html body .atlasSharedHome .home-orbit button[data-go]::after { display:none; }
     html body .atlasSharedHome .home-orbit button[data-go] i { display:grid; place-items:center; width:var(--hub-icon)!important; height:var(--hub-icon)!important; aspect-ratio:1; background:none!important; border:0!important; box-shadow:none!important; }
@@ -37,7 +37,7 @@
     html body .atlasSharedHome .homeMeta { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px 12px; width:100%; }
     html body .atlasSharedHome .homeCount { font-size:.84rem; color:var(--muted); }
     @media(orientation:portrait) { html body .atlasSharedHome .home-orbit { width:min(96vw,440px); max-height:430px; --hub-icon:clamp(42px,13vw,60px); } html body .atlasSharedHome .home-orbit>img { width:clamp(58px,18vw,92px)!important; max-width:92px!important; } html body .atlasSharedHome .home-orbit button[data-go] small { font-size:clamp(.72rem,3.1vw,.86rem); padding:.16em .52em; } }
-    @media(orientation:landscape) and (max-height:460px) { html body .atlasSharedHome .home-orbit { --hub-icon:clamp(28px,9.5dvh,40px); min-height:clamp(150px,45dvh,220px)!important; } html body .atlasSharedHome .home-orbit>img { width:clamp(42px,14dvh,62px)!important; max-width:62px!important; } html body .atlasSharedHome .home-orbit button[data-go] small { font-size:.7rem; } html body .atlasSharedHome .home-orbit button[data-orbit-slot=lab] { top:91%!important; } html body .atlasSharedHome .homeFoot { flex-direction:row; flex-wrap:wrap; justify-content:center; gap:4px 12px; } html body .atlasSharedHome .homeMeta { width:auto; } }
+    @media(orientation:landscape) and (max-height:460px) { html body .atlasSharedHome .home-orbit { --hub-icon:clamp(28px,9.5svh,40px); min-height:clamp(150px,45svh,220px)!important; } html body .atlasSharedHome .home-orbit>img { width:clamp(42px,14svh,62px)!important; max-width:62px!important; } html body .atlasSharedHome .home-orbit button[data-go] small { font-size:.7rem; } html body .atlasSharedHome .home-orbit button[data-orbit-slot=lab] { top:91%!important; } html body .atlasSharedHome .homeFoot { flex-direction:row; flex-wrap:wrap; justify-content:center; gap:4px 12px; } html body .atlasSharedHome .homeMeta { width:auto; } }
   `;
   document.head.append(style);
   let pending = false;

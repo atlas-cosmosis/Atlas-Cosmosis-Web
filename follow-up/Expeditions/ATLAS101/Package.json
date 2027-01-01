@@ -21,23 +21,23 @@
   "files": {
     "Exclusive/flight-news.html": {
       "size": 230870,
-      "sha256": "546597503b8d8ea6b00f804b350fca593f9d2be48a90ab2bddea71f9e6b42391"
+      "sha256": "715f287ac814f8026fcf7bc50647152feee0c858cbaaeca1d57fb481942b0824"
     },
     "Exclusive/fragment-run.html": {
-      "size": 64428,
-      "sha256": "43f3ce8f1abf65b19256713b4b8433a6414489be06e8d2a4de76273d5e21f262"
+      "size": 60042,
+      "sha256": "997438d056134593e2d202b43483892f0386950bfc9859cbaac1f4eb2c4d361d"
     },
     "Exclusive/orbit-navigator.html": {
-      "size": 59487,
-      "sha256": "ffee46e419c764c34adc204d1f0cda3b6b84a06becbf49605231a2f244151b10"
+      "size": 54931,
+      "sha256": "7b8c5d2a1e2b94f0e56f1bbf40d1c32ad557e165869848f62255fce6f9c48168"
     },
     "Expedition.html": {
-      "size": 145664,
-      "sha256": "13083fb7dc8774776e83933124e8a81d24576c7edeee8e9890da08cf001428c7"
+      "size": 145718,
+      "sha256": "8c68122247f10b1b06f6192723740298d984c0fe3704440fb5462377619cdfa2"
     },
     "Hardmode.html": {
-      "size": 146619,
-      "sha256": "fb5aee9215b3ae2031cc74ce12d466331dd97a3b6412550ee2222515a5ddc22a"
+      "size": 146673,
+      "sha256": "529f9b7b4d8ba1ba88c060fe5088ab2ea590a99128f4fc431009990d71d54b35"
     },
     "Knowledge-base.js": {
       "size": 52580,

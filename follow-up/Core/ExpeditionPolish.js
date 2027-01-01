@@ -20,14 +20,10 @@
      }
    }
  })();
- if(typeof expedition!=='function'||typeof S==='undefined')return;
- const original=expedition;
- expedition=function(){
+ window.AtlasExpeditionMissionView=function(ctx){
+   const {S,pages,DATA,esc,bar,cosmosImg,disc,count}=ctx;
    const total=pages.length,recovered=new Set(S.ids).size;
-   if(recovered<total){
-     const html=original();
-     return typeof html==='string'?html.replace(/<button[^>]*data-lesson[^>]*>[^<]*Resume[^<]*<\/button>/i,'<button data-go="home">← Expedition home</button>'):html;
-   }
+   if(recovered<total)return null;
    const cards=DATA.planets.map((p,i)=>`
      <article class="missionPlanet">
        <div class="missionPlanetHead">${disc(i)}<div>
