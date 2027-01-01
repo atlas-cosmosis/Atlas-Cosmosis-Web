@@ -35,7 +35,7 @@ jobs:
 
       - name: Require an exact Supply Station commit
         env:
-          SUPPLY_STATION_COMMIT: bb3d05ad1e5c80e68ff38cb7bf492bda954d798a
+          SUPPLY_STATION_COMMIT: 113f0bde1b8bd81006e1060621e9f1f0e690af85
         run: |
           if [[ ! "$SUPPLY_STATION_COMMIT" =~ ^[a-fA-F0-9]{40}$ ]]; then
             echo "::error::Set SUPPLY_STATION_COMMIT to the full commit SHA for this release."
@@ -46,7 +46,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: atlas-cosmosis/Supply-Station
-          ref: bb3d05ad1e5c80e68ff38cb7bf492bda954d798a
+          ref: 113f0bde1b8bd81006e1060621e9f1f0e690af85
           path: .station-candidate
           persist-credentials: false
 
@@ -73,7 +73,7 @@ jobs:
           python tools/release_gate.py --site _site --station .station-candidate \
             --previous-station .station-baseline --critical \
             --expect-update dino101 --expect-update astr101 --expect-update medi101 \
-            --expect-update ecol101 --expect-update envr111 --expect-update infr237 --expect-update plan121
+            --expect-update ecol101 --expect-update envr111 --expect-update infr237 --expect-update plan121 --expect-update geo101
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

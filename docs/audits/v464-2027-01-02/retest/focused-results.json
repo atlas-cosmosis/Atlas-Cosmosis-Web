@@ -1,0 +1,879 @@
+[
+  {
+    "phase": "after",
+    "code": "DINO101",
+    "game": "dino-roam",
+    "w": 320,
+    "h": 568,
+    "errors": [],
+    "guard": true,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "DINO101",
+    "game": "dino-roam",
+    "w": 360,
+    "h": 740,
+    "errors": [],
+    "guard": true,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "DINO101",
+    "game": "dino-roam",
+    "w": 390,
+    "h": 844,
+    "errors": [],
+    "guard": true,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "DINO101",
+    "game": "dino-roam",
+    "w": 600,
+    "h": 960,
+    "errors": [],
+    "guard": true,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "DINO101",
+    "game": "dino-roam",
+    "w": 768,
+    "h": 1024,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [
+      {
+        "width": 202.34375,
+        "height": 125.90625,
+        "ratio": 1.6070985356167784,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 202.34375,
+        "height": 125.90625,
+        "ratio": 1.6070985356167784,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 202.34375,
+        "height": 125.90625,
+        "ratio": 1.6070985356167784,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 202.34375,
+        "height": 125.90625,
+        "ratio": 1.6070985356167784,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 202.34375,
+        "height": 125.90625,
+        "ratio": 1.6070985356167784,
+        "backing": 1.6071428571428572
+      }
+    ],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "DINO101",
+    "game": "dino-roam",
+    "w": 800,
+    "h": 1280,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [
+      {
+        "width": 213.0625,
+        "height": 132.578125,
+        "ratio": 1.6070713022981733,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 213.0625,
+        "height": 132.578125,
+        "ratio": 1.6070713022981733,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 213.0625,
+        "height": 132.578125,
+        "ratio": 1.6070713022981733,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 213.0625,
+        "height": 132.578125,
+        "ratio": 1.6070713022981733,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 213.0625,
+        "height": 132.578125,
+        "ratio": 1.6070713022981733,
+        "backing": 1.6071428571428572
+      }
+    ],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "DINO101",
+    "game": "dino-roam",
+    "w": 1024,
+    "h": 640,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [
+      {
+        "width": 115.6875,
+        "height": 71.984375,
+        "ratio": 1.6071196006077708,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 115.6875,
+        "height": 71.984375,
+        "ratio": 1.6071196006077708,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 115.703125,
+        "height": 72,
+        "ratio": 1.6069878472222223,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 115.6875,
+        "height": 71.984375,
+        "ratio": 1.6071196006077708,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 115.703125,
+        "height": 72,
+        "ratio": 1.6069878472222223,
+        "backing": 1.6071428571428572
+      }
+    ],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "DINO101",
+    "game": "dino-roam",
+    "w": 1366,
+    "h": 768,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [
+      {
+        "width": 193.21875,
+        "height": 120.234375,
+        "ratio": 1.6070175438596492,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 193.21875,
+        "height": 120.234375,
+        "ratio": 1.6070175438596492,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 193.25,
+        "height": 120.25,
+        "ratio": 1.607068607068607,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 193.21875,
+        "height": 120.234375,
+        "ratio": 1.6070175438596492,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 193.25,
+        "height": 120.25,
+        "ratio": 1.607068607068607,
+        "backing": 1.6071428571428572
+      }
+    ],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "DINO101",
+    "game": "dino-roam",
+    "w": 844,
+    "h": 390,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [
+      {
+        "width": 92.65625,
+        "height": 57.65625,
+        "ratio": 1.6070460704607046,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 92.65625,
+        "height": 57.65625,
+        "ratio": 1.6070460704607046,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 92.65625,
+        "height": 57.65625,
+        "ratio": 1.6070460704607046,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 92.65625,
+        "height": 57.65625,
+        "ratio": 1.6070460704607046,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 92.65625,
+        "height": 57.65625,
+        "ratio": 1.6070460704607046,
+        "backing": 1.6071428571428572
+      }
+    ],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "DINO101",
+    "game": "dino-roam",
+    "w": 1920,
+    "h": 1080,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [
+      {
+        "width": 193.21875,
+        "height": 120.234375,
+        "ratio": 1.6070175438596492,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 193.21875,
+        "height": 120.234375,
+        "ratio": 1.6070175438596492,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 193.25,
+        "height": 120.25,
+        "ratio": 1.607068607068607,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 193.21875,
+        "height": 120.234375,
+        "ratio": 1.6070175438596492,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 193.25,
+        "height": 120.25,
+        "ratio": 1.607068607068607,
+        "backing": 1.6071428571428572
+      }
+    ],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "DINO101",
+    "game": "dino-roam",
+    "w": 2560,
+    "h": 1440,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [
+      {
+        "width": 193.21875,
+        "height": 120.234375,
+        "ratio": 1.6070175438596492,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 193.21875,
+        "height": 120.234375,
+        "ratio": 1.6070175438596492,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 193.25,
+        "height": 120.25,
+        "ratio": 1.607068607068607,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 193.21875,
+        "height": 120.234375,
+        "ratio": 1.6070175438596492,
+        "backing": 1.6071428571428572
+      },
+      {
+        "width": 193.25,
+        "height": 120.25,
+        "ratio": 1.607068607068607,
+        "backing": 1.6071428571428572
+      }
+    ],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "frame-forensics",
+    "w": 320,
+    "h": 568,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "frame-forensics",
+    "w": 360,
+    "h": 740,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "frame-forensics",
+    "w": 390,
+    "h": 844,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "frame-forensics",
+    "w": 600,
+    "h": 960,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "frame-forensics",
+    "w": 768,
+    "h": 1024,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "frame-forensics",
+    "w": 800,
+    "h": 1280,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "frame-forensics",
+    "w": 1024,
+    "h": 640,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "frame-forensics",
+    "w": 1366,
+    "h": 768,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "frame-forensics",
+    "w": 844,
+    "h": 390,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "frame-forensics",
+    "w": 1920,
+    "h": 1080,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "frame-forensics",
+    "w": 2560,
+    "h": 1440,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "lateral-lab",
+    "w": 320,
+    "h": 568,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "lateral-lab",
+    "w": 360,
+    "h": 740,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "lateral-lab",
+    "w": 390,
+    "h": 844,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "lateral-lab",
+    "w": 600,
+    "h": 960,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "lateral-lab",
+    "w": 768,
+    "h": 1024,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "lateral-lab",
+    "w": 800,
+    "h": 1280,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "lateral-lab",
+    "w": 1024,
+    "h": 640,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "lateral-lab",
+    "w": 1366,
+    "h": 768,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "lateral-lab",
+    "w": 844,
+    "h": 390,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "lateral-lab",
+    "w": 1920,
+    "h": 1080,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "MEDI101",
+    "game": "lateral-lab",
+    "w": 2560,
+    "h": 1440,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 0
+  },
+  {
+    "phase": "after",
+    "code": "GEO101",
+    "game": "atlas-quest",
+    "w": 320,
+    "h": 568,
+    "errors": [],
+    "guard": true,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 1
+  },
+  {
+    "phase": "after",
+    "code": "GEO101",
+    "game": "atlas-quest",
+    "w": 360,
+    "h": 740,
+    "errors": [],
+    "guard": true,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 1
+  },
+  {
+    "phase": "after",
+    "code": "GEO101",
+    "game": "atlas-quest",
+    "w": 390,
+    "h": 844,
+    "errors": [],
+    "guard": true,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 1
+  },
+  {
+    "phase": "after",
+    "code": "GEO101",
+    "game": "atlas-quest",
+    "w": 600,
+    "h": 960,
+    "errors": [],
+    "guard": true,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 1
+  },
+  {
+    "phase": "after",
+    "code": "GEO101",
+    "game": "atlas-quest",
+    "w": 768,
+    "h": 1024,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 1
+  },
+  {
+    "phase": "after",
+    "code": "GEO101",
+    "game": "atlas-quest",
+    "w": 800,
+    "h": 1280,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 1
+  },
+  {
+    "phase": "after",
+    "code": "GEO101",
+    "game": "atlas-quest",
+    "w": 1024,
+    "h": 640,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 1
+  },
+  {
+    "phase": "after",
+    "code": "GEO101",
+    "game": "atlas-quest",
+    "w": 1366,
+    "h": 768,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 1
+  },
+  {
+    "phase": "after",
+    "code": "GEO101",
+    "game": "atlas-quest",
+    "w": 844,
+    "h": 390,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 1
+  },
+  {
+    "phase": "after",
+    "code": "GEO101",
+    "game": "atlas-quest",
+    "w": 1920,
+    "h": 1080,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 1
+  },
+  {
+    "phase": "after",
+    "code": "GEO101",
+    "game": "atlas-quest",
+    "w": 2560,
+    "h": 1440,
+    "errors": [],
+    "guard": false,
+    "headerSpill": [],
+    "previews": [],
+    "off": [],
+    "covered": [],
+    "horizontal": 0,
+    "docScroll": 1
+  }
+]

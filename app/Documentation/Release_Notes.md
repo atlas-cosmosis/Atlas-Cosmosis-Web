@@ -1,3 +1,12 @@
+## 4.6.5 pre-release
+
+- Integrate the audited responsive header, tab, contrast, canvas and expedition-home fixes.
+- Keep Media Literacy headers and answer controls visible; contain reading panels and reset panel scroll between cases.
+- Correct Dino preview proportions and Atlas Quest viewport-height fallbacks.
+- Consolidate repeated game CSS in the existing shared shell (first pass; further consolidation remains).
+- Cache the original Cosmos WebP assets, honour OS reduced motion, and retain OGG-only audio.
+- Deploy from the normal app source tree with exact package, offline inventory and Supply Station pins.
+
 # Atlas Cosmosis 4.6.3 (Pre-release) · revision 12 · 1 January 2027
 
 - Fixed the Expeditions shelf spacing beneath the paused immersive bar at portrait and landscape sizes.

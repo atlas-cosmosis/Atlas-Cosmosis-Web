@@ -184,6 +184,16 @@ def exercise_editions_and_games(page, manifest, expected_games):
                 })""")
                 if width > height and height >= 500 and not layout["guard"]:
                     require(layout["scroll"] <= 2, f"{game}: tablet landscape scrolls {layout['scroll']}px at {width}x{height}")
+                if game.rsplit(":", 1)[-1] in ("frame-forensics", "lateral-lab"):
+                    unreachable = frame.locator("html").evaluate("""() => {
+                        const selectors='header.topbar button,#choicesGrid button,.tab-bar button,.verdicts button';
+                        return [...document.querySelectorAll(selectors)].filter(el => {
+                            const r=el.getBoundingClientRect(), s=getComputedStyle(el);
+                            return !el.disabled && r.width>0 && r.height>0 && s.visibility!=='hidden' &&
+                                (r.left< -1 || r.top< -1 || r.right>innerWidth+1 || r.bottom>innerHeight+1);
+                        }).map(el => el.id || el.textContent.trim());
+                    }""")
+                    require(not unreachable, f"{game}: essential controls outside viewport at {width}x{height}: {unreachable}")
                 evidence = os.environ.get("ATLAS_REGRESSION_EVIDENCE")
                 if evidence:
                     target = Path(evidence) / manifest["id"]

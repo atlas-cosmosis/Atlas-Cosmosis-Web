@@ -1,0 +1,98 @@
+[
+  {
+    "code": "DINO101",
+    "game": "dino-roam",
+    "phase": "before",
+    "frames": 89,
+    "medianFrameMs": 16.699999999999932,
+    "p95FrameMs": 16.800000000000068,
+    "scriptMs": 68.453,
+    "layoutMs": 0.0,
+    "heapMB": 1.7612533569335938,
+    "errors": []
+  },
+  {
+    "code": "DINO101",
+    "game": "dino-roam",
+    "phase": "after",
+    "frames": 89,
+    "medianFrameMs": 16.699999999999818,
+    "p95FrameMs": 16.700000000000045,
+    "scriptMs": 60.623,
+    "layoutMs": 0.0,
+    "heapMB": 1.7215766906738281,
+    "errors": []
+  },
+  {
+    "code": "MEDI101",
+    "game": "frame-forensics",
+    "phase": "before",
+    "frames": 89,
+    "medianFrameMs": 16.69999999999999,
+    "p95FrameMs": 16.700000000000045,
+    "scriptMs": 5.162,
+    "layoutMs": 0.0,
+    "heapMB": 1.6138534545898438,
+    "errors": []
+  },
+  {
+    "code": "MEDI101",
+    "game": "frame-forensics",
+    "phase": "after",
+    "frames": 89,
+    "medianFrameMs": 16.699999999999932,
+    "p95FrameMs": 16.700000000000045,
+    "scriptMs": 7.748999999999999,
+    "layoutMs": 0.0,
+    "heapMB": 1.6139488220214844,
+    "errors": []
+  },
+  {
+    "code": "MEDI101",
+    "game": "lateral-lab",
+    "phase": "before",
+    "frames": 89,
+    "medianFrameMs": 16.700000000000045,
+    "p95FrameMs": 16.799999999999955,
+    "scriptMs": 3.617000000000002,
+    "layoutMs": 0.0,
+    "heapMB": 1.6286087036132812,
+    "errors": []
+  },
+  {
+    "code": "MEDI101",
+    "game": "lateral-lab",
+    "phase": "after",
+    "frames": 89,
+    "medianFrameMs": 16.69999999999999,
+    "p95FrameMs": 16.700000000000045,
+    "scriptMs": 5.1949999999999985,
+    "layoutMs": 0.0,
+    "heapMB": 1.6289558410644531,
+    "errors": []
+  },
+  {
+    "code": "GEO101",
+    "game": "atlas-quest",
+    "phase": "before",
+    "frames": 89,
+    "medianFrameMs": 16.700000000000045,
+    "p95FrameMs": 16.799999999999955,
+    "scriptMs": 18.576999999999998,
+    "layoutMs": 0.0,
+    "heapMB": 1.3334617614746094,
+    "errors": []
+  },
+  {
+    "code": "GEO101",
+    "game": "atlas-quest",
+    "phase": "after",
+    "frames": 89,
+    "medianFrameMs": 16.699999999999818,
+    "p95FrameMs": 16.700000000000045,
+    "scriptMs": 22.976,
+    "layoutMs": 0.0,
+    "heapMB": 1.3105010986328125,
+    "errors": []
+  }
+]

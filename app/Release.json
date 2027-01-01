@@ -1,6 +1,6 @@
 {
   "format": "atlas-cosmosis-release-v1",
-  "version": "4.6.4",
+  "version": "4.6.5",
   "channel": "pre-release",
   "entry": "Atlas.html",
   "expeditions": 1,
@@ -8,9 +8,9 @@
   "lessons": 12,
   "musicTracks": 3,
   "publicReleaseTarget": "5.0.0",
-  "note": "Device testing pre-release with Earth Lab EL3, Dino Roam biome and enemy updates, GEO101 touch and map fixes, and shared CWN presenter sizing.",
+  "note": "Audit and Gemini retest fixes for responsive game controls, canvas sizing and contrast; shared CSS consolidation pass 1, cached Cosmos artwork, flat source deployment and OGG-only audio.",
   "revision": 1,
   "packageSchema": 2,
-  "build": "4.6.4 (Pre-release)",
-  "date": "2027-01-01"
+  "build": "4.6.5 (Pre-release)",
+  "date": "2027-01-02"
 }

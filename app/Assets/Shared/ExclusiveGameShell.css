@@ -600,3 +600,23 @@ body:has(#deskImg) .cosmosFrame {
   html[data-game-family="astronomy"] .overlay p { font-size:.85rem; }
   html[data-game-family="astronomy"] .steerBar button { padding:8px 14px; }
 }
+
+/* Reading games reserve the header and answer controls; evidence owns its scroll. */
+html[data-game-layout="inspection"] .wrap {
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto;
+  overflow:hidden;
+}
+html[data-game-layout="inspection"] .topbar { position:static; }
+html[data-game-layout="inspection"] :is(.viewer,.browser) { min-height:0;overflow:auto;overscroll-behavior:contain; }
+html[data-game-layout="inspection"] :is(.q-box,.desk-footer) { max-height:60svh;overflow:auto;overscroll-behavior:contain; }
+html[data-game-layout="inspection"] .tab-bar { position:sticky;top:0;z-index:2; }
+@media (max-width:680px), (max-height:480px) {
+  html[data-game-layout="inspection"] :is(.q-box,.desk-footer) { padding:8px;gap:8px; }
+  html[data-game-layout="inspection"] .choices { grid-template-columns:repeat(2,minmax(0,1fr));gap:6px; }
+  html[data-game-layout="inspection"] .c-btn { min-height:44px;padding:8px;font-size:12px; }
+  html[data-game-layout="inspection"] .verdicts { grid-template-columns:repeat(3,minmax(0,1fr));gap:6px; }
+  html[data-game-layout="inspection"] .v-btn { min-height:44px;padding:8px 5px;font-size:12px; }
+  html[data-game-layout="inspection"] .cor-prompt strong { font-size:13px; }
+  html[data-game-layout="inspection"] .cor-hint { font-size:12px; }
+}

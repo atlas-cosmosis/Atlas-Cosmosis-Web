@@ -629,7 +629,7 @@ function ecologyGame(markup){
 ;(()=>{
 'use strict';
 const deviceUi=matchMedia('(prefers-reduced-motion: reduce)');
-const ATLAS_BUILD_VERSION='v4.6.4 (Pre-release)';
+const ATLAS_BUILD_VERSION='v4.6.5 (Pre-release)';
 const ATLAS_RELEASE_CHANNEL='pre-release';
 {const vm=document.getElementById('buildVersionMark');if(vm){const isPublic=ATLAS_RELEASE_CHANNEL==='public';vm.textContent=ATLAS_BUILD_VERSION;vm.hidden=isPublic;if(!isPublic&&/^https?:/i.test(location.protocol)){fetch('Release.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.channel==='public')vm.hidden=true;else if(d&&d.build)vm.textContent='v'+String(d.build).replace(/^v/i,'')}).catch(()=>{})}}}
 function motionChoice(){const p=state.prefs;return p.motionMode||(p.motion===false?'off':p.calm?'reduced':'full')}

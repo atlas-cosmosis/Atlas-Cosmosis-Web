@@ -1,0 +1,72 @@
+[
+  {
+    "game": "frame-forensics",
+    "w": 320,
+    "h": 568,
+    "questions": 6,
+    "errors": []
+  },
+  {
+    "game": "frame-forensics",
+    "w": 390,
+    "h": 844,
+    "questions": 6,
+    "errors": []
+  },
+  {
+    "game": "frame-forensics",
+    "w": 844,
+    "h": 390,
+    "questions": 6,
+    "errors": []
+  },
+  {
+    "game": "frame-forensics",
+    "w": 1024,
+    "h": 640,
+    "questions": 6,
+    "errors": []
+  },
+  {
+    "game": "frame-forensics",
+    "w": 768,
+    "h": 1024,
+    "questions": 6,
+    "errors": []
+  },
+  {
+    "game": "lateral-lab",
+    "w": 320,
+    "h": 568,
+    "questions": 6,
+    "errors": []
+  },
+  {
+    "game": "lateral-lab",
+    "w": 390,
+    "h": 844,
+    "questions": 6,
+    "errors": []
+  },
+  {
+    "game": "lateral-lab",
+    "w": 844,
+    "h": 390,
+    "questions": 6,
+    "errors": []
+  },
+  {
+    "game": "lateral-lab",
+    "w": 1024,
+    "h": 640,
+    "questions": 6,
+    "errors": []
+  },
+  {
+    "game": "lateral-lab",
+    "w": 768,
+    "h": 1024,
+    "questions": 6,
+    "errors": []
+  }
+]

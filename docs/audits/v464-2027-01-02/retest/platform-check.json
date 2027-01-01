@@ -1,0 +1,14 @@
+{
+  "startupDeferredRuntime": {
+    "community": "idle",
+    "renderers": "idle",
+    "loaded": false,
+    "loadCount": 0
+  },
+  "normalMotionCreatesWarp": true,
+  "reducedMotion": {
+    "warp": false,
+    "view": "arcade"
+  },
+  "artworkJavaScriptBytes": 1080
+}

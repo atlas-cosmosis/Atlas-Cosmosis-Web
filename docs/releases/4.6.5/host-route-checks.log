@@ -1,0 +1,3 @@
+baseline-site {'loadMs': 521.8999999999069, 'scriptMs': 111.931, 'layoutMs': 60.336, 'heapMB': 3.452587127685547} failures [] errors []
+deferred status {'community': 'idle', 'renderers': 'idle', 'loaded': False, 'loadCount': 0}
+site {'loadMs': 478.30000000004657, 'scriptMs': 103.279, 'layoutMs': 67.093, 'heapMB': 3.414966583251953} failures [] errors []

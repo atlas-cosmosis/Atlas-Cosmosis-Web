@@ -1,0 +1,63 @@
+{
+  "decoded": [
+    {
+      "path": "Assets/Sounds/courier-fail.ogg",
+      "duration": 0.3497278911564626,
+      "channels": 1,
+      "sampleRate": 44100
+    },
+    {
+      "path": "Assets/Sounds/courier-2.ogg",
+      "duration": 0.4899773242630385,
+      "channels": 1,
+      "sampleRate": 44100
+    },
+    {
+      "path": "Assets/Sounds/courier-3.ogg",
+      "duration": 0.4799773242630386,
+      "channels": 1,
+      "sampleRate": 44100
+    },
+    {
+      "path": "Assets/Sounds/courier-launch.ogg",
+      "duration": 0.451859410430839,
+      "channels": 1,
+      "sampleRate": 44100
+    },
+    {
+      "path": "Assets/Sounds/courier-success.ogg",
+      "duration": 0.5174829931972789,
+      "channels": 1,
+      "sampleRate": 44100
+    },
+    {
+      "path": "Assets/Sounds/courier-1.ogg",
+      "duration": 0.4899773242630385,
+      "channels": 1,
+      "sampleRate": 44100
+    },
+    {
+      "path": "Assets/Music/Space/starfield-romance.ogg",
+      "duration": 218.95997732426304,
+      "channels": 2,
+      "sampleRate": 44100
+    },
+    {
+      "path": "Assets/Music/Space/space-orchestral.ogg",
+      "duration": 81.74585034013606,
+      "channels": 2,
+      "sampleRate": 44100
+    },
+    {
+      "path": "Assets/Music/Lo-fi/pretty-little-lies.ogg",
+      "duration": 209.92145124716552,
+      "channels": 2,
+      "sampleRate": 44100
+    }
+  ],
+  "current": "http://127.0.0.1:40733/Assets/Music/Space/space-orchestral.ogg",
+  "liveVolumes": [
+    0.15,
+    0.5
+  ]
+}

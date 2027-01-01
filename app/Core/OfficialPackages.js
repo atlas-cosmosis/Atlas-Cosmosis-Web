@@ -62,7 +62,7 @@ const OFFICIAL_PACKAGES = {
   "DINO101": {
     "id": "DINO101",
     "directory": "DINO101",
-    "version": "1.0.10",
+    "version": "1.0.11",
     "schemaVersion": 2,
     "kind": "official",
     "format": "atlas-expedition-2",
@@ -458,8 +458,8 @@ const OFFICIAL_PACKAGES = {
         "sha256": "45f1ecd93d968891a82f92f093a4c71d4b400c2a4d0a68d028d4bb2d2e51e16a"
       },
       "Exclusive/dino-roam.html": {
-        "size": 110073,
-        "sha256": "8227c91afc8a8cd20db80b16dcce0f43d0e15af2c1c0a26b1bf3e2ee6ad5d4e8"
+        "size": 110271,
+        "sha256": "ada494ca4fbcec182e179fdb8ed6be3d277d6c0fe6b2ae3ec3518e8d0ed8b584"
       },
       "Exclusive/earth-lab.html": {
         "size": 74315,
@@ -467,7 +467,7 @@ const OFFICIAL_PACKAGES = {
       },
       "Expedition.html": {
         "size": 276954,
-        "sha256": "2380a3d103c3c5426355014b25deada3fa2e04d6e372a497eb29971dd49c1669"
+        "sha256": "763c09e2d441f01a9de958a540a769184b3a810e5f0425149f99161d9b70c2ff"
       },
       "ExpeditionConfig.js": {
         "size": 552,
@@ -475,15 +475,15 @@ const OFFICIAL_PACKAGES = {
       },
       "Hardmode.html": {
         "size": 352968,
-        "sha256": "d4db2213d2969d7d1182ca947def1a25060675e156b1170838d90dd4bfe0625d"
+        "sha256": "76131dcc831511ee5709021a9a538409c03dcbdccb9e4963a49fea4770e451bb"
       },
       "Knowledge-base.js": {
         "size": 182054,
-        "sha256": "25bd67d6dedce92f0e3dfeeb69ad81398ae8fcb76cf1441fabbde4f112ec6a32"
+        "sha256": "0833b4b852955d0696ff50738607eb598b754f60f845de7b45d36d50730699cd"
       },
       "Knowledge-hardmode.js": {
         "size": 257428,
-        "sha256": "e5d332e6a711f5df905be66bfbe860e0d8971873e71d02d646e06b9d57783530"
+        "sha256": "36a94ee0e28773dc905738ffb802e88a451ff4692ebaa5e12a664a7241c02420"
       },
       "README.md": {
         "size": 1140,
@@ -495,7 +495,7 @@ const OFFICIAL_PACKAGES = {
       },
       "Package.json": {
         "size": 15966,
-        "sha256": "0386c2aac19321c0a66da17143cfbfb9a0dd1380009af395af8621501e2c2fdf"
+        "sha256": "2e505c6ba0681f95572639b016f0e3551caabd93da8c795deefcd588ff238a02"
       }
     }
   },
@@ -594,7 +594,7 @@ const OFFICIAL_PACKAGES = {
   "GEO101": {
     "id": "GEO101",
     "directory": "GEO101",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "schemaVersion": 2,
     "kind": "official",
     "format": "atlas-expedition-2",
@@ -935,8 +935,8 @@ const OFFICIAL_PACKAGES = {
         "sha256": "a157b8efe6d78aa78b27d3a45515c3a3d80b58cc4779cc4ce13bc51995faa5d6"
       },
       "Exclusive/atlas-quest.html": {
-        "size": 43728,
-        "sha256": "46d5554b3150897453cda24668b7ce35866a12fea8dd0140c1e274d82aeedd2f"
+        "size": 43730,
+        "sha256": "8e6e26d75067368b270eaf13ef935af9737b1d3425226cdb27de109bfb7fbcea"
       },
       "Exclusive/cwn-world-desk.html": {
         "size": 22989,
@@ -952,7 +952,7 @@ const OFFICIAL_PACKAGES = {
       },
       "Expedition.html": {
         "size": 221209,
-        "sha256": "2e175225fd26ed9c3972473c2c89db731d3d6a7c87886a1263d3e121233da037"
+        "sha256": "37ba571d25e22fda8c4b6570ef4e05c845ad3dfb16a0b2dc9c140207c90da561"
       },
       "ExpeditionConfig.js": {
         "size": 611,
@@ -960,15 +960,15 @@ const OFFICIAL_PACKAGES = {
       },
       "Hardmode.html": {
         "size": 231754,
-        "sha256": "f0d1331f44c55058db4ef55729b079abc0e1957848a6c3f4c7a24b800a052e88"
+        "sha256": "8992f3e6f3b736628801aee0409c8ce995c365b50b6f055f5205262f268d1f28"
       },
       "Knowledge-base.js": {
         "size": 126833,
-        "sha256": "cd0f32b7fe508b7ba59dc6e6b9f49163ea3b4cf668dee7eabaaab296246b5c93"
+        "sha256": "10f7ace84ee8214e71a5782921484238ab051c9b2a0105d1bfe4519ab2630359"
       },
       "Knowledge-hardmode.js": {
         "size": 136737,
-        "sha256": "ef21b8b16122d922fcee252c7b3f71bb6731d6ffaabf733562152548a8fc0b39"
+        "sha256": "249eecb4636b161e62d230a4d3953cc12fe81b192cdea65182dd89de460c1ab1"
       },
       "README.md": {
         "size": 778,
@@ -980,7 +980,7 @@ const OFFICIAL_PACKAGES = {
       },
       "Package.json": {
         "size": 14258,
-        "sha256": "d1eb076e9ea1a94e52205d765144a0ffdda193de5559e9a360dbc47dfde00797"
+        "sha256": "495d57e3e3e8ba53f10ccb4a2ee054ad4779a2d96bd30381d04b5b5460deeccc"
       }
     }
   },
@@ -1456,7 +1456,7 @@ const OFFICIAL_PACKAGES = {
   "MEDI101": {
     "id": "MEDI101",
     "directory": "MEDI101",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "schemaVersion": 2,
     "kind": "official",
     "format": "atlas-expedition-2",
@@ -1800,24 +1800,24 @@ const OFFICIAL_PACKAGES = {
         "sha256": "a1e91af49cf47b7e2042f4fd9b7821678e9e62e7f188c905e0aec78e1a8ad3da"
       },
       "Exclusive/cwn-verify-desk.html": {
-        "size": 14342,
-        "sha256": "5a68baf22ea543cbc6b74de299deff1f1af0eef3c763c108c1877df71dd014a4"
+        "size": 14317,
+        "sha256": "94ce5a619d8dae9139114b1af16979e32c5787b0dd8dc4ee7f05e1138144e2b2"
       },
       "Exclusive/feed-architect.html": {
-        "size": 15664,
-        "sha256": "8c2db782ed7e2fec5974d05a75c20213b507f4da705b10ea3add6404566de619"
+        "size": 15639,
+        "sha256": "ccb9cea52be47b9f5ba32210f272df16d3e6340db4add4f5cc07fecf26b61e2e"
       },
       "Exclusive/frame-forensics.html": {
-        "size": 21132,
-        "sha256": "2024b0f14fdff3181df830b25859a1405a02d73c96bd3b2d701cc329dc12f904"
+        "size": 21478,
+        "sha256": "68ad6bbd5698a976585a2274964cb2e46e441f29dbf8604d50797cfa8b55748a"
       },
       "Exclusive/lateral-lab.html": {
-        "size": 25149,
-        "sha256": "ced68d95a5acb0bf773fb8a96e4a60e823bcfc819b97611fc13d4e580fa13836"
+        "size": 25277,
+        "sha256": "bb37755d4f1a2e52de66bf137a3b204b940571e9c71bada50cb0b8190717c7fb"
       },
       "Expedition.html": {
         "size": 305274,
-        "sha256": "602e2aef970af5952f38a46be3f6eba5fed96b1e5d37851817819e92d85f8589"
+        "sha256": "4c20e7a3ecb2ca6dc018ee246caa33aa15881f05c63a4de36a3fd38dc56c5e9a"
       },
       "ExpeditionConfig.js": {
         "size": 549,
@@ -1825,15 +1825,15 @@ const OFFICIAL_PACKAGES = {
       },
       "Hardmode.html": {
         "size": 314911,
-        "sha256": "171f43f5c9e9a42da19b83a553aee2d6f931e05841c9aed601d3f790011f5c40"
+        "sha256": "fd34f776b5696767e85f19818ede12ba3694301da45d7d76f61bdb7cdf59a0e4"
       },
       "Knowledge-base.js": {
         "size": 211560,
-        "sha256": "4ee64a893729c3a2e7c15ccfb9ea07bc9a2e5563d60c4ee632a20c91313b14b3"
+        "sha256": "520952e1cd5c2dbc6f2493c09b5d0d2f980ac2f0c71ab0709ba2c6f2d8f03b26"
       },
       "Knowledge-hardmode.js": {
         "size": 220557,
-        "sha256": "1f4d91c6a566b84b100070678a74db8de40e1e9de9877845c6021b1875dbab23"
+        "sha256": "633484654dd513d7ec7ff1ce2e1b3913b0c28f2996e507a0b89a2c66b4481a16"
       },
       "README.md": {
         "size": 1181,
@@ -1845,7 +1845,7 @@ const OFFICIAL_PACKAGES = {
       },
       "Package.json": {
         "size": 14176,
-        "sha256": "7a46f56c83a6140e76787512bf1aaad7797b957095c80b36ac059ff464d3406d"
+        "sha256": "5dd1e5b04818dde657bc6a47abb8e11540ebeb26be8753a90f077a7b8f309b1c"
       }
     }
   },
@@ -2572,9 +2572,9 @@ const APPROVED_OFFICIAL_ZIPS = Object.freeze({
     "size": 1760357
   },
   "DINO101": {
-    "manifest": "0386c2aac19321c0a66da17143cfbfb9a0dd1380009af395af8621501e2c2fdf",
-    "sha256": "fbcdd9ec38bc316320fa3a98481146d805a731d0a25ee18fec3313df70ebf661",
-    "size": 3486971
+    "manifest": "2e505c6ba0681f95572639b016f0e3551caabd93da8c795deefcd588ff238a02",
+    "sha256": "75eb8fb64a3c9f084488effc47ab90a034063dbe112b3f2533d12ebd313a5918",
+    "size": 3486998
   },
   "ECOL101": {
     "manifest": "22359b062c5ae35c63f72c185ad95ccc8b1420560863a079aa8955ebc776018a",
@@ -2587,9 +2587,9 @@ const APPROVED_OFFICIAL_ZIPS = Object.freeze({
     "size": 960917
   },
   "GEO101": {
-    "manifest": "d1eb076e9ea1a94e52205d765144a0ffdda193de5559e9a360dbc47dfde00797",
-    "sha256": "c12f3fab687ad74a871e664ed1ab78dba15c20bf7128e305fbf29f16e7435d5e",
-    "size": 1768054
+    "manifest": "495d57e3e3e8ba53f10ccb4a2ee054ad4779a2d96bd30381d04b5b5460deeccc",
+    "sha256": "7a115d130568ca7201d5d7e0316a132a84a4a2d1179a4728a87f92743c628cef",
+    "size": 1768052
   },
   "HYDR311": {
     "manifest": "c5921c0f80274fe7f8dcef842ab2f83b200df7488a18f31da256c345658d4599",
@@ -2602,9 +2602,9 @@ const APPROVED_OFFICIAL_ZIPS = Object.freeze({
     "size": 2627864
   },
   "MEDI101": {
-    "manifest": "7a46f56c83a6140e76787512bf1aaad7797b957095c80b36ac059ff464d3406d",
-    "sha256": "395d3916972ab8df02b1d23b180f1d6e60fac260b2cb03f369aa8ea65cc82294",
-    "size": 3852255
+    "manifest": "5dd1e5b04818dde657bc6a47abb8e11540ebeb26be8753a90f077a7b8f309b1c",
+    "sha256": "ab7f5dba976c4e7bd92554dee2e41dffadfdeb72e99360b587bd88fd1a600b2a",
+    "size": 3852424
   },
   "PLAN121": {
     "manifest": "f097893cc17c3bb71637f71bedaf36bfdf48eee66deabcbe3e0725c6be575fdf",
