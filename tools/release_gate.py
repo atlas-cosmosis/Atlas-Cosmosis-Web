@@ -3,6 +3,7 @@
 import argparse
 import io
 import json
+import os
 import re
 import threading
 from functools import partial
@@ -36,6 +37,13 @@ def verified(report, label, historical=False):
 
 def verify_site(site):
     release = read_json(site / "Release.json")
+    expected_version = "v" + release["build"]
+    setup_source = (site / "Core/HostSetupAndNavigator.js").read_text()
+    require("const ATLAS_BUILD_VERSION='" + expected_version + "';" in setup_source,
+            "Host fallback version differs from Release.json")
+    entry_source = (site / "Atlas.html").read_text()
+    require(re.search(r'id="buildVersionMark"[^>]*>' + re.escape(expected_version) + r'</', entry_source),
+            "Initial footer version differs from Release.json")
     shell_bytes = (site / "shell.json").read_bytes()
     shell = json.loads(shell_bytes)
     require(all(name in shell["files"] for name in ("Atlas.html", "index.html")), "Missing shell entry")
@@ -165,6 +173,22 @@ def exercise_editions_and_games(page, manifest, expected_games):
             if briefing.count():
                 stage = "start mission from briefing"
                 briefing.click()
+            stage = "responsive game layouts"
+            for width, height in VIEWPORTS:
+                page.set_viewport_size({"width": width, "height": height})
+                page.wait_for_timeout(220)
+                no_horizontal_overflow(frame, game)
+                layout = frame.locator("html").evaluate("""el => ({
+                    scroll: Math.max(el.scrollHeight,document.body.scrollHeight)-innerHeight,
+                    guard: !!document.querySelector('#atlasRotateGuard[data-active="true"]')
+                })""")
+                if width > height and height >= 500 and not layout["guard"]:
+                    require(layout["scroll"] <= 2, f"{game}: tablet landscape scrolls {layout['scroll']}px at {width}x{height}")
+                evidence = os.environ.get("ATLAS_REGRESSION_EVIDENCE")
+                if evidence:
+                    target = Path(evidence) / manifest["id"]
+                    target.mkdir(parents=True, exist_ok=True)
+                    page.locator("#customFrame").screenshot(path=str(target / f"{game.replace(chr(58), chr(45))}-{width}x{height}.png"))
             stage = "exit game"
             exit_button = frame.get_by_role(
                 "button", name=re.compile(r"\b(exit|back to arcade|return to arcade|leave mission)\b", re.I),

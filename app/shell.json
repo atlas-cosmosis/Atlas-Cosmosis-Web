@@ -1,0 +1,619 @@
+{
+  "format": "atlas-shell-v1",
+  "files": {
+    ".nojekyll": [
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "Assets/Arcade/ball.webp": [
+      9148,
+      "3f4e77bd7e0358288a68412254e28ebc391bddebf1fb69091504f202e27020f7"
+    ],
+    "Assets/Arcade/challenge.webp": [
+      9470,
+      "ede9ae3ede4a40e75db17e8ed8c9b3d0f92c4447817f99a2b6d8fc98511b74fa"
+    ],
+    "Assets/Arcade/courier.webp": [
+      8200,
+      "b2e3c70ae1986018d5b24ecc69a29518cdcfe1d855e3d64803f35978149c6b8c"
+    ],
+    "Assets/Arcade/current/basin-run.webp": [
+      9532,
+      "210f50f046408b8e530dc2ba74307a142f8b0d8cc71d9d3d7ccee3bc690fe872"
+    ],
+    "Assets/Arcade/current/carbon-corridor.webp": [
+      9644,
+      "518cd071e39562d0f288662085441bafd34ec8ba7287ba917d842603de9eb87e"
+    ],
+    "Assets/Arcade/defence.webp": [
+      18748,
+      "c2dd7a507e03781094f03be5d3734448fd0b7bf5cbe6761e491eaa1e689eba49"
+    ],
+    "Assets/Arcade/error.webp": [
+      15448,
+      "79ac33152fd98267645227730b2ef99fa4c758fc7475135dbb4ed7fc8968dae8"
+    ],
+    "Assets/Arcade/lost.webp": [
+      7372,
+      "8cfcb0a7c32f4e8b7222f51a08df81ca202b3442a68f0659ed6fbf3e0cf77e97"
+    ],
+    "Assets/Arcade/memory.webp": [
+      6828,
+      "17294ef482db8636cbc61391412a5557c3cb73feb3f069dbce48065c843265a1"
+    ],
+    "Assets/Arcade/nova.webp": [
+      11298,
+      "04adb467b3e12d365b0b26890e6d6a861879e62a71cfbf427f4abf37b954504d"
+    ],
+    "Assets/Arcade/recall.webp": [
+      4874,
+      "58b8f7e4fc0d86ffd8231b3475e42da87c9fc0ce35f4bba7fe45ae7e093e8d47"
+    ],
+    "Assets/Arcade/speed.webp": [
+      10150,
+      "a5e55c8ebe86eb837e3b8ec47a1d5389a73e2bf91905fe5c5eb6696d378b41b1"
+    ],
+    "Assets/CosmosArtwork.js": [
+      1080,
+      "27013d0461e39d3301a4de78fb798ee03b7e5ebf57b9cd47e74a54c9b783c44c"
+    ],
+    "Assets/Music/Exploration_Original_Credits.txt": [
+      453,
+      "c3459fc5b298df9030e3f65d3202fdc431009ae233e5944204469831f68fc9eb"
+    ],
+    "Assets/Music/Lo-fi/pretty-little-lies.ogg": [
+      1808294,
+      "b9b77ad46a9110b6e1e612a63c1d4518c4fa8a541d75d1e474fa82cf4bb5725e"
+    ],
+    "Assets/Music/Music_Credits.txt": [
+      847,
+      "388a7870dc1a631bb05b63a23369dfc9c5d9ce108d3f588059fee9dd18a06f77"
+    ],
+    "Assets/Music/Space/space-orchestral.ogg": [
+      739334,
+      "c79a13c92bb4435d7332bd835d1a80aa9ec5fe50c1890a787e2e0d60bc113827"
+    ],
+    "Assets/Music/Space/starfield-romance.ogg": [
+      2321858,
+      "a410c18d07cfb33988fb534afbcfc3e0f644e4a52618b05f15d387cc3ef7e7c2"
+    ],
+    "Assets/Music/playlist.js": [
+      915,
+      "3c7b939f154ea5381608bc718c6fdefa4edbea561517556d8b6054879b32c544"
+    ],
+    "Assets/Music/playlist.json": [
+      887,
+      "90247e4736d8062a8079fcd4b4a46197e6afe58a8a0cf58935922290f2bf7bd3"
+    ],
+    "Assets/Orbit/OpenDyslexic-LICENSE.txt": [
+      4452,
+      "797cb441b593b3326a69fcf83d84264301d89e8871a75b38bae1d101e922e10c"
+    ],
+    "Assets/Orbit/Orbit-2.svg": [
+      644,
+      "279bde3c0b7e529cc3320db404eac43405618ed8ad86fbba0981b3d8c278c52b"
+    ],
+    "Assets/Orbit/anatomy.webp": [
+      43406,
+      "e6a587f70cd293f1c8b7bf3b18e71438d07de2d97185d4997bf15bad971f82c9"
+    ],
+    "Assets/Orbit/astr101.webp": [
+      57602,
+      "6e8130f8e1cc055fcc6b01a9974ab6d67ec0620ccaf22342a0693f812d7d053e"
+    ],
+    "Assets/Orbit/dino101.webp": [
+      24404,
+      "4a5393b7d9c3bda011ac13b03c7e422819475c202aecdbc6f36b702c51b10a30"
+    ],
+    "Assets/Orbit/ecology.webp": [
+      24750,
+      "8e3f5998adf3c9f4f7082373dee298f5aa6e0af6f9a6992eaa5aa7227a498733"
+    ],
+    "Assets/Orbit/engt237.webp": [
+      43702,
+      "23b369ae84e96238ce81758972cea6cdb9c0b50498bed239ce065210b942aaaa"
+    ],
+    "Assets/Orbit/environment.webp": [
+      40328,
+      "75d03b67ea438d7c871e65215818ba0fe4b494b63d2e2717229a16427ec9c76d"
+    ],
+    "Assets/Orbit/geo101.webp": [
+      17966,
+      "2c5c9f7766a914781d20b091ec0cd95389f69b5748aee946c284063cf5aa9782"
+    ],
+    "Assets/Orbit/hydrology.webp": [
+      33990,
+      "8f3c1ba11de3da70b5a713e1b930d6dff96c1287f068bf2b454d44e3fff52a9b"
+    ],
+    "Assets/Orbit/opendyslexic-latin-400-normal.woff2": [
+      115280,
+      "f007004af3cda5d8076e57c943f8cc8d00a0da25988b1ae1048683d60e7cac1a"
+    ],
+    "Assets/Orbit/opendyslexic-latin-700-normal.woff2": [
+      120356,
+      "dd9fa9c7991113b0dddefe9506a30ad26b48e302b7a8fb91719a4726e8fde85b"
+    ],
+    "Assets/Orbit/planning.webp": [
+      39008,
+      "1103bd348ac856654f2c6d02f1e9e7701b325a1c03b796eaf6288086c6ca7f76"
+    ],
+    "Assets/Orbit/school.webp": [
+      35266,
+      "6dcb93c982d4669c31d58bb93b879690ea38427a6ff3181fbed6db54289e0ec2"
+    ],
+    "Assets/Orbit/sky.svg": [
+      78427,
+      "a655f1afb1064112d5d9f2422bf0633aa2b69091f1dd772aaa738380201687de"
+    ],
+    "Assets/Shared/AuditDeskKit.js": [
+      11226,
+      "6edc27f0f083f3041674727949f5521fc19e7b14f937455085cd2866444166e8"
+    ],
+    "Assets/Shared/AuditDeskShell.css": [
+      4904,
+      "90ab58776275e1f2b87e823dfbaeb0403fb65653a1a3abd7d1cecd0d3d74279a"
+    ],
+    "Assets/Shared/CanvasKit.js": [
+      12956,
+      "8317a4b81f5a6b6628db72c41b4d41940a0c39264db9dd4aec576838dc5652be"
+    ],
+    "Assets/Shared/Effects.css": [
+      4014,
+      "0d07d92f332af1a1b8453d50e81de92303eec0da1da418d99ef0a692bcea6baa"
+    ],
+    "Assets/Shared/ExclusiveGameShell.css": [
+      19656,
+      "412878a49cdfe8840d968615daaaecbb4abe575b7ea38d4cc39ecd6391b95f34"
+    ],
+    "Assets/Shared/ExpeditionHub.js": [
+      9620,
+      "53bdfb7f9e060ea469e1f57b18362efb294ff4f50c9433820c1d990bad1af0df"
+    ],
+    "Assets/Shared/FlightSchool/arcade.webp": [
+      29832,
+      "878c66fafed25155fcbe92fd5b5c78edd23059300a454c0d3d3d5679609ddbc9"
+    ],
+    "Assets/Shared/FlightSchool/lesson.webp": [
+      34216,
+      "a7200b71ffbb1f18b8ce6fc679adb55cc51ab71ace19360e332de22ff8413f46"
+    ],
+    "Assets/Shared/FlightSchool/mission.webp": [
+      33418,
+      "eca66704974875653d965fe33e7ff559968472fc3955027f742429096a76b665"
+    ],
+    "Assets/Shared/FlightSchool/navigator.webp": [
+      38694,
+      "49d115bd9c51f9ac62f3d32865f614c1e40986d6fc6630e21cac977b6e958655"
+    ],
+    "Assets/Shared/FlightSchool/notebook.webp": [
+      19986,
+      "8034d737d53d599788a107c9d2aee4aea7f9287294685573c61055cac5a506d5"
+    ],
+    "Assets/Shared/FlightSchool/star-chart.webp": [
+      22748,
+      "ba8a272f64ad978ae1260e0d01e388d422c5ad9d9a4d6cea939768bea0516edb"
+    ],
+    "Assets/Shared/FlightSchool/stars.webp": [
+      18640,
+      "794ef73bfa5ca47ee7aab9413471a775b8ff3a0d6c5d160db3c2e289e69689bd"
+    ],
+    "Assets/Shared/FlightSchool/supplies.webp": [
+      31278,
+      "2a4c93277bdd772c411a68ceaff0204f47e7ed8c74bb04b6c0670cff0eb7354e"
+    ],
+    "Assets/Shared/FlightSchool/terms.webp": [
+      38276,
+      "ff62e6c70f425dbaf518243d3af2c117ea398721a2c16bd228d1be22f67580b8"
+    ],
+    "Assets/Shared/GameBridge.js": [
+      30066,
+      "7d8b10eea9be047c96b0e77298a7162304fd77607226aeb37087cd703e0da137"
+    ],
+    "Assets/Shared/Library.js": [
+      5518,
+      "42bcb5544aa0bcc02a273a3822ccf69f7b870fe9707d8a08a465dbc811ac85b6"
+    ],
+    "Assets/Shared/MarketSimKit.js": [
+      5720,
+      "be75c6646c1b9e75990702c2ffb7302f134aad3c50529be9dcd953d2caa2dbdc"
+    ],
+    "Assets/Shared/Navigator/arcade.webp": [
+      12706,
+      "6b7a9c473a5e492b0f0bf8906ce8e255792ec36051a6bc5c20ac13b618f3b1cb"
+    ],
+    "Assets/Shared/Navigator/constellations.webp": [
+      15296,
+      "2415df3d71f9b0ce22f35d844c3716dc7d4bec01db255f35d1594b6dde961015"
+    ],
+    "Assets/Shared/Navigator/expeditions.webp": [
+      20484,
+      "1d5a86b464ef208ed93e1e029697d22dd1ad30535e8a4e188c498b8cee27bcac"
+    ],
+    "Assets/Shared/Navigator/knowledge.webp": [
+      23670,
+      "6a9018c99a70b08a61e48beaa04d849f2f4b781c932041999ec781da62600a24"
+    ],
+    "Assets/Shared/Navigator/lab.webp": [
+      16946,
+      "6013f42ae5b39095e1f796cd1efeb3862640ea4576271cf3b9e089403fa54246"
+    ],
+    "Assets/Shared/Navigator/mission.webp": [
+      19198,
+      "5c6d07ff38834af493d3d5c6698288d5e7236ae18fb8abc976e92bd327525a3e"
+    ],
+    "Assets/Shared/Navigator/observatory.webp": [
+      13426,
+      "66c2120873da54fad5e687e20e7b86764a5bd3426f0514c092482cabdf4cd10d"
+    ],
+    "Assets/Shared/Navigator/supply.webp": [
+      13360,
+      "8237632bd4e7b2f563bd8fcc614885da981107f5e9e6e50b6b8e07f8d2edad85"
+    ],
+    "Assets/Shared/Navigator/system.webp": [
+      12828,
+      "d0a23c95d5d149ce8713cae9fa9e759420f5b63625ea0f5063a4c05091fa98cc"
+    ],
+    "Assets/Shared/NewsroomKit.js": [
+      25162,
+      "1e5240fc527aa811ca2ad9a48e52bbe1acad737ef940f61c8b9057355fd2ac37"
+    ],
+    "Assets/Shared/NewsroomShell.css": [
+      18320,
+      "f868dc539c428a99212fc9002e12f6ba0d45013cb58b5f4c97200fb5bc144806"
+    ],
+    "Assets/Shared/NodeWebKit.js": [
+      3265,
+      "c0e3b34e0a22b985e1294c7f8cc4600cca218ef27eda1c973fde66cd16434ea9"
+    ],
+    "Assets/Shared/OrbitLayout.css": [
+      26433,
+      "77e1a7cc27c7eb22dac137c90934155da8c366405a76f9a6a87687724ed14259"
+    ],
+    "Assets/Shared/ReaderTools.js": [
+      7370,
+      "0c90e6b3310a913e0ecadc0d256f57d687b1dbf7c91c35e2b4c6548a630fb9cf"
+    ],
+    "Assets/Shared/ReadingOverlay.js": [
+      314213,
+      "dc7d98d30fb4b7e9810b9171cbf35c6f44aded2f520482c7e0a11d6684b4965f"
+    ],
+    "Assets/Shared/Ship.js": [
+      9819,
+      "2762ef5ce1b0ac6430c98853b416d1334ad1e06b329046a240cd3dc543e7437b"
+    ],
+    "Assets/Shared/SoundFX.js": [
+      3483,
+      "fb520e2d77485d2dfdece2b564ef76437415be4a332f7a4cb66ac4ea6c7a8371"
+    ],
+    "Assets/Shared/Theme.css": [
+      32948,
+      "1dbfe0692e82a43eb3d4ab9fc2510794b249401969d193d20626e3fdd6f8e830"
+    ],
+    "Assets/Shared/Theme.js": [
+      8922,
+      "679e49d8f30ce2c4d6b368bc13d8cac14887c07931a60c13b98338fed4096dc3"
+    ],
+    "Assets/Shared/TileBuilderKit.js": [
+      2813,
+      "4e28e14fb03cc5515040f48d9eeb2270237ea451c636d31fef27eb44e61ae396"
+    ],
+    "Assets/Shared/TouchSteerKit.js": [
+      3407,
+      "565f5c55448c9b3bda70ca5c530c11d3118774c073c099434978646f7c10d983"
+    ],
+    "Assets/Shared/beacon.svg": [
+      901,
+      "ca31c4aaa2c169decd90dd593ae13b098094def9187d6b3c9e9b7d654c48fee6"
+    ],
+    "Assets/Shared/radio.svg": [
+      612,
+      "35805d884779595b2b0aa55b3cd908336bfc30f035c4404e14a81cb7bf6ded87"
+    ],
+    "Assets/Shared/themes.svg": [
+      514,
+      "4b0b9ba52a23030bc655c99738c2a0ff33335676ade5434d77349011093404f3"
+    ],
+    "Assets/Shared/world-map.webp": [
+      100544,
+      "a157b8efe6d78aa78b27d3a45515c3a3d80b58cc4779cc4ce13bc51995faa5d6"
+    ],
+    "Assets/Sounds/courier-1.ogg": [
+      1406,
+      "be6506872716e11d764a88289908cfd5e97c07b7b2c408311984c4ddcdd96d50"
+    ],
+    "Assets/Sounds/courier-2.ogg": [
+      1306,
+      "ef0abb2070b13e6f81d3ddb5ce17be6bff186ff22dd76814c19652ce462c7b6d"
+    ],
+    "Assets/Sounds/courier-3.ogg": [
+      1428,
+      "5eb4826da4d7da6dd32279ee77ecf319a944760ce3094a7b44af0041f32e39a1"
+    ],
+    "Assets/Sounds/courier-fail.ogg": [
+      1162,
+      "21f9117350f16ac603c30623eeeb55abf786bbc738227b44c2b02860e5d187bc"
+    ],
+    "Assets/Sounds/courier-launch.ogg": [
+      1412,
+      "54c3d9167b13fb1d34a64f6d0165f85095dda271ef1c9a892894977f7c07ba05"
+    ],
+    "Assets/Sounds/courier-success.ogg": [
+      1489,
+      "47149f2fc1da211bea583bf590c60764198067913e600aba7327a295bccf0ed2"
+    ],
+    "Atlas.html": [
+      5559,
+      "21734b676a029fc861ebe3ecf57780a4bc4459e16975527e69392326883fce4e"
+    ],
+    "CHANGELOG.md": [
+      9349,
+      "250ce58d719b4afc368439fd417f502de9dffe483b937f2d6c7a6f7747fc2cc5"
+    ],
+    "Core/Artwork.js": [
+      3490,
+      "161e3368760c7f4e3f99e61e9747205ed5995cf854488b60c1dfd727db36571a"
+    ],
+    "Core/AtlasRuntime.js": [
+      222013,
+      "a66e5a711c821f6e5a7ccebee7d8a35936d7e16a5e9b4654eea29c4494f2f82d"
+    ],
+    "Core/BreakClient.js": [
+      3272,
+      "574da518b9e8ceb16c33829c70387eac9dcb5c007c5b656b612e7db1e4cf0a25"
+    ],
+    "Core/Buttons.css": [
+      22852,
+      "fa089a653cecb2bc752d5fdc3bba321adf2d29491fe3d6e0ac9d3d971be460ad"
+    ],
+    "Core/Buttons.js": [
+      13250,
+      "89ed9e031c4e8fd9582c2d238488f2ebc823762421b66d572fe34751de9eafcb"
+    ],
+    "Core/ClassicGames.js": [
+      48925,
+      "83bc3db713d43e983b6a6caffc1120995c130722b128438ac76582f48bdcf451"
+    ],
+    "Core/CommunityRuntime.js": [
+      1145477,
+      "110d8c06872abe98693e23b154229c872501ffeb3f0161f1c289d6130585b89d"
+    ],
+    "Core/CosmicRadio.js": [
+      13744,
+      "5aaa4c8af4c91d774f6fcc4ade6cf09f2f7d15e1d218ca7bbd29e5bc9e784097"
+    ],
+    "Core/ExclusiveHome.js": [
+      2033,
+      "1bcb1b800d47d2653e0b3ea439bee9e5e4ac92f0a13ff82516d277914a5eb4e2"
+    ],
+    "Core/ExclusiveLayouts.css": [
+      27937,
+      "294d32a13056aee6b3498faa5ba714d2fbe0dbd17b8517ab0b426f67568c7691"
+    ],
+    "Core/Expedition.css": [
+      19283,
+      "f9376e9af095ee878bdc98deaa289cee6dedc9f9a9141c9a8445b727481feac6"
+    ],
+    "Core/ExpeditionClient.js": [
+      9875,
+      "5bd505f3efd401c502cd5406c6d501d2341ff89ba5c9fc01a160e89c97f86811"
+    ],
+    "Core/ExpeditionManagement.js": [
+      51505,
+      "a46d941afb775fe675e8efcbd14ada43c8d0835e7f373a121d3578b5a952fa67"
+    ],
+    "Core/ExpeditionPolish.js": [
+      12837,
+      "d8bc8b2a772dafc331565319a5a448dcb4b73f490922997b197a4c783e8dd0fa"
+    ],
+    "Core/ExpeditionRegistry.js": [
+      19514,
+      "d70cc092e2846af5a777e9d58231e1a9350a5e317f109fd8444dc12ca379284c"
+    ],
+    "Core/ExpeditionRenderers.js": [
+      648280,
+      "701319b4265a7996604d3f98a970c791dde2fda68093d136db3a0d3facf4dce5"
+    ],
+    "Core/ExplorerExperience.js": [
+      102472,
+      "f4a58dee3a595016ce2bfa051403285eb31fa6c8000aa4c41c4bcdb93615adaf"
+    ],
+    "Core/Flight.js": [
+      14296,
+      "ee1855c1ac0c44021af7c2b4955815982fdf648d2d1e6e016a0763a794971a37"
+    ],
+    "Core/FlightSchool.js": [
+      2971,
+      "68b63704d8a651f18057a95d3b9625d9e1dd0e79df175fcc8fd6fe88713d22e5"
+    ],
+    "Core/GamePresentation.js": [
+      123698,
+      "a7e4217a3887f5d92760ed7a080d41a4a13f6fce2fd74069eb7f49b905f31bd6"
+    ],
+    "Core/GamePresentationExtended.js": [
+      6805,
+      "7f6e2a077a73cc8a4ba69e332d49fa3b13fb3faf354b6114272c53cdd6f991bf"
+    ],
+    "Core/HostArcadeAndPackages.js": [
+      106919,
+      "0967d85519db5724d74a6950bbf1601804bf8ff08290a35c79b50872ff15b72a"
+    ],
+    "Core/HostCore.css": [
+      135024,
+      "1ba6e07ae0c3dc7d3920aba56ea58d4bb201af0f5a3cd0e4c07dc48e642355e5"
+    ],
+    "Core/HostExperienceAndBreaks.js": [
+      66240,
+      "add22e42e498ee5629c3b2a83b580a0a5d3112933429e02034280f2d2adc1fc6"
+    ],
+    "Core/HostLayout.css": [
+      238590,
+      "d26f517a75239f56425bfca10cb957ef634167a3c327052073c4d0cff72fba12"
+    ],
+    "Core/HostSetupAndNavigator.js": [
+      93767,
+      "a17ea33df6b2cd3e339874f5df753e914f23f0085090259a49b6a02bf14a41b2"
+    ],
+    "Core/HostSupplyAndSettings.js": [
+      86828,
+      "f63cfa2e5f0b0222590035f177e87f94c34d04e9622d402cebceaaeec6852283"
+    ],
+    "Core/MissionBriefing.js": [
+      4542,
+      "403fcc25cb63bec3f7e1eff391909b7154c391445bb0e096e633f7df9a378150"
+    ],
+    "Core/NewsContent.js": [
+      24188,
+      "3aaade835f81f6f73ea24f189510a708b9a0d81dda839d5afd54d94fba91cbc8"
+    ],
+    "Core/Newsroom.js": [
+      17758,
+      "f86c28eff7c84344a50a99883e0df91d53611ae1c5091de3f2554f8ffd24af87"
+    ],
+    "Core/Notebook.js": [
+      6296,
+      "588ebcd585d83d1dbf7be9418406aefb313c4f45e551a6a8e16410565e23cc8f"
+    ],
+    "Core/OfficialPackages.js": [
+      98344,
+      "2e97246e87b14094f5f7c750c84b6ed13ca7d541381447f3c486618297450388"
+    ],
+    "Core/ReplayEngine.js": [
+      3960,
+      "2a7e319e0f85372eecb9840a04e88ee46d583d3168bdcd874326f439f9bc9fac"
+    ],
+    "Core/ScientificHash.js": [
+      2274,
+      "ec2fd414af764141c7f2eb661da7871c6bfd468b4a9a9e9158206717df4e4756"
+    ],
+    "Core/ScientificInflate.js": [
+      22760,
+      "d8d392acc17b9e525bd0a03de223812ff4a7bd97e7e70d8f519167b02ecfc244"
+    ],
+    "Core/ScientificInflate_LICENSE.txt": [
+      1196,
+      "cf4beb74e7b1a797fdc7b7110d12f532e7623a5bcf93fcd769b8405805add738"
+    ],
+    "Core/ScientificResources.js": [
+      15957,
+      "8423e13a41cd45f4d54befbf9abc736e40c629e94b76e72e12dc55021ec4f233"
+    ],
+    "Core/SharedPlatform.js": [
+      58818,
+      "3c12e257e474730083349b86fc4504b97031c80418a3a4babd59c072daacf38e"
+    ],
+    "Documentation/Academic_Colour_Families.json": [
+      7366,
+      "c3c29b6789b963174b82dcfb8fbf269f400b7072893ee9ce852f3d6d39c5f2b4"
+    ],
+    "Documentation/Release_Notes.md": [
+      9142,
+      "78faf7d16487320a5fe299ddcc132c0e68d6fad323f5f1332735caf691cedc70"
+    ],
+    "Expeditions/ATLAS101/Exclusive/flight-news.html": [
+      230870,
+      "715f287ac814f8026fcf7bc50647152feee0c858cbaaeca1d57fb481942b0824"
+    ],
+    "Expeditions/ATLAS101/Exclusive/fragment-run.html": [
+      60042,
+      "997438d056134593e2d202b43483892f0386950bfc9859cbaac1f4eb2c4d361d"
+    ],
+    "Expeditions/ATLAS101/Exclusive/orbit-navigator.html": [
+      54931,
+      "7b8c5d2a1e2b94f0e56f1bbf40d1c32ad557e165869848f62255fce6f9c48168"
+    ],
+    "Expeditions/ATLAS101/Expedition.html": [
+      145718,
+      "8c68122247f10b1b06f6192723740298d984c0fe3704440fb5462377619cdfa2"
+    ],
+    "Expeditions/ATLAS101/Hardmode.html": [
+      146673,
+      "529f9b7b4d8ba1ba88c060fe5088ab2ea590a99128f4fc431009990d71d54b35"
+    ],
+    "Expeditions/ATLAS101/Knowledge-base.js": [
+      52580,
+      "4c536ecc99ba549a6966fbddc6acb1bbb9efade56487f12a3bf5a52081485447"
+    ],
+    "Expeditions/ATLAS101/Knowledge-hardmode.js": [
+      52918,
+      "f86806564a0fe251a64870bd105ae90b7c8c163e41437b10eb061c6bff40897e"
+    ],
+    "Expeditions/ATLAS101/Package.json": [
+      1592,
+      "75c9c4bed2d98550f18aa6022fcca1698a6cc6ea20f42901ce0b3388fafab7f5"
+    ],
+    "Expeditions/ATLAS101/README.md": [
+      289,
+      "518cdb3cb8a7b5a869ff763157c4c2e104817934cf54f3273d90a53480bc134b"
+    ],
+    "Launch.py": [
+      1741,
+      "97350b2e93678770b9545426293392b5b2ff3acc9b608ba20e0dfaef621096b6"
+    ],
+    "README.md": [
+      1916,
+      "ea42ae2f5b78156ee952bd52e8e332c30a943d1b02e4de12721dfa067276337c"
+    ],
+    "Release.json": [
+      480,
+      "c1c054c4a761b60af495f879b6a33bc06cd2db5a0b6de6219a2a12e9ce7fe966"
+    ],
+    "Templates/EXPEDITION_MODDING_GUIDE.md": [
+      3765,
+      "18801b8f2572efbfc3c09af17e33e45767fc09187168f190e12cdebadd95f028"
+    ],
+    "Templates/ExpeditionStarter/Exclusive/starter-game.html": [
+      1369,
+      "1ca7ac12d1d4287009d5da45c67f854d280cdb3408aea6c74505e7fc067a6587"
+    ],
+    "Templates/ExpeditionStarter/ExpeditionConfig.js": [
+      617,
+      "eeec751f31ea3dc4d8ce4bb5bae44ef241efe103f02790664858e4fe638c4bb2"
+    ],
+    "Templates/ExpeditionStarter/Knowledge-base.js": [
+      2197,
+      "e3c3dc968a44843c5afeea972cbb177f0003b0875b92842e21fc8a31d1128f74"
+    ],
+    "icon-192-maskable.png": [
+      26778,
+      "bb944717f5cbd2eb4590869ee22dec75a6d8abc938e791e51439492ee8916c4a"
+    ],
+    "icon-192.png": [
+      29044,
+      "b4f7d41ee8100032c7af11650e8d89645b98adb2921dd5d95da56c38a79ec4e9"
+    ],
+    "icon-512-maskable.png": [
+      87553,
+      "78d2a69639ebeceb7e3a7339d133ebe52dad6195fcd121b626f9c71cd35cb87e"
+    ],
+    "icon-512.png": [
+      94996,
+      "1b8e874ca0213d6b01712a739dcaf8507bf071ca7811f77ce9e65a69d7359684"
+    ],
+    "index.html": [
+      194,
+      "bd5c63bb6882007c0177043ae7946349b6280d523a17a1f5d6365c4a40cceb45"
+    ],
+    "manifest.webmanifest": [
+      761,
+      "23b64856193fecb073a93728bf8848766619bffcce6bc40e1d883bed260ce4b2"
+    ],
+    "sw.js": [
+      4824,
+      "64f9de536091fe43926f791680a10103550d8b93c22613679157c9a2f2dd6559"
+    ],
+    "Assets/Cosmos/happy.webp": [
+      28452,
+      "86273662511f0fe42e60976a9b637c0aed630c2069ffc2e1fc4eca23e7bad792"
+    ],
+    "Assets/Cosmos/normal.webp": [
+      49932,
+      "b22c475ce84c354bad50362084d0c2a062ac11fdcb5662e1f5da85bf444d9cf7"
+    ],
+    "Assets/Cosmos/think.webp": [
+      49760,
+      "c2379aab14c30642a16c8c7c0415b9e05d423a565245e4aa7318631237bd2ded"
+    ]
+  },
+  "bytes": 11418970,
+  "build": "6aacc9948f07e738"
+}

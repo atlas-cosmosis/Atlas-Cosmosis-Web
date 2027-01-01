@@ -1,0 +1,362 @@
+{
+  "version": 1,
+  "families": {
+    "ecology": {
+      "name": "Ecology and environment",
+      "anchor": "Eucalyptus",
+      "examples": [
+        "#436d32",
+        "#599f48",
+        "#79bf72",
+        "#98d099",
+        "#bee2c2"
+      ],
+      "backgroundIdea": "deep petrol"
+    },
+    "earth": {
+      "name": "Earth sciences and geology",
+      "anchor": "Malachite",
+      "examples": [
+        "#1d502c",
+        "#2a7448",
+        "#379969",
+        "#5dc59c",
+        "#99dac8"
+      ],
+      "backgroundIdea": "sandstone"
+    },
+    "geography": {
+      "name": "Geography",
+      "anchor": "Coastal blue",
+      "examples": [
+        "#19797a",
+        "#25a3b2",
+        "#43b9d8",
+        "#76c1e3",
+        "#a9d1ed"
+      ],
+      "backgroundIdea": "seafoam"
+    },
+    "planning": {
+      "name": "Urban and regional planning",
+      "anchor": "Blueprint",
+      "examples": [
+        "#194986",
+        "#245bc4",
+        "#5274df",
+        "#818fe8",
+        "#afb2f0"
+      ],
+      "backgroundIdea": "ivory"
+    },
+    "biology": {
+      "name": "Life sciences",
+      "anchor": "Viridian",
+      "examples": [
+        "#0e583e",
+        "#158165",
+        "#1baa94",
+        "#3ae0d7",
+        "#83e6eb"
+      ],
+      "backgroundIdea": "shell"
+    },
+    "health": {
+      "name": "Anatomy and health",
+      "anchor": "Sea glass",
+      "examples": [
+        "#25884d",
+        "#37c77f",
+        "#75d9b1",
+        "#9ae3ce",
+        "#c0eee5"
+      ],
+      "backgroundIdea": "parchment"
+    },
+    "chemistry": {
+      "name": "Chemistry",
+      "anchor": "Amethyst",
+      "examples": [
+        "#2f2181",
+        "#5330bd",
+        "#8a60d7",
+        "#b28be2",
+        "#d4b6ed"
+      ],
+      "backgroundIdea": "pale lilac"
+    },
+    "physics": {
+      "name": "Physics and astronomy",
+      "anchor": "Indigo",
+      "examples": [
+        "#273767",
+        "#394797",
+        "#5358be",
+        "#8681d0",
+        "#b8b0e1"
+      ],
+      "backgroundIdea": "midnight"
+    },
+    "mathematics": {
+      "name": "Mathematics and statistics",
+      "anchor": "Glacier",
+      "examples": [
+        "#129d89",
+        "#1be5dd",
+        "#63e4ed",
+        "#8de1f2",
+        "#b7e6f7"
+      ],
+      "backgroundIdea": "charcoal"
+    },
+    "engineering": {
+      "name": "Engineering and technical STEM",
+      "anchor": "Copper",
+      "examples": [
+        "#772616",
+        "#ad4521",
+        "#d97136",
+        "#e3a36c",
+        "#eecda3"
+      ],
+      "backgroundIdea": "graphite"
+    },
+    "gis": {
+      "name": "GIS and spatial technology",
+      "anchor": "Ochre",
+      "examples": [
+        "#763712",
+        "#ac601a",
+        "#de9127",
+        "#e7bc61",
+        "#f0de9c"
+      ],
+      "backgroundIdea": "warm ivory",
+      "parent": "engineering"
+    },
+    "computing": {
+      "name": "Computing",
+      "anchor": "Sapphire",
+      "examples": [
+        "#094587",
+        "#0d51c6",
+        "#245bf1",
+        "#5f78f5",
+        "#9aa0f9"
+      ],
+      "backgroundIdea": "ice"
+    },
+    "law": {
+      "name": "Law and justice",
+      "anchor": "Claret",
+      "examples": [
+        "#461430",
+        "#671e3f",
+        "#872749",
+        "#c84163",
+        "#dc8794"
+      ],
+      "backgroundIdea": "parchment"
+    },
+    "policy": {
+      "name": "Politics and public policy",
+      "anchor": "Royal plum",
+      "examples": [
+        "#47254d",
+        "#6e3670",
+        "#944790",
+        "#ba6faf",
+        "#d4a5c8"
+      ],
+      "backgroundIdea": "cream"
+    },
+    "economics": {
+      "name": "Economics and finance",
+      "anchor": "Bullion",
+      "examples": [
+        "#6e4314",
+        "#a1701d",
+        "#d4a526",
+        "#e2cc5e",
+        "#ede79a"
+      ],
+      "backgroundIdea": "deep walnut"
+    },
+    "business": {
+      "name": "Business and management",
+      "anchor": "Bronze",
+      "examples": [
+        "#5a2b20",
+        "#84472e",
+        "#ae693d",
+        "#cb9a6a",
+        "#dec5a1"
+      ],
+      "backgroundIdea": "vanilla"
+    },
+    "history": {
+      "name": "History and archaeology",
+      "anchor": "Terracotta",
+      "examples": [
+        "#6a2625",
+        "#9a4336",
+        "#c26a50",
+        "#d29b7f",
+        "#e3c5ae"
+      ],
+      "backgroundIdea": "sand"
+    },
+    "philosophy": {
+      "name": "Philosophy and religion",
+      "anchor": "Wisteria",
+      "examples": [
+        "#433193",
+        "#7757c8",
+        "#b59bde",
+        "#ceb6e7",
+        "#e3d1f0"
+      ],
+      "backgroundIdea": "ink"
+    },
+    "psychology": {
+      "name": "Psychology",
+      "anchor": "Dusty rose",
+      "examples": [
+        "#692f58",
+        "#9a4578",
+        "#bc6a93",
+        "#ce92aa",
+        "#e0bac6"
+      ],
+      "backgroundIdea": "blush"
+    },
+    "social": {
+      "name": "Social sciences",
+      "anchor": "Coral",
+      "examples": [
+        "#9c161c",
+        "#e02f24",
+        "#ea806c",
+        "#f0ac94",
+        "#f5d0bb"
+      ],
+      "backgroundIdea": "charcoal"
+    },
+    "languages": {
+      "name": "Literature and languages",
+      "anchor": "Blackberry",
+      "examples": [
+        "#451a3e",
+        "#652655",
+        "#853267",
+        "#be528c",
+        "#d692af"
+      ],
+      "backgroundIdea": "parchment"
+    },
+    "arts": {
+      "name": "Creative arts and design",
+      "anchor": "Fuchsia",
+      "examples": [
+        "#821568",
+        "#be1f87",
+        "#e0439a",
+        "#e876aa",
+        "#f1a9c2"
+      ],
+      "backgroundIdea": "ink"
+    },
+    "music": {
+      "name": "Music and performing arts",
+      "anchor": "Orchid",
+      "examples": [
+        "#6c1a86",
+        "#ae26c3",
+        "#d955de",
+        "#e783e0",
+        "#f0b1e5"
+      ],
+      "backgroundIdea": "plum"
+    },
+    "education": {
+      "name": "Education",
+      "anchor": "Sunflower",
+      "examples": [
+        "#8d540b",
+        "#ce8e10",
+        "#efc335",
+        "#f3e16c",
+        "#f8f5a2"
+      ],
+      "backgroundIdea": "midnight"
+    },
+    "agriculture": {
+      "name": "Agriculture and food",
+      "anchor": "Barley",
+      "examples": [
+        "#5f5422",
+        "#8a8431",
+        "#b3b641",
+        "#c1cc72",
+        "#d2dfa6"
+      ],
+      "backgroundIdea": "warm earth"
+    },
+    "architecture": {
+      "name": "Architecture and built form",
+      "anchor": "Fired clay",
+      "examples": [
+        "#70372a",
+        "#a45a3d",
+        "#c58963",
+        "#d5b08d",
+        "#e4d2b7"
+      ],
+      "backgroundIdea": "limestone"
+    },
+    "sport": {
+      "name": "Sport and exercise science",
+      "anchor": "Lime",
+      "examples": [
+        "#6f7b1b",
+        "#93b428",
+        "#a8d74a",
+        "#b5e27b",
+        "#caedac"
+      ],
+      "backgroundIdea": "deep forest"
+    },
+    "misc": {
+      "name": "General knowledge",
+      "anchor": "Pewter",
+      "examples": [
+        "#4b5b5f",
+        "#6d828b",
+        "#98a5ae",
+        "#b4bcc4",
+        "#d0d4da"
+      ],
+      "backgroundIdea": "charcoal"
+    },
+    "atlas": {
+      "name": "Official Atlas content",
+      "anchor": "Cosmic violet",
+      "examples": [
+        "#4200ac",
+        "#7a00fc",
+        "#b54cff",
+        "#d67cff",
+        "#eeadff"
+      ],
+      "backgroundIdea": "plum"
+    }
+  },
+  "reserved": {
+    "deepDive": "#c21842"
+  },
+  "modes": [
+    "automatic",
+    "guided",
+    "custom"
+  ]
+}

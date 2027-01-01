@@ -1,0 +1,79 @@
+[
+  {
+    "game": "cwn-space-desk",
+    "text": "MYTH",
+    "ratio": 6.285164560662439,
+    "colour": "rgb(255, 255, 255)",
+    "fill": "linear-gradient(135deg, rgb(190, 18, 60), rgb(159, 18, 57))"
+  },
+  {
+    "game": "field-audit",
+    "text": "STAMP: FLAWED DESIGN",
+    "ratio": 6.285164560662439,
+    "colour": "rgb(255, 255, 255)",
+    "fill": "linear-gradient(135deg, rgb(190, 18, 60), rgb(159, 18, 57))"
+  },
+  {
+    "game": "greenwash-detector",
+    "text": "STAMP: GREENWASH!",
+    "ratio": 6.285164560662439,
+    "colour": "rgb(255, 255, 255)",
+    "fill": "linear-gradient(135deg, rgb(190, 18, 60), rgb(159, 18, 57))"
+  },
+  {
+    "game": "dino-roam",
+    "text": "Start Roaming",
+    "ratio": 7.049783340508968,
+    "colour": "rgb(5, 46, 22)",
+    "fill": "linear-gradient(135deg, rgb(74, 222, 128), rgb(93, 197, 156))"
+  },
+  {
+    "game": "floodwall-run",
+    "text": "Calm",
+    "ratio": 6.18559705061178,
+    "colour": "rgb(255, 255, 255)",
+    "fill": "rgb(163, 68, 21)"
+  },
+  {
+    "game": "floodwall-run",
+    "text": "Resume Patrol",
+    "ratio": 13.546572671709752,
+    "colour": "rgb(241, 245, 249)",
+    "fill": "rgb(31, 40, 54)"
+  },
+  {
+    "game": "floodwall-run",
+    "text": "Next Zone",
+    "ratio": 13.546572671709752,
+    "colour": "rgb(241, 245, 249)",
+    "fill": "rgb(31, 40, 54)"
+  },
+  {
+    "game": "floodwall-run",
+    "text": "Apply & Restart",
+    "ratio": 13.546572671709752,
+    "colour": "rgb(241, 245, 249)",
+    "fill": "rgb(31, 40, 54)"
+  },
+  {
+    "game": "pipe-patrol",
+    "text": "Calm",
+    "ratio": 6.18559705061178,
+    "colour": "rgb(255, 255, 255)",
+    "fill": "rgb(163, 68, 21)"
+  },
+  {
+    "game": "pipe-patrol",
+    "text": "Open Main Valve",
+    "ratio": 5.933638668604332,
+    "colour": "rgb(255, 255, 255)",
+    "fill": "linear-gradient(135deg, rgb(3, 105, 161), rgb(7, 89, 133))"
+  },
+  {
+    "game": "site-epa-audit",
+    "text": "Calm",
+    "ratio": 6.18559705061178,
+    "colour": "rgb(255, 255, 255)",
+    "fill": "rgb(163, 68, 21)"
+  }
+]

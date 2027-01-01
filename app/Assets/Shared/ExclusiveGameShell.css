@@ -1,0 +1,602 @@
+/* ==========================================================================
+   Atlas Cosmosis - Shared Exclusive Game Shell (Single Source of Truth)
+   Update Exit, Pause, or Top Bar here to update all 26 exclusive games.
+   ========================================================================== */
+
+:root {
+  --ac-exit-bg: rgba(244, 63, 94, 0.16);
+  --ac-exit-bg-hover: rgba(244, 63, 94, 0.28);
+  --ac-exit-border: rgba(251, 113, 133, 0.58);
+  --ac-exit-border-hover: #fb7185;
+  --ac-exit-ink: #ffe4e6;
+
+  --ac-pause-bg: rgba(15, 28, 48, 0.92);
+  --ac-pause-bg-hover: rgba(30, 48, 78, 0.96);
+  --ac-pause-border: rgba(148, 163, 184, 0.42);
+  --ac-pause-border-hover: #7dd3fc;
+  --ac-pause-ink: #e2e8f0;
+}
+
+.atlas-shell-topbar {
+  width: 100%;
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  padding: 7px 10px;
+  border: 1px solid var(--ac-game-header-border, var(--line, rgba(148, 163, 184, 0.3)));
+  border-radius: 14px;
+  background: var(--ac-game-header-bg, var(--panel, rgba(10, 23, 40, 0.92)));
+  color: var(--ac-game-header-ink, var(--ink, #f1f5f9));
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* Keep overscroll gestures inside the game frame; the host document must not
+   move when a player reaches the edge of a game panel. */
+html, body {
+  overscroll-behavior-y: contain;
+}
+
+.atlas-shell-topbar > :not(.atlas-shell-actions) {
+  min-width: 0;
+}
+
+.atlas-shell-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+html[data-atlas-game-kind="kids"] .atlas-shell-topbar {
+  min-height: 42px;
+  gap: 7px;
+  padding: 5px 8px;
+  border-radius: 12px;
+}
+
+.atlas-shell-fallback {
+  position: fixed;
+  z-index: 9990;
+  top: max(10px, env(safe-area-inset-top, 0px));
+  right: max(10px, env(safe-area-inset-right, 0px));
+  width: max-content;
+  max-width: calc(100vw - 20px);
+}
+
+.atlas-shell-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  margin-left: auto;
+  align-self: flex-start;
+  white-space: nowrap;
+}
+
+.atlas-shell-right-push {
+  margin-left: auto;
+}
+
+/* Shared Exit Button (Option A: subtle red-tinted pill, always top-right) */
+body button.atlas-shell-exit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  height: 34px;
+  min-width: 58px;
+  padding: 0 14px;
+  margin-top: 0;
+  margin-bottom: 0;
+  border-radius: 999px;
+  border: 1px solid var(--ac-exit-border);
+  background: var(--ac-exit-bg);
+  color: var(--ac-exit-ink);
+  font: 700 12px/1 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+body button.atlas-shell-exit:hover,
+body button.atlas-shell-exit:focus-visible {
+  background: var(--ac-exit-bg-hover);
+  border-color: var(--ac-exit-border-hover);
+  color: #ffffff;
+  outline: none;
+}
+
+/* Shared Pause Button (always immediately to the left of Exit) */
+body button.atlas-shell-pause,
+body button#atlasPauseBtn,
+body button#pauseBtn,
+body button.pause-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  height: 34px;
+  padding: 0 14px;
+  margin-top: 0;
+  margin-bottom: 0;
+  border-radius: 999px;
+  border: 1px solid var(--ac-pause-border);
+  background: var(--ac-pause-bg);
+  color: var(--ac-pause-ink);
+  font: 700 12px/1 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+body button.atlas-shell-pause:hover,
+body button.atlas-shell-pause:focus-visible,
+body button#atlasPauseBtn:hover,
+body button#atlasPauseBtn:focus-visible,
+body button#pauseBtn:hover,
+body button.pause-btn:hover {
+  background: var(--ac-pause-bg-hover);
+  border-color: var(--ac-pause-border-hover);
+  color: #ffffff;
+  outline: none;
+}
+
+/* Shared Pause Overlay & Rotate Guard Exit buttons */
+.atlas-pause-actions #atlasPauseExitBtn,
+.atlas-rotate-guard #atlasRotateExitBtn {
+  min-height: 40px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--ac-exit-border);
+  background: var(--ac-exit-bg);
+  color: var(--ac-exit-ink);
+  font: 700 13px/1 system-ui, -apple-system, sans-serif;
+  cursor: pointer;
+}
+
+.atlas-pause-actions #atlasPauseExitBtn:hover,
+.atlas-rotate-guard #atlasRotateExitBtn:hover {
+  background: var(--ac-exit-bg-hover);
+  border-color: var(--ac-exit-border-hover);
+  color: #ffffff;
+}
+
+/* Shared Rotate Guard */
+.rotate-guard {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(7, 13, 24, 0.96);
+  color: #f8fafc;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 28px;
+  gap: 14px;
+}
+.rotate-guard .rg-icon {
+  width: 36px;
+  height: 54px;
+  border: 3px solid #f59e0b;
+  border-radius: 8px;
+}
+.rotate-guard h2 { margin: 0; font-size: 20px; color: #fcd34d; }
+.rotate-guard p { margin: 0; max-width: 300px; font-size: 14px; line-height: 1.5; color: #cbd5e1; }
+@media (max-width: 540px) and (orientation: portrait) {
+  .rotate-guard:not([data-direction="portrait"]) { display: flex; }
+}
+
+
+/* ==========================================================================
+   Atlas Cosmosis Centralised Mobile Exclusive Shell (tablet & desktop locked)
+   Fixes #10, #13, #18, #19, #20, #21, #22, #25, #26, #27, #28, #29, #30
+   ========================================================================== */
+.atlas-rotate-guard svg,
+.rotate-guard svg {
+  width: 56px !important;
+  height: 56px !important;
+  max-width: 56px !important;
+  max-height: 56px !important;
+  flex: none;
+  color: #38bdf8;
+}
+.atlas-rotate-guard[data-active="true"],
+.rotate-guard[data-active="true"] {
+  display: flex !important;
+}
+@media (min-width: 681px) and (min-height: 561px) {
+  .atlas-rotate-guard,
+  .rotate-guard {
+    display: none !important;
+  }
+}
+@media (orientation: landscape) and (max-height: 560px) {
+  html[data-require-orientation="portrait"] .atlas-rotate-guard,
+  body[data-require-orientation="portrait"] .atlas-rotate-guard {
+    display: flex !important;
+  }
+  .atlas-rotate-guard[data-direction="portrait"] svg {
+    animation: atlasRotToPortrait 2.2s ease-in-out infinite;
+  }
+}
+@keyframes atlasRotToPortrait {
+  0%, 100% { transform: rotate(-90deg); }
+  45%, 65% { transform: rotate(0deg); }
+}
+
+/* Prevent flex-wrap: nowrap headers from crushing titles or pushing Pause/Exit off-screen on mobile */
+@media (max-width: 720px) {
+  header,
+  .atlas-shell-topbar {
+    flex-wrap: wrap !important;
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+    gap: 6px 8px !important;
+    padding: 6px 10px !important;
+  }
+  header > div:not(.atlas-shell-actions),
+  header .h-left,
+  header .h-title {
+    min-width: 0 !important;
+  }
+  header h1 {
+    font-size: clamp(0.98rem, 4.2vw, 1.2rem) !important;
+    line-height: 1.15 !important;
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+  }
+  header .atlas-shell-actions,
+  .atlas-shell-topbar > .atlas-shell-actions {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+    white-space: nowrap !important;
+  }
+  header .h-actions {
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+  }
+  header .stats {
+    flex-wrap: wrap !important;
+    gap: 4px 6px !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  header .stat {
+    font-size: 11px !important;
+    padding: 3px 7px !important;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  header,
+  .atlas-shell-topbar {
+    padding: 4px 10px !important;
+    gap: 4px 8px !important;
+    min-height: 0 !important;
+  }
+  header h1 {
+    font-size: 0.95rem !important;
+    line-height: 1.1 !important;
+  }
+  header small {
+    font-size: 0.65rem !important;
+  }
+  header .atlas-shell-actions button,
+  header button.atlas-shell-pause,
+  header button.atlas-shell-exit {
+    min-height: 32px !important;
+    padding: 4px 11px !important;
+    font-size: 12px !important;
+  }
+  header .stat {
+    font-size: 10.5px !important;
+    padding: 2px 6px !important;
+  }
+}
+
+.atlas-context-action:not([hidden]) {
+ min-height:44px; min-width:92px; padding:8px 16px; border-radius:999px;
+ background:#143e58; border:2px solid #80dfff; color:#fff; font-weight:800;
+ animation:atlas-action-pulse var(--ac-action-pulse,1.2s) ease-in-out infinite;
+}
+@keyframes atlas-action-pulse { 50% { box-shadow:0 0 0 5px #80dfff63; } }
+@media(prefers-reduced-motion:reduce) { .atlas-context-action { animation:none!important; } }
+html:is([data-atlas-reduced=yes],[data-motion-mode=off]) .atlas-context-action { animation:none!important; }
+
+
+
+/* Older CWN desks retain their own HUD while sizing the presenter to its slot. */
+body:has(#cosmosImg) .anchor-col,
+body:has(#deskImg) .cosmosCol {
+  align-self: stretch;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  container-type: size;
+}
+body:has(#cosmosImg) .cosmos-ring,
+body:has(#deskImg) .cosmosFrame {
+  width: min(84cqw, calc(100cqh - 32px));
+  height: auto;
+  aspect-ratio: 1;
+  min-height: 0;
+}
+
+/* Shared Media Literacy game controls. */
+:where(html[data-game-family="media"]) .exit-btn {
+    min-height: 36px; padding: 6px 14px; border-radius: 10px; font-weight: 800; font-size: 13px;
+    background: #512149; border: 1px solid var(--rose); color: #fff; cursor: pointer;
+  }
+:where(html[data-game-family="media"]) .hud { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+:where(html[data-game-family="media"]) .kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); display: block; }
+:where(html[data-game-family="media"]) .pill strong { color: #fff; margin-left: 4px; }
+:where(html[data-game-family="media"]) .summary.show { display: flex; }
+
+/* Shared Media Literacy game controls. */
+:where(html[data-game-family="media"]) .pill {
+    font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 999px;
+    background: rgba(18, 7, 17, 0.72); border: 1px solid var(--line); color: var(--rose);
+  }
+:where(html[data-game-family="media"]) .summary {
+    display: none; background: var(--panel); border: 2px solid var(--accent); border-radius: 18px;
+    padding: 22px; text-align: center; flex-direction: column; align-items: center; gap: 12px;
+  }
+:where(html[data-game-family="media"]) .topbar h1 { margin: 0; font-size: clamp(1rem, 2.5vw, 1.3rem); font-weight: 900; }
+:where(html[data-game-family="media"]) .topbar {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    background: rgba(40, 19, 38, 0.92); border: 1px solid var(--line); border-radius: 16px; padding: 10px 14px;
+  }
+:where(html[data-game-family="media"]) .topbar { position:sticky; top:0; z-index:20; padding:6px 8px; gap:6px; }
+:where(html[data-game-family="media"]) .wrap {
+    max-width: 980px; margin: 0 auto;
+    padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    display: flex; flex-direction: column; gap: 12px;
+  }
+:where(html[data-game-family="media"]) .wrap { height:100svh; min-height:0; overflow-y:auto; overscroll-behavior:contain; gap:7px; padding:6px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left)); }
+
+
+
+:where(html[data-shared-media-0]) .next-btn { background: linear-gradient(135deg, #f0b84b, #d99b26); border-radius: 12px; border: none; cursor: pointer; display: none; font-weight: 900; min-height: 44px; }
+:where(html[data-shared-media-1]) .next-btn.show { align-items: center; display: inline-flex; }
+
+/* Shared Media Literacy game controls. */
+:where(html[data-game-family="infrastructure"]) .app {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 8px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 100svh;
+  }
+:where(html[data-game-family="infrastructure"]) .app { height:100svh; min-height:0; overflow:hidden; gap:6px; padding:6px 8px; }
+:where(html[data-game-family="infrastructure"]) .atlas-shell-topbar { position:sticky; top:0; z-index:20; padding:5px 8px; }
+:where(html[data-game-family="infrastructure"]) .badge-code {
+    background: linear-gradient(135deg, #a34415, var(--deep));
+    color: #fff8f0;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 4px 8px;
+    border-radius: 7px;
+    border: 1px solid rgba(238, 205, 163, 0.35);
+    flex: 0 0 auto;
+  }
+:where(html[data-game-family="infrastructure"]) .board-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 1px 4px;
+  }
+:where(html[data-game-family="infrastructure"]) .brand-block {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+:where(html[data-game-family="infrastructure"]) .btn-primary {
+    background: linear-gradient(135deg, #a34415, var(--deep));
+    border-color: var(--highlight);
+    color: #fff;
+    padding: 8px 18px;
+  }
+:where(html[data-game-family="infrastructure"]) .btn:active { transform: translateY(1px); }
+:where(html[data-game-family="infrastructure"]) .cosmos-avatar img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    display: block;
+  }
+:where(html[data-game-family="infrastructure"]) .cosmos-avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 12px;
+    background: radial-gradient(circle at 50% 45%, rgba(217, 113, 54, 0.28), rgba(15, 20, 28, 0.92));
+    border: 1px solid var(--line-strong);
+    flex: 0 0 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+:where(html[data-game-family="infrastructure"]) .cosmos-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+:where(html[data-game-family="infrastructure"]) .cosmos-name {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--secondary);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+:where(html[data-game-family="infrastructure"]) .custom-controls {
+    text-align: left;
+    background: rgba(12, 16, 22, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+:where(html[data-game-family="infrastructure"]) .custom-row input[type="range"] { width: 140px; accent-color: var(--primary); }
+:where(html[data-game-family="infrastructure"]) .custom-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+  }
+:where(html[data-game-family="infrastructure"]) .hint-row kbd {
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 5px;
+    padding: 1px 5px;
+    font-size: 10.5px;
+    color: var(--highlight);
+    font-family: inherit;
+  }
+:where(html[data-game-family="infrastructure"]) .modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+:where(html[data-game-family="infrastructure"]) .mute-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    min-width: 38px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(15, 28, 48, 0.82);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+:where(html[data-game-family="infrastructure"]) .overlay-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(9, 13, 20, 0.84);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+:where(html[data-game-family="infrastructure"]) .overlay-backdrop.show { display: flex; }
+:where(html[data-game-family="infrastructure"]) .pace-bar {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: rgba(12, 16, 22, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    padding: 3px;
+    border-radius: 999px;
+  }
+:where(html[data-game-family="infrastructure"]) .pace-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+:where(html[data-game-family="infrastructure"]) .pace-btn.active { background: #a34415; color: #fff; }
+:where(html[data-game-family="infrastructure"]) .pace-btn:hover:not(.active) { color: var(--ink); }
+:where(html[data-game-family="infrastructure"]) .panel-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 11px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  }
+:where(html[data-game-family="infrastructure"]) .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+  }
+:where(html[data-game-family="infrastructure"]) .stat strong {
+    color: var(--ink);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+:where(html[data-game-family="infrastructure"]) .stat {
+    background: rgba(13, 18, 26, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 10px;
+    padding: 4px 10px;
+    font-size: 12px;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+:where(html[data-game-family="infrastructure"]) .stat.score strong { color: var(--highlight); }
+:where(html[data-game-family="infrastructure"]) .stats {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+
+/* Compact astronomy boards keep their controls in the available landscape height. */
+@media (max-height:480px) and (orientation:landscape) {
+  html[data-game-family="astronomy"] .wrap { height:100dvh;min-height:0;padding:6px 10px;gap:6px; }
+  html[data-game-family="astronomy"] .hud { padding:5px 8px;gap:6px; }
+  html[data-game-family="astronomy"] .grid { min-height:0;gap:8px; }
+  html[data-game-family="astronomy"] .skyWrap { min-height:0; }
+  html[data-game-family="astronomy"] .side { padding:8px;gap:6px; }
+  html[data-game-family="astronomy"] .side canvas { max-width:80px;max-height:80px; }
+  html[data-game-family="astronomy"] .slot { min-height:72px;padding:6px; }
+  html[data-game-family="astronomy"] .tray { min-height:80px;padding:6px;gap:6px; }
+  html[data-game-family="astronomy"] .chip { padding:5px;gap:4px; }
+  html[data-game-family="astronomy"] .orb { width:32px;height:32px; }
+  html[data-game-family="astronomy"] .canvasWrap { flex:1;min-height:0;height:auto; }
+  html[data-game-family="astronomy"] .overlay { padding:8px;gap:6px; }
+  html[data-game-family="astronomy"] .overlay p { font-size:.85rem; }
+  html[data-game-family="astronomy"] .steerBar button { padding:8px 14px; }
+}

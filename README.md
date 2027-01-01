@@ -70,13 +70,13 @@ Take a break with **10 universal study games** plus custom **exclusive games** c
 | --- | --- |
 | **Platform** | Progressive Web App (PWA) hosted over HTTPS; also runs locally from `Atlas.html` |
 | **Browsers** | Current Chrome, Edge, Chromium-based browsers, Safari (iOS/macOS), or Firefox with ES2020, Service Workers, and IndexedDB |
-| **Storage** | ~10 MB for the core app and Flight School; extra space varies per downloaded expedition, music pack, or theme |
+| **Storage** | ~11 MB for the core app and Flight School; extra space varies per downloaded expedition, music pack, or theme |
 | **Memory** | 2 GB RAM minimum (4 GB+ recommended for larger expeditions and 3D models) |
 | **Display** | Responsive from narrow phones (`320px`) up to desktop monitors; tablet landscape/portrait recommended |
 | **Network** | Needed only for initial load, app updates, and optional Supply Station visits; **100% offline** after download |
 | **Privacy** | Local-first (`localStorage` + `IndexedDB`); free, zero ads, zero online accounts, zero tracking, SHA-256 package checks |
 | **Audio defaults** | Music 40%, FX 35%, Narration 80% (all adjustable independently) |
-| **Current build** | `4.5.8 (Pre-release)` (`2026-12-31`) |
+| **Current build** | `4.6.4 (Pre-release)` |
 | **Hosting** | GitHub Pages via GitHub Actions |
 
 </details>

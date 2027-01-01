@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Starter Simulation</title>
+  <link rel="stylesheet" href="../../../Assets/Shared/ExclusiveGameShell.css">
+  <style>
+    body { margin: 0; background: #0b1020; color: #e8eefc; font-family: system-ui, sans-serif; display: grid; place-items: center; min-height: 100dvh; }
+    .stage { width: min(92vw, 760px); padding: 24px; border-radius: 16px; background: #131c33; border: 1px solid rgba(56,189,248,.35); text-align: center; }
+    button.play { padding: 10px 20px; border-radius: 10px; border: 0; background: #38bdf8; color: #061322; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <button id="pauseBtn" class="pause-btn" type="button" aria-label="Pause game">Pause</button>
+  <main class="stage">
+    <h1>Starter Simulation</h1>
+    <p>Replace this stage with your playable canvas or interactive simulation.</p>
+    <button class="play" type="button" id="scoreBtn">Record Sample Score</button>
+  </main>
+  <script src="../../../Assets/Shared/GameBridge.js"></script>
+  <script>
+    document.getElementById('scoreBtn').onclick = function () {
+      if (window.AtlasGameBridge && window.AtlasGameBridge.reportScore) {
+        window.AtlasGameBridge.reportScore(100);
+      }
+    };
+  </script>
+</body>
+</html>

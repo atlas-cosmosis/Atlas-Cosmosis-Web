@@ -1,0 +1,17 @@
+COSMIC RADIO — Music credits
+Atlas Cosmosis 4.0 base pack
+
+Audio adaptations: source files converted to stereo Opus at a target 64 kbps (variable bitrate); loudness adjusted with peak headroom. No composition edits, cuts or remixes.
+Original authors retain all applicable rights.
+
+Space (Orchestral) — lasercheese
+Licence: CC BY 3.0 | https://creativecommons.org/licenses/by/3.0/
+Source: https://opengameart.org/content/space-orchestral
+
+Starfield Romance — Yoiyami
+Licence: CC0 1.0 | https://creativecommons.org/publicdomain/zero/1.0/
+Source: https://opengameart.org/content/starfield-romance-%E2%80%93-cc0-ambient-emotional-space-theme-yoiyami-blue-series-%E2%80%93-no3
+
+Pretty Little Lies — Holizna
+Licence: CC0 1.0 | https://creativecommons.org/publicdomain/zero/1.0/
+Source: https://opengameart.org/content/lo-fi-and-chill-collection

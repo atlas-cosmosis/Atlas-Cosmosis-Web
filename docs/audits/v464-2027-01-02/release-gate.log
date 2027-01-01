@@ -1,0 +1,57 @@
+Host 4.6.4 (Pre-release) | shell 47d5d19310fe12f9 | inventory SHA-256 5dff0c7d3d74811a07a41a9fe17ef27bb8b777ea0590cb61a3446fa90d5f029e
+Supply Station catalogue SHA-256 e022eac17a21968ac8b7e0c655b2771ea4a657e07a8be7a1948b99759bd8fd6d
+Verified ANAT101 1.0.1 via verified multipart download | 47084920 bytes | 51283968a0a574ba95e7829a368ae75f6bee180dd1c077f87281e7b57945a23c
+Verified ASTR101 4.4.9 via catalogue ZIP | 1760357 bytes | c2fd8b3c2e1f6d19ee9f4f3a43162bece28c3612e20134e6110b184e6286b232
+Verified DINO101 1.0.10 via catalogue ZIP | 3486971 bytes | fbcdd9ec38bc316320fa3a98481146d805a731d0a25ee18fec3313df70ebf661
+Verified ECOL101 1.0.2 via catalogue ZIP | 473335 bytes | edd159392d6c76961147dee408d67c4999ed58a7566d137cd0662b5fc371caae
+Verified ENVR111 4.4.4 via catalogue ZIP | 960917 bytes | ab71e4c28eacda29a1753b8e818a5b6b317ba2330758f01161843b860e1f4142
+Verified GEO101 1.0.7 via catalogue ZIP | 1768054 bytes | c12f3fab687ad74a871e664ed1ab78dba15c20bf7128e305fbf29f16e7435d5e
+Verified HYDR311 1.0.3 via catalogue ZIP | 597833 bytes | bf0f1bf13a59cb13c615e2712b46241a5eb97d6c251344097de531e6379591a8
+Verified INFR237 1.0.4 via catalogue ZIP | 2627864 bytes | cd52f7bc5dac6237339bd7338a4ef8ba1f0a4ad5ac33841c461ea7fc00c9d52a
+Verified MEDI101 1.0.1 via catalogue ZIP | 3852255 bytes | 395d3916972ab8df02b1d23b180f1d6e60fac260b2cb03f369aa8ea65cc82294
+Verified PLAN121 1.0.2 via catalogue ZIP | 404724 bytes | 05960de2f89171618752194ecbba676bca7e572ec30671b764c42fea8c306702
+Verified ASTR101 4.4.8 via catalogue ZIP | 1760370 bytes | a8e2a9da5045863e5931d6312e0cd874b4e0de1f135939a1359c0b383a667c34
+Verified DINO101 1.0.9 via catalogue ZIP | 3486945 bytes | a125c13b927cc195cb2a537f63535344cd5b48c1a849105a3d48d81207d11743
+Verified ECOL101 1.0.1 via catalogue ZIP | 473242 bytes | 972db2e3f9ed2590b49ec6681ad99f52245418646da8fea630197c82031b0b4c
+Verified ENVR111 4.4.3 via catalogue ZIP | 960830 bytes | 4b86c9457eaedd5bfeca18ac8f6bcc1ecf681660249c82d7fedcdade29adbe8c
+Verified INFR237 1.0.3 via catalogue ZIP | 2629392 bytes | 8cfd5e5ef16efc69409f2433921ebd1214b20a35b71d9cf8230534dd51adfe6d
+Verified MEDI101 1.0.0 via catalogue ZIP | 3853072 bytes | 5d73c8f483252b17a4e217a199793e7f3fe31a9abf2c601c94b5802a235280f5
+Verified PLAN121 1.0.1 via catalogue ZIP | 404640 bytes | 2910409854a936280fa7c2c977b0113c82a44b1e0fdd7c5c10cfb7438cfc3b46
+Exact update cases: astr101, dino101, ecol101, envr111, infr237, medi101, plan121
+Manual ZIP verified anat101
+Manual ZIP verified astr101
+Manual ZIP verified dino101
+Manual ZIP verified ecol101
+Manual ZIP verified envr111
+Manual ZIP verified geo101
+Manual ZIP verified hydr311
+Manual ZIP verified infr237
+Manual ZIP verified medi101
+Manual ZIP verified plan121
+Modified ZIP rejected
+Folder scan merged, cancel and invalid selection preserved packages, and all official packages restored offline
+Offline save recovery verified conflict
+Offline save recovery verified quota
+Offline save recovery verified quota-before-reopen
+Browser PASS bundled ATLAS101: 5 sizes, 3 game exits
+Transfer PASS ANAT101: incomplete download rejected
+Browser PASS ANAT101: install, reload, offline reopen, 5 sizes, 5 game exits
+Transfer PASS ASTR101: incomplete download rejected
+Update PASS ASTR101: 4.4.8 to 4.4.9, progress retained in 2 editions
+Browser PASS ASTR101: install, reload, offline reopen, 5 sizes, 4 game exits
+Update PASS DINO101: 1.0.9 to 1.0.10, progress retained in 2 editions
+Browser PASS DINO101: install, reload, offline reopen, 5 sizes, 4 game exits
+Update PASS ECOL101: 1.0.1 to 1.0.2, progress retained in 2 editions
+Browser PASS ECOL101: install, reload, offline reopen, 5 sizes, 4 game exits
+Update PASS ENVR111: 4.4.3 to 4.4.4, progress retained in 2 editions
+Browser PASS ENVR111: install, reload, offline reopen, 5 sizes, 5 game exits
+Browser PASS GEO101: install, reload, offline reopen, 5 sizes, 4 game exits
+Browser PASS HYDR311: install, reload, offline reopen, 5 sizes, 5 game exits
+Update PASS INFR237: 1.0.3 to 1.0.4, progress retained in 2 editions
+Browser PASS INFR237: install, reload, offline reopen, 5 sizes, 4 game exits
+Update PASS MEDI101: 1.0.0 to 1.0.1, progress retained in 2 editions
+All 12 Verification Desk evidence plates decoded and enlarged offline, then exited to Arcade
+Completed all four MEDI101 games offline and returned to Arcade
+Browser PASS MEDI101: install, reload, offline reopen, 5 sizes, 4 game exits
+Update PASS PLAN121: 1.0.1 to 1.0.2, progress retained in 2 editions
+Browser PASS PLAN121: install, reload, offline reopen, 5 sizes, 4 game exits
