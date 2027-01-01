@@ -347,7 +347,7 @@ html body.hubUi .navigatorUi .markUi svg{width:26px;height:26px}
 html body.hubUi .navigatorUi .orbitsUi{width:min(100%,760px);height:100%;max-height:none;min-height:0;margin:0 auto}
 html body.hubUi .navigatorUi .orbitsUi button{gap:2px;min-height:36px}
 html body.hubUi .navigatorUi .orbitsUi button img{width:clamp(40px,13svh,60px);height:clamp(40px,13svh,60px)}
-html body.hubUi .navigatorUi .orbitsUi [data-cat-ui] img{width:clamp(64px,20.5svh,94px);height:auto}
+html body.hubUi .navigatorUi .orbitsUi [data-cat-ui] img{width:clamp(64px,20.5svh,94px);height:clamp(64px,20.5svh,94px);aspect-ratio:1;object-fit:contain}
 html body.hubUi .navigatorUi .orbitsUi button span{font-size:clamp(.72rem,2.15svh,.84rem);padding:.14em .56em;line-height:1.15;white-space:nowrap}
 html body.hubUi .navigatorUi .orbitsUi [data-visit="home"]{left:50%;top:17%}
 html body.hubUi .navigatorUi .orbitsUi [data-visit="obs"]{left:50%;top:83%}
@@ -357,7 +357,7 @@ html body.hubUi .navigatorUi .orbitsUi [data-visit="graph"]{left:81%;top:27%}
 html body.hubUi .navigatorUi .orbitsUi [data-visit="repo"]{left:81%;top:74%}
 html body.hubUi .navigatorUi:has(.tourBar){display:grid;grid-template-rows:minmax(0,1fr) auto;padding:2px 10px 4px}
 html body.hubUi .navigatorUi:has(.tourBar) .orbitsUi button img{width:clamp(36px,11svh,52px);height:clamp(36px,11svh,52px)}
-html body.hubUi .navigatorUi:has(.tourBar) .orbitsUi [data-cat-ui] img{width:clamp(54px,17.5svh,80px);height:auto}
+html body.hubUi .navigatorUi:has(.tourBar) .orbitsUi [data-cat-ui] img{width:clamp(54px,17.5svh,80px);height:clamp(54px,17.5svh,80px);aspect-ratio:1;object-fit:contain}
 html body.hubUi .navigatorUi .tourBar{padding:3px 8px;margin:2px auto 0;gap:6px;font-size:.78rem;line-height:1.2}
 html body.hubUi .navigatorUi .tourBar button{min-height:32px;padding:4px 10px;font-size:.78rem}
 }
@@ -1096,7 +1096,7 @@ body.calm .mission-beacon-dot{animation: none !important}
 #packsPanelAlt button[data-remove-pack]{width:100%;justify-content:center;white-space:nowrap}
 
 /* UAT Polish: Immersive reminder spacing, Supply Station hero, and unified themed buttons */
-body:not(.playingUi):not(.hubUi):has(#immersiveReminder:not([hidden])) #content{padding-top:calc(var(--immersive-bar-height,54px) + 58px)}
+body:not(.playingUi):not(.hubUi):has(#immersiveReminder:not([hidden])) #content{padding-top:58px}
 body:not(.playingUi):has(#immersiveReminder:not([hidden])) .customArcade h2{scroll-margin-top:calc(var(--immersive-bar-height,54px) + 64px)}
 html[data-custom-sky][data-atlas-contrast=normal] body :is(.dialog,.playerPanel,.catalogPanel,.prefsPanel,.supplyHero,.supplyUtilityBar) button:not(.primary):not([aria-pressed=true]):not([data-act=toggle]){background:var(--surface-raised);color:var(--ink);border-color:color-mix(in srgb,var(--a) 38%,var(--line))}
 html[data-custom-sky][data-atlas-contrast=normal] body :is(.dialog,.playerPanel,.catalogPanel,.prefsPanel) button:not(.primary):hover{border-color:var(--a);background:color-mix(in srgb,var(--a) 14%,var(--surface-raised))}
@@ -4066,9 +4066,9 @@ html body .libraryUi.shelfET1 .shelfUi.et1Grid button.et1Ticket[data-pick] {
   text-align: left;
   background: linear-gradient(
     115deg,
-    color-mix(in srgb, var(--c) 66%, #0d1226) 0%,
-    color-mix(in srgb, var(--c) 58%, #0d1328) 55%,
-    color-mix(in srgb, var(--c) 46%, #0b1022) 100%
+    color-mix(in srgb, var(--c) 86%, #0d1226) 0%,
+    color-mix(in srgb, var(--c) 80%, #0d1328) 55%,
+    color-mix(in srgb, var(--c) 72%, #0b1022) 100%
   );
   border: 1px solid color-mix(in srgb, var(--e) 74%, rgba(255, 255, 255, 0.24));
   box-shadow:
@@ -4870,3 +4870,50 @@ html body.traditionalUi .cn3Home .cn3EmptyMsg {
   html body.hubUi .navigatorUi:not(:has(.tourBar)) .orbitsUi [data-visit="repo"] { left: 84%; }
   html body.hubUi .navigatorUi:not(:has(.tourBar)) .orbitsUi [data-visit="obs"] { top: 88%; }
 }
+/* Preserve intrinsic artwork proportions in setup and Arcade previews. */
+.setupHead img, .arcadeBriefArt img { object-fit: contain; }
+.arcadeBriefArt img { display:block; width:100%; height:100%; }
+
+/* 4.6.3 responsive corrections from live retest */
+html body .libraryUi.shelfET1 .shelfUi.et1Grid button.et1Ticket[data-pick],
+html body .libraryUi.shelfET1 .shelfUi.et1Grid.singleUi button.et1Ticket[data-pick] {
+  background: linear-gradient(118deg, color-mix(in srgb, var(--c) 82%, #101725) 0%, color-mix(in srgb, var(--c) 69%, #101725) 100%) !important;
+  border-color: color-mix(in srgb, var(--e) 82%, white 18%) !important;
+}
+html body .libraryUi.shelfET1 .shelfUi.et1Grid button.et1Ticket[data-pick] > .ticketStub.et1Stub {
+  background: color-mix(in srgb, var(--c) 55%, #07101c) !important;
+}
+@media (max-width: 560px) and (orientation: landscape) {
+  .poolDialog .arcadePoolDialog { grid-template-columns: minmax(0, 1fr); }
+  .poolDialog .experienceHead { margin-bottom: 10px; }
+  .poolDialog .arcadePoolPresenter { min-height: 0; }
+  .poolDialog .arcadePoolActions { position: static; margin-top: 8px; }
+}
+@media (max-width: 420px) and (orientation: portrait) {
+  .archiveK3, .archiveK3 * { min-width: 0; }
+  #content:has(.archiveK3) .toolbar.repoTabs.k3Tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; }
+  #content:has(.archiveK3) .toolbar.repoTabs.k3Tabs .k3Tab { min-width: 0; width: 100%; padding-inline: 2px; white-space: normal; }
+  #content:has(.archiveK3) .k3Results .dictionaryAZ { flex-wrap: wrap; overflow: visible; }
+  #content:has(.archiveK3) .k3Results .dictionaryAZ button { flex: 0 0 26px; }
+  .archiveK3 .k3Bar { min-width: 0; }
+  .archiveK3 .k3Tools { flex-wrap: wrap; }
+  .archiveK3 .k3Tools > * { max-width: 100%; min-width: 0; }
+}
+@media (min-width: 421px) and (max-width: 900px) and (orientation: portrait) {
+  #content:has(.archiveK3) .k3Results .dictionaryAZ { flex-wrap: wrap; overflow: visible; }
+  #content:has(.archiveK3) .k3Results .dictionaryAZ button { flex: 0 0 26px; }
+}
+@media (orientation: portrait) and (min-width: 700px) {
+  html body.hubUi .navigatorUi:not(:has(.tourBar)) .orbitsUi [data-cat-ui] img {
+    width: clamp(100px, 13svh, 124px);
+    height: clamp(100px, 13svh, 124px);
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .poolDialog .arcadePoolActions { position: static; padding: 0; margin-top: 8px; background: none; }
+}
+/* 4.6.3: immersive reminder occupies its own flow row; remove duplicated page offset. */
+html body:not(.traditionalUi):not(.playingUi):not(:has(#modal:not([hidden]))):has(#immersiveReminder:not([hidden])) .shell { padding-top: var(--ac-page-top) !important; }
+html body:not(.traditionalUi):not(.playingUi):not(:has(#modal:not([hidden]))):has(#immersiveReminder:not([hidden])) #content { padding-top: 0 !important; }

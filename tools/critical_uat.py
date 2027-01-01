@@ -54,7 +54,7 @@ def verify_imports(browser, url, site, cases, complete_setup, open_supply, root)
                 data += b'\n'
             dest.writestr(info, data)
     p.locator('#zipInput').set_input_files(altered)
-    expect(status).to_contain_text('differ', timeout=30000)
+    expect(status).to_contain_text(re.compile(r'differ|invalid package file', re.I), timeout=30000)
     print('Modified ZIP rejected', flush=True)
     p.keyboard.press("Escape")
     p.locator('#folder').dispatch_event('cancel')

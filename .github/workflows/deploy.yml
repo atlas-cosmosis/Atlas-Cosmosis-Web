@@ -28,7 +28,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Assemble 4.6.2c pre-release Pages artifact
+      - name: Assemble 4.6.3 pre-release Pages artifact
         run: |
           set -euo pipefail
           test -f "${ZIP_FILE}"
@@ -41,6 +41,7 @@ jobs:
           # Replace the bundled expedition directory supplied by the older overlay.
           python3 -c "import shutil; shutil.rmtree('_site/Expeditions/ATLAS101 - Cosmos Flight School')"
           cp -a follow-up/. _site/
+          rm -f _site/Assets/Shared/Polish.css _site/Core/AtlasHooks.js
           touch _site/.nojekyll
           test -f _site/index.html
           test -f _site/Atlas.html
@@ -51,7 +52,7 @@ jobs:
           from pathlib import Path
           root = Path("_site")
           release = json.loads((root / "Release.json").read_text())
-          assert release["version"] == "4.6.2c", release
+          assert release["version"] == "4.6.3", release
           assert release["channel"] == "pre-release", release
           shell = json.loads((root / "shell.json").read_text())
           for name, (size, digest) in shell["files"].items():
@@ -74,7 +75,7 @@ jobs:
 
       - name: Require an exact Supply Station commit
         env:
-          SUPPLY_STATION_COMMIT: ccc62cf7c66675417566c469410a5b55fc79e088
+          SUPPLY_STATION_COMMIT: d08219c4e65df6e1401f083fffe4254f630945a6
         run: |
           if [[ ! "$SUPPLY_STATION_COMMIT" =~ ^[a-fA-F0-9]{40}$ ]]; then
             echo "::error::Set SUPPLY_STATION_COMMIT to the full commit SHA for this release."
@@ -85,8 +86,16 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: atlas-cosmosis/Supply-Station
-          ref: ccc62cf7c66675417566c469410a5b55fc79e088
+          ref: d08219c4e65df6e1401f083fffe4254f630945a6
           path: .station-candidate
+          persist-credentials: false
+
+      - name: Check out Supply Station upgrade baseline
+        uses: actions/checkout@v4
+        with:
+          repository: atlas-cosmosis/Supply-Station
+          ref: ccc62cf7c66675417566c469410a5b55fc79e088
+          path: .station-baseline
           persist-credentials: false
 
       - name: Set up browser regression runner
@@ -101,7 +110,9 @@ jobs:
           echo "Host: $(git rev-parse HEAD)"
           echo "Supply Station: $(git -C .station-candidate rev-parse HEAD)"
           python .station-candidate/tools/catalog.py --check
-          python tools/release_gate.py --site _site --station .station-candidate --critical
+          python tools/release_gate.py --site _site --station .station-candidate \
+            --previous-station .station-baseline --critical \
+            --expect-update dino101 --expect-update hydr311
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

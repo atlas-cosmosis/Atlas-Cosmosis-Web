@@ -162,12 +162,12 @@
       "0d07d92f332af1a1b8453d50e81de92303eec0da1da418d99ef0a692bcea6baa"
     ],
     "Assets/Shared/ExclusiveGameShell.css": [
-      9240,
-      "1a7a8f5cdc5741c1f5b3808db43827ed41d4f648e66df743ed1ca1b486cd6a5b"
+      9330,
+      "4d175908d06f52744cf2876b2a5020f852c660d22980b4574f6eb8afaaa53ba3"
     ],
     "Assets/Shared/ExpeditionHub.js": [
-      9382,
-      "47956edc7ac5c14cddca791ea43a1ff5786ecf447b37f3e028732d69a7dd4c55"
+      9620,
+      "53bdfb7f9e060ea469e1f57b18362efb294ff4f50c9433820c1d990bad1af0df"
     ],
     "Assets/Shared/FlightSchool/arcade.webp": [
       29832,
@@ -346,8 +346,8 @@
       "4904e83af4b7070fcbf309e72bd2fd284681006d58829319da2a23a67f72d611"
     ],
     "CHANGELOG.md": [
-      8247,
-      "fca1f6c2e4182741ccf071365e9b344da025a75c09995d79014bca71e0893637"
+      9102,
+      "2c2cb2aef5f1f9d12e20c6b7de9c104bb8c1e0379516545ef79bdd5db5aeefec"
     ],
     "Core/Artwork.js": [
       3490,
@@ -446,12 +446,12 @@
       "55e67dcb0d7e76b24c0d2c9d62f87ff321dcf1f907fe6f6147657fcc9fc70556"
     ],
     "Core/HostLayout.css": [
-      235610,
-      "433255d458e0c83f8e064a9ab25db4c09c4c043760a5d5616ee407ba4747b6f8"
+      238575,
+      "f1df2638ae6a4156d93e102545ab62aac8ef25b24eb5eebca5bcaa227f7c39e7"
     ],
     "Core/HostSetupAndNavigator.js": [
       93755,
-      "c4162f4f1a2e35d9371106e07c3aa650d7b8a4ac4f879831acfe0ceee0e42f1d"
+      "f05d8dc19eb571ffd8d56062cd3c2ce65187eb292570945c0aa8b7a64144e9bc"
     ],
     "Core/HostSupplyAndSettings.js": [
       86828,
@@ -474,8 +474,8 @@
       "588ebcd585d83d1dbf7be9418406aefb313c4f45e551a6a8e16410565e23cc8f"
     ],
     "Core/OfficialPackages.js": [
-      4063,
-      "d8eac1fa4a9142ebe8bb284c4b857bb83f6752ade69883bcbad329d0ee5d4b92"
+      24154,
+      "c1ab69f8e6c597b4304492bcf3abf324a1ad078a6b153fe67e80f8495b1c9dac"
     ],
     "Core/ReplayEngine.js": [
       3960,
@@ -506,8 +506,8 @@
       "c3c29b6789b963174b82dcfb8fbf269f400b7072893ee9ce852f3d6d39c5f2b4"
     ],
     "Documentation/Release_Notes.md": [
-      8470,
-      "a082c6038c3cf989bf7943e836947c330a229255510d2eb0a48f67dc01777c80"
+      9142,
+      "78faf7d16487320a5fe299ddcc132c0e68d6fad323f5f1332735caf691cedc70"
     ],
     "Expeditions/ATLAS101/Exclusive/flight-news.html": [
       230870,
@@ -554,8 +554,8 @@
       "ea42ae2f5b78156ee952bd52e8e332c30a943d1b02e4de12721dfa067276337c"
     ],
     "Release.json": [
-      484,
-      "08a72b1f634374e2e2bbb9510f3c1bab2ee07b8b98889c2f728e3079d4227d84"
+      482,
+      "5296ce75ce83298bed7e58d4bfe0d24cd356643c3cd5f436ad0674a05cea2de6"
     ],
     "Templates/EXPEDITION_MODDING_GUIDE.md": [
       3765,
@@ -602,6 +602,6 @@
       "64f9de536091fe43926f791680a10103550d8b93c22613679157c9a2f2dd6559"
     ]
   },
-  "bytes": 10777154,
-  "build": "4a56058eb7b17c96"
+  "bytes": 11474176,
+  "build": "2ab06503b76352dd"
 }

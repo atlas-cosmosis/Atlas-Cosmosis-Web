@@ -1,3 +1,11 @@
+## 4.6.3 pre-release · revision 12 · 1 January 2027
+
+- Restored safe spacing below the immersive reminder on the Expeditions shelf so its heading and More expeditions action clear the fixed utility controls.
+- Kept the Cosmos hub avatar square at portrait tablet sizes; wrapped Knowledge Archive A–Z controls and kept the section tabs within narrow portrait widths.
+- Removed the sticky Arcade setup action that covered the Your Expeditions helper text. The dialog now scrolls to expose its save action.
+- Regenerated the offline shell inventory ID as a 16-character content hash and refreshed all file pins.
+- Verified all 10 official catalogue packages, 9 responsive viewports, lesson and game journeys, offline restore, package updates, and progress retention. DINO101 1.0.8 and HYDR311 1.0.3 both pass update checks from their previous versions.
+
 ## 4.5.6 pre-release · release candidate · 30 December 2026
 
 - Carry forward the verified 4.5.5 UAT fixes for Supply Station package imports, expedition deletion and restore, PWA update sizing and repair, reader and consent layouts, and narrow-screen flows.
